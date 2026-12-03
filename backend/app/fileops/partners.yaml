@@ -1,0 +1,587 @@
+# Partner directory (FOPS-28)
+partners:
+- code: MF_DDA
+  name: MF DDA
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF DDA support
+    role: primary
+    email: mf_dda@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_SAVINGS
+  name: MF Savings
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF Savings support
+    role: primary
+    email: mf_savings@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_LOANS
+  name: MF Loans
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF Loans support
+    role: primary
+    email: mf_loans@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_CD
+  name: MF CD
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF CD support
+    role: primary
+    email: mf_cd@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_DDA_SAVINGS
+  name: MF DDA/Savings
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF DDA/Savings support
+    role: primary
+    email: mf_dda_savings@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: BILLING_MF
+  name: Billing (MF)
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Billing (MF) support
+    role: primary
+    email: billing_mf@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_CIF
+  name: MF CIF
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF CIF support
+    role: primary
+    email: mf_cif@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF_FX_ACCOUNTS
+  name: MF FX accounts
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF FX accounts support
+    role: primary
+    email: mf_fx_accounts@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: EXTERNAL_BANKS
+  name: External banks
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: External banks support
+    role: primary
+    email: external_banks@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: PEP
+  name: PEP+
+  kind: hub
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: PEP+ support
+    role: primary
+    email: pep@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: FEDERAL_RESERVE
+  name: Federal Reserve
+  kind: directory
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Federal Reserve support
+    role: primary
+    email: federal_reserve@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: PAYPLUS
+  name: PayPlus
+  kind: hub
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: PayPlus support
+    role: primary
+    email: payplus@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: SWIFT
+  name: SWIFT
+  kind: directory
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: SWIFT support
+    role: primary
+    email: swift@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: FX_DESK
+  name: FX desk
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: FX desk support
+    role: primary
+    email: fx_desk@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: INSTANT_GATEWAY
+  name: Instant gateway
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Instant gateway support
+    role: primary
+    email: instant_gateway@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: NETWORKS
+  name: Networks
+  kind: directory
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Networks support
+    role: primary
+    email: networks@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: ARPS
+  name: ARPS
+  kind: hub
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: ARPS support
+    role: primary
+    email: arps@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: BRANCH_SYSTEM
+  name: Branch system
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Branch system support
+    role: primary
+    email: branch_system@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TITAN
+  name: Titan
+  kind: hub
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: Titan support
+    role: primary
+    email: titan@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: LOCKBOX_PROCESSOR
+  name: Lockbox processor
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Lockbox processor support
+    role: primary
+    email: lockbox_processor@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: RDC_PLATFORM
+  name: RDC platform
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: RDC platform support
+    role: primary
+    email: rdc_platform@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: CARD_PROCESSOR
+  name: Card processor
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Card processor support
+    role: primary
+    email: card_processor@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: LIST_PROVIDER
+  name: List provider
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: List provider support
+    role: primary
+    email: list_provider@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: ENTERPRISE_FRAUD
+  name: Enterprise fraud
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Enterprise fraud support
+    role: primary
+    email: enterprise_fraud@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: COMPLIANCE_CASE_SYSTEM
+  name: Compliance case system
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Compliance case system support
+    role: primary
+    email: compliance_case_system@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: REFERENCE_DATA
+  name: Reference data
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Reference data support
+    role: primary
+    email: reference_data@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: GL
+  name: GL
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: GL support
+    role: primary
+    email: gl@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: MF
+  name: MF
+  kind: mainframe
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: MF support
+    role: primary
+    email: mf@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: HR_DIRECTORY
+  name: HR directory
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: HR directory support
+    role: primary
+    email: hr_directory@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: XAA
+  name: XAA
+  kind: vendor
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: XAA support
+    role: primary
+    email: xaa@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO
+  name: TIBCO
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO support
+    role: primary
+    email: tibco@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_GL
+  name: TIBCO → GL
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO → GL support
+    role: primary
+    email: tibco_gl@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_BILLING
+  name: TIBCO → Billing
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO → Billing support
+    role: primary
+    email: tibco_billing@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_ENTERPRISE_FRAUD
+  name: TIBCO → Enterprise fraud
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO → Enterprise fraud support
+    role: primary
+    email: tibco_enterprise_fraud@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_VENDOR
+  name: TIBCO → Vendor
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO → Vendor support
+    role: primary
+    email: tibco_vendor@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_DW
+  name: TIBCO → DW
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO → DW support
+    role: primary
+    email: tibco_dw@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_SALESFORCE
+  name: TIBCO ↔ Salesforce
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO ↔ Salesforce support
+    role: primary
+    email: tibco_salesforce@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: TIBCO_SFTP
+  name: TIBCO / SFTP
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: TIBCO / SFTP support
+    role: primary
+    email: tibco_sftp@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: CLIENTS
+  name: Clients
+  kind: client
+  channel: sftp
+  max_parallel: 2
+  contacts:
+  - name: Clients support
+    role: primary
+    email: clients@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: PEP_PLUS
+  name: PEP+ (ACH engine)
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: ACH operations
+    role: primary
+    email: pep_plus@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: AA
+  name: Account Analysis
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: Account analysis team
+    role: primary
+    email: aa@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: DIAMOND
+  name: Diamond
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: Diamond support
+    role: primary
+    email: diamond@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: EDI_TRANSLATOR
+  name: EDI translator
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: EDI support
+    role: primary
+    email: edi_translator@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: IAM_SECURITY
+  name: Security and IAM
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: Security operations
+    role: primary
+    email: iam_security@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []
+- code: SMS_ARP
+  name: SMS/ARP
+  kind: enterprise
+  channel: tibco
+  max_parallel: 2
+  contacts:
+  - name: Positive pay operations
+    role: primary
+    email: sms_arp@partner.example
+  escalation:
+  - Operations Supervisor
+  - Head of Payments Ops
+  maintenance: []

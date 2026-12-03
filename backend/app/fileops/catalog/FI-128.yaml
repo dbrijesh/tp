@@ -1,0 +1,40 @@
+id: FI-128
+name: ACH review/post items for ACH positive pay
+partner: PEP_PLUS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-128-fixed
+handler: ach_review_in
+host_file_name: ACHREVPOST
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - 07:00
+  - '12:00'
+frequency_text: Business days 07:00 and 12:00
+sla:
+  latest: 09:00
+loads_into:
+- pp_exception (kind = ach_review)
+file_pattern: ACHREVPOST_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: true
+contacts:
+- name: Positive Pay Ops
+  role: primary
+  email: pep_plus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

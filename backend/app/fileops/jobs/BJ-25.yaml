@@ -1,0 +1,14 @@
+id: BJ-25
+name: Future-dated payment warehouse release
+schedule:
+  kind: daily
+  times:
+  - 00:30
+  - 06:30
+  - '11:30'
+  business_days_only: true
+schedule_text: Business days 00:30 and before each rail window
+depends_on:
+- BJ-05
+handler: job.bj_25
+calendar: bank

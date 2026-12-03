@@ -1,0 +1,40 @@
+id: FI-071
+name: Portal check issues to ARPS
+partner: ARPS
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-071-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 30
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 30 min + 13:30 final
+sla: {}
+loads_into:
+- check_issue
+file_pattern: FI-071_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: false
+contacts:
+- name: Positive pay operations
+  role: primary
+  email: arps@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: FI-074
+  timeout_min: 30

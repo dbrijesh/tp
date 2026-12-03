@@ -1,0 +1,36 @@
+id: FI-038
+name: ACH authorization rule ack
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-038-fixed
+handler: ach_rules_ack
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - FI-037
+frequency_text: After FI-037
+sla: {}
+loads_into:
+- ach_auth_rule sync status
+file_pattern: FI-038_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: true
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

@@ -1,0 +1,91 @@
+"""Golden sets for the cash agents (CFA-07). The offline rule parser must pass all of them; scripts/ai_bakeoff.py scores live models on the same cases."""
+from __future__ import annotations
+
+# (text, expected levers as (type, params subset), flags). "label~" means the label contains the text; "week" means the lever's date is in that week.
+SIMULATOR = [
+    ("What if Pacific Freight pays three weeks late?", [("delay_receipts", {"counterparty": "CP_014", "weeks": 3})], {}),
+    ("What if Pacific Freight pays three weeks late and receipts come in 5% lower?", [("delay_receipts", {"counterparty": "CP_014", "weeks": 3}), ("receipts_haircut", {"pct": 5})], {}),
+    ("Customer receipts come in 10% lower", [("receipts_haircut", {"pct": 10})], {}),
+    ("receipts down 8%", [("receipts_haircut", {"pct": 8})], {}),
+    ("What if EUR drops 8%?", [("fx_shock", {"currency": "EUR", "pct": -8})], {}),
+    ("What if EUR drops 8% and we defer the plant capex?", [("fx_shock", {"currency": "EUR", "pct": -8}), ("defer_payment", {"label~": "Plant"})], {}),
+    ("What if the euro strengthens 5%?", [("fx_shock", {"currency": "EUR", "pct": 5})], {}),
+    ("the yen falls 10%", [("fx_shock", {"currency": "JPY", "pct": -10})], {}),
+    ("rates up 200 bps", [("rate_shock", {"bps": 200})], {}),
+    ("What if SOFR rises by 150 basis points?", [("rate_shock", {"bps": 150})], {}),
+    ("Draw $40M on the revolver in week 5", [("facility_draw", {"amount": "40000000", "week": 5})], {}),
+    ("borrow 25 million from the revolver", [("facility_draw", {"amount": "25000000"})], {}),
+    ("defer the equipment capex", [("defer_payment", {"label~": "Equipment"})], {}),
+    ("push the IT capex back to week 13", [("defer_payment", {"label~": "IT capex", "week": 13})], {}),
+    ("pay the tax instalment two weeks early", [("prepay_payment", {"weeks": 2, "label~": "tax"})], {}),
+    ("What if the largest customer pays 4 weeks late?", [("delay_receipts", {"counterparty": "@largest_customer", "weeks": 4})], {}),
+    ("What if our top 5 customers pay two weeks late?", [("delay_receipts", {"counterparty": "@top5_customers", "weeks": 2})], {}),
+    ("Pacific Freight doesn't pay", [("customer_default", {"counterparty": "CP_014", "pct": 100})], {}),
+    ("What if Pacific Freight defaults on 50% of its invoices?", [("customer_default", {"counterparty": "CP_014", "pct": 50})], {}),
+    ("card receipts down 15%", [("volume_shock", {"category": "card_receipts", "pct": -15})], {}),
+    ("card sales fall 20% for 6 weeks", [("volume_shock", {"category": "card_receipts", "pct": -20, "weeks": 6})], {}),
+    ("payroll up 3%", [("payroll_change", {"pct": 3})], {}),
+    ("an unexpected payment of $5M in week 3", [("one_off_flow", {"amount": "5000000", "direction": "out", "week": 3})], {}),
+    ("a one-off receipt of 2 million", [("one_off_flow", {"amount": "2000000", "direction": "in"})], {}),
+    ("Run the severe 30-day liquidity stress", [("stress_template", {"template": "severe_30d"})], {}),
+    ("What if the revolver is unavailable?", [("facility_freeze", {})], {}),
+    ("Run the EUR 10% lower overnight stress", [("stress_template", {"template": "eur_minus10"})], {}),
+    ("Pacific Freight pays 10 days late", [("delay_receipts", {"counterparty": "CP_014", "weeks": 1})], {}),
+    ("What if Pacific Freight pays two weeks early?", [("accelerate_receipts", {"counterparty": "CP_014", "weeks": 2})], {}),
+    ("logistics customers pay a week late", [("delay_receipts", {"segment": "logistics", "weeks": 1})], {}),
+    ("Find the smallest fix", [], {"wants_fix": True}),
+    ("Pacific Freight pays 3 weeks late. What should we do?", [("delay_receipts", {"counterparty": "CP_014", "weeks": 3})], {"wants_fix": True}),
+    ("How much can we invest?", [], {"wants_invest": True}),
+    ("EUR drops 8% and rates rise 100 bps", [("fx_shock", {"currency": "EUR", "pct": -8}), ("rate_shock", {"bps": 100})], {}),
+    ("receipts 5% lower for 8 weeks", [("receipts_haircut", {"pct": 5, "weeks": 8})], {}),
+    ("What if collections fall 12%?", [("receipts_haircut", {"pct": 12})], {}),
+    ("GBP weakens by 4%", [("fx_shock", {"currency": "GBP", "pct": -4})], {}),
+    ("defer the week 8 capex to week 13", [("defer_payment", {"capex_week": 8, "week": 13})], {}),
+    ("Pacific Freight pays six weeks late and the euro falls 10%", [("delay_receipts", {"counterparty": "CP_014", "weeks": 6}), ("fx_shock", {"currency": "EUR", "pct": -10})], {}),
+    ("What if Pacific Freight Logistics Inc pays two weeks late?", [("delay_receipts", {"counterparty": "CP_015", "weeks": 2})], {}),
+]
+
+NAVIGATOR = [
+    ("When is our lowest point?", "low_point", None), ("How low does cash go this quarter?", "low_point", None), ("What is our headroom?", "low_point", None),
+    ("How many days of cash do we have?", "low_point", None), ("What's the chance we go below the buffer?", "breach", None),
+    ("Which weeks are risky?", "breach", None), ("What is the probability of a breach?", "breach", None), ("What drives week 6?", "week_drivers", 6),
+    ("What is coming in and going out in week 3?", "week_drivers", 3), ("Explain week 9", "week_drivers", 9),
+    ("How much of next month's receipts are already invoiced?", "invoiced_share", None), ("Are the receipts already in open invoices?", "invoiced_share", None),
+    ("Which entity is tightest?", "tightest_entity", None), ("Which entity has the least room?", "tightest_entity", None),
+    ("Why is week 12 lower than Friday's forecast?", "what_changed", 12), ("What changed since Friday?", "what_changed", None),
+    ("How does this differ from last week's view?", "what_changed", None), ("Give me the weekly outlook", "outlook", None),
+    ("Summarise the cash projection", "outlook", None), ("Brief me on cash", "outlook", None),
+]
+
+# (flows A, flows B, expected top cause); each flow is (key, total, upto, before_b) in cents
+WHAT_CHANGED = [
+    ([("ar:1", 100e8, 100e8, 0)], [("ar:1", 100e8, 0, 0)], "timing"),
+    ([], [("plan:capex", -9e8, -9e8, 0)], "new"),
+    ([("ar:2", 50e8, 50e8, 0)], [], "removed"),
+    ([("ap:1", -30e8, -30e8, 0)], [("ap:1", -40e8, -40e8, 0)], "amount"),
+    ([("ar:3", 20e8, 20e8, 0), ("ar:4", 5e8, 5e8, 0)], [("ar:3", 20e8, 0, 0), ("ar:4", 5e8, 5e8, 0)], "timing"),
+    ([("x", 1e8, 1e8, 0)], [("x", 1e8, 1e8, 0), ("new1", -50e8, -50e8, 0)], "new"),
+    ([("x", 1e8, 1e8, 0), ("gone", 60e8, 60e8, 0)], [("x", 1e8, 1e8, 0)], "removed"),
+    ([("b", -10e8, -10e8, 0)], [("b", -12e8, -12e8, 0), ("n", -1e8, -1e8, 0)], "amount"),
+    ([("t", 30e8, 0, 0)], [("t", 30e8, 30e8, 0)], "timing"),
+    ([("s", 25e8, 25e8, 0)], [], "settled"),
+    ([("a", 10e8, 10e8, 0), ("b", 10e8, 10e8, 0)], [("a", 10e8, 0, 0), ("b", 10e8, 0, 0), ("c", -5e8, -5e8, 0)], "timing"),
+    ([("p", -5e8, -5e8, 0)], [("p", -5e8, -5e8, 0), ("q", 80e8, 80e8, 0)], "new"),
+    ([("r", 15e8, 15e8, 0), ("s2", 3e8, 3e8, 0)], [("s2", 3e8, 3e8, 0)], "removed"),
+    ([("u", -20e8, -20e8, 0)], [("u", -35e8, -35e8, 0)], "amount"),
+    ([("v", 40e8, 40e8, 0), ("w", -2e8, -2e8, 0)], [("v", 40e8, 10e8, 0), ("w", -2e8, -2e8, 0)], "timing"),
+]
+
+# (profile means, recent payments per ref [(business days late, amount)], expected refs flagged in order)
+COACH = [
+    ({"A": 5.0}, {"A": [(12, 1), (11, 1), (13, 1)]}, ["A"]),
+    ({"A": 5.0}, {"A": [(6, 1), (5, 1), (7, 1)]}, []),
+    ({"A": 5.0, "B": 2.0}, {"A": [(10, 2), (11, 2), (10, 2)], "B": [(9, 5), (8, 5), (9, 5)]}, ["B", "A"]),
+    ({"A": 5.0}, {"A": [(15, 1), (15, 1)]}, []),
+    ({"A": 0.0}, {"A": [(-2, 1), (-1, 1), (0, 1)]}, []),
+    ({"A": 31.0}, {"A": [(38, 9), (36, 9), (40, 9)]}, ["A"]),
+    ({"A": 3.0, "B": 3.0, "C": 3.0}, {"A": [(10, 1)] * 3, "B": [(11, 1)] * 3, "C": [(4, 1)] * 3}, ["A", "B"]),
+    ({}, {"A": [(20, 1)] * 5}, []),
+    ({"A": 5.0}, {"A": [(9, 1), (9, 1), (9, 1)]}, ["A"]),
+    ({"A": 5.0}, {"A": [(8, 1), (8, 1), (9, 1)]}, []),
+]

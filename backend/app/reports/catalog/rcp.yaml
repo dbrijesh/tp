@@ -1,0 +1,343 @@
+reports:
+- id: R-RCP-01
+  name: Recipient list
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recipient list
+  status: ok
+  data_source: recipients
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id002
+      - type
+      - status
+      measures: &id001
+      - count
+    detail:
+      fields: &id005
+      - code
+      - name
+      - type
+      - status
+      - country
+      - last_paid
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-02
+  name: Recipient changes (who changed what, before/after)
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recipient changes (who changed what, before/after)
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields:
+      - occurred_at
+      - action
+      - object_type
+      - object_id
+      - actor
+      - outcome
+    summary:
+      group_by: &id004
+      - action
+      - outcome
+      measures: &id003
+      - count
+  fixed_filters:
+    action:
+      like: payee
+  default_date: last_30
+  totals: *id003
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-03
+  name: Recipients on hold or in prenote
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recipients on hold or in prenote
+  status: ok
+  data_source: recipients
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id005
+    exception:
+      fields: *id005
+      filters:
+        status:
+        - hold
+        - suspended
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    status:
+    - hold
+    - suspended
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-04
+  name: Recipient bank list (banks used, preferred banks)
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recipient bank list (banks used, preferred banks)
+  status: ok
+  data_source: approved_banks
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id007
+      - status
+      - type
+      measures: &id006
+      - count
+    detail:
+      fields:
+      - identifier
+      - name
+      - type
+      - status
+  fixed_filters: {}
+  default_date: none
+  totals: *id006
+  default_grouping: *id007
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-05
+  name: Templates list and status
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Templates list and status
+  status: ok
+  data_source: templates
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id009
+      - type
+      - status
+      measures: &id008
+      - count
+    detail:
+      fields: &id013
+      - name
+      - type
+      - rail
+      - status
+      - last_used
+  fixed_filters: {}
+  default_date: none
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-06
+  name: Template usage
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Template usage
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id011
+      - entry_mode
+      - month
+      measures: &id010
+      - count
+      - amount
+    trend:
+      group_by:
+      - month
+      measures:
+      - count
+      - amount
+    detail:
+      fields:
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - account_name
+  fixed_filters:
+    entry_mode:
+    - template
+    - template_group
+  default_date: last_30
+  totals: *id010
+  default_grouping: *id011
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-RCP-07
+  name: Template groups and members
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Template groups and members
+  status: no_source
+  data_source: null
+  note: Template group membership is not part of the reporting data yet.
+  variants:
+    summary: &id012 {}
+    detail: *id012
+  parameters:
+  - date_range
+- id: R-RCP-08
+  name: Inactive templates and recipients (not used in N days)
+  category: Recipients and templates
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Inactive templates and recipients (not used in N days)
+  status: ok
+  data_source: templates
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id013
+    exception:
+      fields: *id013
+      filters:
+        status: suspended
+    summary:
+      group_by: *id009
+      measures: *id008
+  fixed_filters: {}
+  default_date: none
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  note: Shows suspended templates; usage by days is not filtered.

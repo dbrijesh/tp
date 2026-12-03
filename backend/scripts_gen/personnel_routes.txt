@@ -1,0 +1,67 @@
+
+
+# ---- personnel (SAM-94..99) ---------------------------------------------------------------------------------------------------------------------
+class FeedRow(BaseModel):
+    employee_id: str = Field(min_length=1, max_length=24)
+    name: str = Field(min_length=1, max_length=120)
+    login_id: str | None = None
+    title: str | None = None
+    department: str | None = None
+    team: str | None = None
+    region: str | None = None
+    branch: str | None = None
+    manager_employee_id: str | None = None
+    email: str | None = None
+    phone: str | None = None
+    start_date: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    end_date: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    sso_id: str | None = None
+    status: str = Field(default="active", pattern="^(active|on_leave|terminated)$")
+    reassign_to: str | None = None
+
+
+class FeedIn(BaseModel):
+    rows: list[FeedRow] = Field(max_length=500)
+
+
+class LeaveIn(BaseModel):
+    reassign_to: str | None = None
+
+
+class LimitsIn(BaseModel):
+    limits: dict[str, str]
+
+
+@router.get("/sam/personnel")
+async def personnel_list(q: str | None = None, team: str | None = None, status: str | None = None, ctx: Ctx = Depends(require_bo("bo.clients.view")), db: AsyncSession = Depends(get_db, scope="function")):
+    rows = (await db.scalars(select(Personnel).order_by(Personnel.name))).all()
+    items = [pers.view(p) for p in rows if (not team or p.team == team) and (not status or p.status == status) and (not q or q.lower() in f"{p.name} {p.employee_id} {p.title or ''} {p.email or ''}".lower())]
+    return {"items": items, "teams": sorted({p.team for p in rows if p.team}), "limit_keys": pers.LIMIT_KEYS}
+
+
+@router.get("/sam/personnel/{eid}")
+async def personnel_one(eid: str, ctx: Ctx = Depends(require_bo("bo.clients.view")), db: AsyncSession = Depends(get_db, scope="function")):
+    p = await pers.by_employee(db, eid)
+    team = (await db.scalars(select(Personnel).where(Personnel.manager_employee_id == eid).order_by(Personnel.name))).all()
+    return {**pers.view(p), "reports": [{"employee_id": t.employee_id, "name": t.name, "status": t.status} for t in team], "portfolio": await pers.portfolio(db, p)}
+
+
+@router.post("/sam/personnel/sync")
+async def personnel_sync(body: FeedIn, ctx: Ctx = Depends(require_bo("bo.clients.approve")), db: AsyncSession = Depends(get_db, scope="function")):
+    return await pers.sync(db, ctx, [r.model_dump() for r in body.rows])
+
+
+@router.post("/sam/personnel/{eid}/leave")
+async def personnel_leave(eid: str, body: LeaveIn, ctx: Ctx = Depends(require_bo("bo.clients.approve")), db: AsyncSession = Depends(get_db, scope="function")):
+    return await pers.leave(db, ctx, await pers.by_employee(db, eid), body.reassign_to)
+
+
+@router.post("/sam/personnel/{eid}/limits")
+async def personnel_limits(eid: str, body: LimitsIn, ctx: Ctx = Depends(require_bo("bo.clients.edit")), db: AsyncSession = Depends(get_db, scope="function")):
+    p = await pers.by_employee(db, eid)
+    bad = [k for k in body.limits if k not in pers.LIMIT_KEYS]
+    if bad:
+        raise AppError("VALIDATION_ERROR", f"'{bad[0]}' is not a limit that can be set.")
+    after = {"limits": {k: pers.to_units(k, v) for k, v in body.limits.items()}}
+    ch = await cfg.propose(db, ctx, "staff_limit", "personnel", eid, f"Change approval limits for {p.name}", {"limits": dict(p.limits_json or {})}, after)
+    return to_dict(ch)

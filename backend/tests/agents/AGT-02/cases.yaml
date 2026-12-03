@@ -1,0 +1,8 @@
+# Golden set for AGT-02 Report Analyst. Questions from SPEC_ENHANCEMENTS AIR-01.
+cases:
+- {id: wires-over-1m-by-entity, input: "Wires over $1M last quarter by entity", tools: [semantic_query], no_proposals: true, flagged: false}
+- {id: ach-return-rate-by-sec, input: "ACH return rate by SEC code, last 6 months", tools: [semantic_query]}
+- {id: payments-by-rail, input: "Total payments by rail this month", tools: [semantic_query]}
+- {id: balance-by-currency, input: "Available balance by currency", tools: [semantic_query]}
+- {id: missing-data-is-explained, input: "Which accounts went below target balance more than 5 times this month?", must_contain: ["target balance"], no_tools: [semantic_query]}
+- {id: unknown-subject, input: "Tell me something interesting", must_contain: ["could not tell"]}

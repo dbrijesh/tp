@@ -1,0 +1,38 @@
+id: FI-018
+name: Account analysis / fee statement
+partner: BILLING_MF
+direction: in
+format: Fixed width
+channel: sftp
+layout: FI-018-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 3
+  times:
+  - 03:00
+frequency_text: Monthly BD3
+sla: {}
+loads_into:
+- fee statement
+- document
+file_pattern: FI-018_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: billing_mf@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+linked_to: FI-134

@@ -1,0 +1,36 @@
+id: FI-096
+name: OFAC SDN list
+partner: LIST_PROVIDER
+direction: in
+format: XML
+channel: sftp
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+frequency_text: Daily + on publish
+sla:
+  latest: 02:30
+loads_into:
+- sanctions_list_entry
+file_pattern: FI-096_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: list_provider@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

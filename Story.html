@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story mode — APAC Liquidity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#9ED593}a:hover{color:#C5E6BE}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
+.nav{font:600 15px Inter,sans-serif;color:#FFFFFF;background:#22301F;border:1px solid #3A4A36;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.nav:hover{border-color:#54B848}
+.fade{animation:fi .45s ease-out}
+@keyframes fi{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+
+<div style="width: 1440px; height: 810px; box-sizing: border-box; background: #0F1A0E; color: #FFFFFF; font-family: Inter, sans-serif; padding: 40px 56px; display: flex; flex-direction: column; gap: 24px">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font: 700 18px 'Space Grotesk', sans-serif">APAC Liquidity</span>
+      <span style="font-size: 13px; color: #9FB09C">Story · 13 Nov 2026</span>
+    </div>
+    <div style="display: flex; gap: 8px" aria-hidden="true">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+        <span style="{{d.style}}"></span>
+      </sc-for>
+    </div>
+    <a href="Main.html" style="font-size: 14px; font-weight: 600">Exit story</a>
+  </div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: center">
+
+    <div style="background: #FFFFFF; color: #1C2B1A; border-radius: 20px; padding: 32px; height: 560px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <div class="fade">
+          <div style="font-size: 16px; color: #5E6B5C; font-weight: 500">Available cash, APAC</div>
+          <div class="num" style="font-size: 120px; font-weight: 700; letter-spacing: -4px; line-height: 1">$412.6M</div>
+          <div class="num" style="font-size: 24px; color: #2E7D25; font-weight: 700; margin-top: 8px">+$18.3M vs yesterday</div>
+          <svg viewBox="0 0 700 140" width="100%" style="margin-top: 26px" aria-hidden="true">
+            <polyline points="0,110 50,96 100,102 150,84 200,90 250,70 300,80 350,64 400,76 450,58 500,66 550,96 600,52 700,30" fill="none" stroke="#54B848" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="700" cy="30" r="9" fill="#1F5C1A"></circle>
+          </svg>
+        </div>
+      </sc-if>
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <div class="fade">
+          <div style="font-size: 16px; color: #5E6B5C; font-weight: 500">Net cash flow, last 30 days</div>
+          <svg viewBox="0 0 760 420" width="100%" role="img" aria-label="Net flow chart with the 12 November dip highlighted">
+            <rect x="20" y="70" width="720" height="50" fill="#F1F9EF"></rect>
+            <line x1="20" y1="130" x2="740" y2="130" stroke="#C9D3C6" stroke-dasharray="5 5"></line>
+            <polyline points="20,88 45,104 70,96 95,82 120,112 145,126 170,99 195,107 220,115 245,77 270,96 295,110 320,93 345,101 370,141 395,85 420,96 445,90 470,104 495,115 520,80 545,107 570,101 595,93 620,110 645,88 670,96 695,104 720,345 740,90" fill="none" stroke="#9AA79A" stroke-width="3" stroke-linejoin="round"></polyline>
+            <polyline points="695,104 720,345 740,90" fill="none" stroke="#E8590C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="720" cy="345" r="13" fill="#E8590C" stroke="#FFFFFF" stroke-width="4"></circle>
+            <circle cx="720" cy="345" r="26" fill="none" stroke="#E8590C" stroke-opacity="0.35" stroke-width="3"></circle>
+            <rect x="420" y="300" width="250" height="78" rx="12" fill="#FFF1E8" stroke="#F7C9AD"></rect>
+            <text x="440" y="332" fill="#9A3412" style="font: 700 24px 'Space Grotesk', sans-serif">12 Nov · −$4.2M</text>
+            <text x="440" y="360" fill="#9A3412" style="font: 500 16px Inter, sans-serif">$5.0M below normal</text>
+            <line x1="670" y1="340" x2="700" y2="343" stroke="#E8590C" stroke-width="2"></line>
+          </svg>
+        </div>
+      </sc-if>
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <div class="fade">
+          <div style="font-size: 16px; color: #5E6B5C; font-weight: 500; margin-bottom: 24px">Actual vs target · $M</div>
+          <div style="display: flex; flex-direction: column; gap: 26px">
+            <sc-for list="{{bullets}}" as="b" hint-placeholder-count="3">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 20px; margin-bottom: 8px">
+                  <span style="font-weight: 600">{{b.name}}</span>
+                  <span class="num" style="font-weight: 700; color: #9A3412">{{b.label}}</span>
+                </div>
+                <div style="position: relative; height: 24px; background: #EEF2ED; border-radius: 6px">
+                  <div style="{{b.barStyle}}"></div>
+                  <div style="{{b.tickStyle}}"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="num" style="font-size: 15px; color: #9ED593; font-weight: 600">{{counter}}</div>
+      <h2 style="margin: 0; font: 700 40px/1.1 'Space Grotesk', sans-serif; letter-spacing: -0.6px">{{title}}</h2>
+      <p style="margin: 0; font-size: 20px; line-height: 1.6; color: #DDE6DB">{{note}}</p>
+      <div style="font-size: 13px; color: #9FB09C">Every figure links to its query in the live dashboard.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <button type="button" class="nav" onClick="{{prev}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      Previous
+    </button>
+    <span style="font-size: 13px; color: #9FB09C">Generated by Dashboard Studio · ordered by what matters most</span>
+    <button type="button" class="nav" onClick="{{next}}">
+      Next
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+  </div>
+</div>
+</script>
+<script>
+/* Tiny standalone renderer for the mockup templates: {{holes}}, <sc-for>, <sc-if>, onX handlers, setState. */
+(function () {
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function attrs(tag) { var o = {}, re = /([\w$-]+)="([^"]*)"/g, m; while ((m = re.exec(tag))) o[m[1]] = m[2]; return o; }
+  function holeOf(s) { var m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+  function findClose(src, tag, from) {
+    var re = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 1, m; re.lastIndex = from;
+    while ((m = re.exec(src))) { depth += m[1] ? -1 : 1; if (depth === 0) return { start: m.index, end: re.lastIndex }; }
+    throw new Error('Unclosed ' + tag);
+  }
+  var handlers, hid;
+  function fill(text, scope) {
+    text = text.replace(/\son([A-Z][a-zA-Z]*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (_, ev, p) {
+      var fn = lookup(p, scope); var id = 'h' + (hid++); handlers[id] = fn;
+      return ' data-dc-on' + ev.toLowerCase() + '="' + id + '"';
+    });
+    return text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { return esc(lookup(p, scope)); });
+  }
+  function render(src, scope) {
+    var out = '', pos = 0, re = /<(sc-for|sc-if)\b[^>]*>/g, m;
+    while ((m = re.exec(src))) {
+      out += fill(src.slice(pos, m.index), scope);
+      var tag = m[1], a = attrs(m[0]), close = findClose(src, tag, re.lastIndex), inner = src.slice(re.lastIndex, close.start);
+      if (tag === 'sc-if') { if (lookup(holeOf(a.value) || 'false', scope)) out += render(inner, scope); }
+      else {
+        var list = lookup(holeOf(a.list) || '', scope) || [], as = a.as || 'item';
+        list.forEach(function (it, i) { var s = Object.create(scope); s[as] = it; s.$index = i; out += render(inner, s); });
+      }
+      pos = close.end; re.lastIndex = close.end;
+    }
+    return out + fill(src.slice(pos), scope);
+  }
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    for (var i = a.attributes.length - 1; i >= 0; i--) { var n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+    for (var j = 0; j < b.attributes.length; j++) { var at = b.attributes[j]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    if (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') return;
+    var ac = Array.prototype.slice.call(a.childNodes), bc = Array.prototype.slice.call(b.childNodes);
+    for (var k = 0; k < bc.length; k++) { if (k < ac.length) morph(ac[k], bc[k]); else a.appendChild(bc[k]); }
+    for (var r = bc.length; r < ac.length; r++) a.removeChild(ac[r]);
+  }
+  window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); this.__render(); };
+  window.DCLogic.prototype.forceUpdate = function () { this.__render(); };
+  window.mountDC = function (Component) {
+    var tpl = document.getElementById('dc-template').textContent, root = document.getElementById('dc-root');
+    var c = new Component({}), first = true;
+    c.__render = function () {
+      handlers = {}; hid = 0;
+      var html = render(tpl, c.renderVals()), tmp = document.createElement('div'); tmp.innerHTML = html;
+      if (first) { root.innerHTML = ''; while (tmp.firstChild) root.appendChild(tmp.firstChild); first = false; }
+      else morph(root, (function () { var d = document.createElement('div'); d.id = 'dc-root'; while (tmp.firstChild) d.appendChild(tmp.firstChild); return d; })());
+      root.__h = handlers;
+    };
+    ['click', 'input', 'change', 'mouseover'].forEach(function (ev) {
+      root.addEventListener(ev, function (e) {
+        var el = e.target.closest && e.target.closest('[data-dc-on' + ev + ']'); if (!el) return;
+        var fn = root.__h[el.getAttribute('data-dc-on' + ev)]; if (typeof fn === 'function') fn(e);
+      });
+    });
+    c.__render();
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 1 }; }
+  renderVals() {
+    var self = this, i = this.state.i;
+    var steps = [
+      { title: 'Cash is up, and healthy overall', note: 'APAC holds $412.6M available, $18.3M more than yesterday. Singapore carries a third of it.' },
+      { title: 'One sharp dip on 12 Nov', note: 'Net flow fell to −$4.2M. Two supplier wires to Acme GmbH explain $3.1M of it; payroll ran two days early.' },
+      { title: 'Three accounts need topping up', note: 'Singapore Ops, HK Payroll and AU Collections are $10.3M short of target in total. A sweep from the treasury centre would close the gap.' }
+    ];
+    var s = steps[i];
+    var dots = steps.map(function (x, k) {
+      return { style: 'width: ' + (k === i ? '28px' : '10px') + '; height: 10px; border-radius: 5px; background: ' + (k === i ? '#54B848' : '#3A4A36') };
+    });
+    var bd = [['Singapore Ops ••4471', 18.2, 25], ['HK Payroll ••2210', 6.1, 8], ['AU Collections ••9034', 3.4, 5]];
+    var bullets = bd.map(function (b) {
+      return {
+        name: b[0], label: '$' + b[1].toFixed(1) + 'M of $' + b[2].toFixed(1) + 'M',
+        barStyle: 'position: absolute; left: 0; top: 5px; height: 14px; border-radius: 4px; background: #E8590C; width: ' + (b[1] / 30 * 100).toFixed(1) + '%',
+        tickStyle: 'position: absolute; top: -4px; width: 4px; height: 32px; border-radius: 2px; background: #1C2B1A; left: calc(' + (b[2] / 30 * 100).toFixed(1) + '% - 2px)'
+      };
+    });
+    return {
+      s1: i === 0, s2: i === 1, s3: i === 2, dots: dots, bullets: bullets,
+      title: s.title, note: s.note, counter: 'Step ' + (i + 1) + ' of ' + steps.length,
+      prev: function () { self.setState({ i: Math.max(0, self.state.i - 1) }); },
+      next: function () { self.setState({ i: Math.min(steps.length - 1, self.state.i + 1) }); }
+    };
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+id: FI-114
+name: Statement manifest to print/e-delivery vendor
+partner: TIBCO_VENDOR
+direction: out
+format: XML
+channel: tibco
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 2
+  times:
+  - 03:00
+frequency_text: Monthly BD2
+sla: {}
+loads_into:
+- statement
+file_pattern: FI-114_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco_vendor@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

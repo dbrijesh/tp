@@ -1,0 +1,20 @@
+# SAM-299: seed retention rules by class and jurisdiction. Config-core versions of kind `retention` are laid over these.
+# trigger: created | account_closed | relationship_ended. action: purge | anonymise | archive.
+# `purge_jobs` are the existing PJ jobs (fileops purge) that carry the rule out for this class; a class without them is reported but not touched.
+# `privacy: true` marks a rule that exists because a privacy law asks for earlier deletion of a field; it wins over a longer rule for that field only.
+rules:
+  - {key: payment_record_us, class: payment_record, jurisdiction: US, days: 2555, trigger: created, action: archive, purge_jobs: [], note: Seven years (federal record keeping).}
+  - {key: audit_log_us, class: audit_log, jurisdiction: US, days: 2555, trigger: created, action: archive, purge_jobs: [], note: Audit entries are never deleted by a job.}
+  - {key: session_log_us, class: session_log, jurisdiction: US, days: 730, trigger: created, action: purge, purge_jobs: [PJ-01, PJ-02], note: Two years.}
+  - {key: marketing_profile_us, class: marketing_profile, jurisdiction: US, days: 396, trigger: created, action: purge, purge_jobs: [PJ-03, PJ-04], note: Thirteen months.}
+  - {key: marketing_profile_eu, class: marketing_profile, jurisdiction: EU, days: 365, trigger: created, action: purge, purge_jobs: [], privacy: true, note: EU and UK subsidiaries keep marketing data for a year at most.}
+  - {key: support_conversation_us, class: support_conversation, jurisdiction: US, days: 2555, trigger: created, action: purge, purge_jobs: [PJ-06], note: Closed threads, seven years.}
+  - {key: report_output_us, class: report_output, jurisdiction: US, days: 90, trigger: created, action: purge, purge_jobs: [PJ-07, PJ-08, PJ-09], note: Output files only; run details stay.}
+  - {key: sandbox_query_log_us, class: sandbox_query_log, jurisdiction: US, days: 1095, trigger: created, action: archive, purge_jobs: [], note: Three years.}
+  - {key: agent_run_log_us, class: agent_run_log, jurisdiction: US, days: 365, trigger: created, action: purge, purge_jobs: [], note: One year.}
+  - {key: kyb_document_us, class: kyb_document, jurisdiction: US, days: 1825, trigger: relationship_ended, action: purge, purge_jobs: [], note: Five years after the relationship ends.}
+  - {key: id_document_image_us, class: id_document_image, jurisdiction: US, days: 1825, trigger: relationship_ended, action: purge, purge_jobs: [], note: Five years after the relationship ends.}
+  - {key: liveness_selfie_us, class: liveness_selfie, jurisdiction: US, days: 30, trigger: created, action: purge, purge_jobs: [], privacy: true, note: Selfies are kept 30 days.}
+  - {key: behaviour_features_us, class: behaviour_features, jurisdiction: US, days: 365, trigger: created, action: anonymise, purge_jobs: [], note: One year, then anonymised.}
+  - {key: fraud_record_us, class: fraud_record, jurisdiction: US, days: 2555, trigger: created, action: archive, purge_jobs: [], note: Seven years.}
+  - {key: privacy_record_us, class: privacy_record, jurisdiction: US, days: 1825, trigger: created, action: archive, purge_jobs: [], note: Five years.}

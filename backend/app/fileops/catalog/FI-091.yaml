@@ -1,0 +1,37 @@
+id: FI-091
+name: RDC deposits
+partner: RDC_PLATFORM
+direction: in
+format: XML
+channel: sftp
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 30
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 30 min
+sla: {}
+loads_into:
+- rdc_deposit
+file_pattern: FI-091_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: rdc_platform@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

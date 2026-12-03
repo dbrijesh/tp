@@ -1,0 +1,11 @@
+id: BJ-10
+name: ACH authorization rule expiry and 14-day warnings
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 00:30
+schedule_text: Daily 00:30
+depends_on: []
+handler: job.bj_10
+calendar: bank

@@ -1,0 +1,36 @@
+id: FI-094
+name: Card accounts and limits
+partner: CARD_PROCESSOR
+direction: in
+format: Fixed width
+channel: sftp
+layout: FI-094-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+frequency_text: Daily
+sla:
+  latest: 02:30
+loads_into:
+- card
+file_pattern: FI-094_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: card_processor@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

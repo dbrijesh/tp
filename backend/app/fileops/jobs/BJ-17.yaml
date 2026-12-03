@@ -1,0 +1,13 @@
+id: BJ-17
+name: Payee re-screening after sanctions list update
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - FI-096
+schedule_text: After FI-096/097
+depends_on:
+- FI-096
+handler: job.bj_17
+calendar: bank

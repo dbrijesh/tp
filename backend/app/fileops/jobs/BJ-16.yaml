@@ -1,0 +1,12 @@
+id: BJ-16
+name: Fraud model retrain
+schedule:
+  business_days_only: false
+  kind: weekly
+  weekday: mon
+  times:
+  - 03:00
+schedule_text: Weekly
+depends_on: []
+handler: job.bj_16
+calendar: bank

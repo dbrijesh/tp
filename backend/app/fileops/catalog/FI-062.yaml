@@ -1,0 +1,36 @@
+id: FI-062
+name: Wire fees
+partner: PAYPLUS
+direction: in
+format: CSV
+channel: tibco
+layout: FI-062-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '19:00'
+frequency_text: Daily 19:00
+sla:
+  latest: '19:30'
+loads_into:
+- fees
+file_pattern: FI-062_{yyyymmdd}*
+owner_team: Wire Ops
+reversible: false
+contacts:
+- name: Wire operations
+  role: primary
+  email: payplus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

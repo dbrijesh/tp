@@ -1,0 +1,35 @@
+id: FI-087
+name: Wholesale lockbox deposits
+partner: LOCKBOX_PROCESSOR
+direction: in
+format: BAI2 lockbox
+channel: sftp
+layout: bai2
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: 3 runs a day
+sla: {}
+loads_into:
+- lockbox_batch
+- lockbox_item
+file_pattern: FI-087_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: lockbox_processor@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

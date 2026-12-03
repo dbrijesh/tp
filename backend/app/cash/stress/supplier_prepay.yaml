@@ -1,0 +1,4 @@
+code: supplier_prepay
+name: Supplier demands prepayment
+description: The largest supplier asks to be paid two weeks before the due date on every open bill.
+levers: [{type: prepay_payment, counterparty: "@largest_supplier", weeks: 2}]

@@ -1,0 +1,29 @@
+key: admin_change.friction
+kind: admin_change
+name: Admin change friction by risk band
+description: How much friction an admin change gets, from the change risk score and any matched sequence rule.
+body:
+  combine: strictest
+  rules:
+    - id: sequence_takeover
+      priority: 100
+      when: {fact: sequence_match, op: eq, value: new_admin_new_payee_limit_increase}
+      then: {decision: hold, obligations: [{type: hold, hours: 24}, {type: callback, to: company_contact}, {type: notify_security}], reason: "New admin, new payee and a limit increase within 24 hours."}
+    - id: critical_change
+      priority: 80
+      when: {fact: change_risk, op: gte, value: 80}
+      then: {decision: hold, obligations: [{type: callback, to: company_contact}], reason: "Critical risk change."}
+    - id: high_change
+      priority: 60
+      when: {fact: change_risk, op: between, value: [60, 79]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}], reason: "High risk change needs a second checker."}
+    - id: medium_change
+      priority: 40
+      when: {fact: change_risk, op: between, value: [30, 59]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "Medium risk change needs a checker."}
+  default: {decision: allow}
+tests:
+  - {name: the takeover sequence is held, given: {sequence_match: new_admin_new_payee_limit_increase, change_risk: 20}, expect: {decision: hold, matched_rule: sequence_takeover, obligation_count: 3}}
+  - {name: low risk passes, given: {change_risk: 10}, expect: {decision: allow}}
+  - {name: high risk needs two checkers, given: {change_risk: 70}, expect: {decision: require_approval, matched_rule: high_change}}
+  - {name: critical is held for callback, given: {change_risk: 90}, expect: {decision: hold, matched_rule: critical_change}}

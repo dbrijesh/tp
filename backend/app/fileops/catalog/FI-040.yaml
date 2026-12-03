@@ -1,0 +1,40 @@
+id: FI-040
+name: ACH positive pay review decisions
+partner: PEP
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-040-fixed
+handler: ach_review_decisions_out
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '14:05'
+frequency_text: 14:05 (after 2 PM cut-off) and on demand
+sla:
+  latest: '14:35'
+loads_into:
+- pp_exception
+file_pattern: FI-040_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30
+notes: Source items are FI-128

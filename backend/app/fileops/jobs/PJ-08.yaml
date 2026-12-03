@@ -1,0 +1,14 @@
+id: PJ-08
+name: 'Purge: Report run output files'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:35
+  business_days_only: false
+schedule_text: Weekly Sun 03:35
+depends_on: []
+handler: job.pj_08
+calendar: bank
+notes: Definitions and run details are kept 7 years.

@@ -1,0 +1,208 @@
+reports:
+- id: R-LON-01
+  name: Loan summary
+  category: Loans and credit
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Loan summary
+  status: ok
+  data_source: loans
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id002
+      - type
+      - status
+      measures: &id001
+      - count
+      - principal
+      - available_credit
+      - accrued_interest
+    detail:
+      fields: &id006
+      - name
+      - type
+      - status
+      - principal
+      - rate
+      - maturity
+      - next_due_date
+      - next_due_amount
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-LON-02
+  name: Loan payment and drawdown history
+  category: Loans and credit
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Loan payment and drawdown history
+  status: ok
+  data_source: loan_schedule
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: &id005
+      - seq
+      - due_date
+      - principal
+      - interest
+      - balance
+      - paid
+    summary:
+      group_by: &id004
+      - paid
+      measures: &id003
+      - count
+      - principal
+      - interest
+  fixed_filters:
+    paid: true
+  default_date: none
+  totals: *id003
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-LON-03
+  name: Amortisation schedule
+  category: Loans and credit
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Amortisation schedule
+  status: ok
+  data_source: loan_schedule
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id005
+    summary:
+      group_by: *id004
+      measures: *id003
+  fixed_filters: {}
+  default_date: none
+  totals: *id003
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-LON-04
+  name: Interest and fees on loans
+  category: Loans and credit
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Interest and fees on loans
+  status: ok
+  data_source: loans
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id008
+      - type
+      measures: &id007
+      - count
+      - accrued_interest
+    detail:
+      fields: *id006
+  fixed_filters: {}
+  default_date: none
+  totals: *id007
+  default_grouping: *id008
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-LON-05
+  name: Loan payments due
+  category: Loans and credit
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Loan payments due
+  status: ok
+  data_source: loan_schedule
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id005
+    exception:
+      fields: *id005
+      filters:
+        paid: false
+    summary:
+      group_by: *id004
+      measures: *id003
+  fixed_filters: {}
+  default_date: none
+  totals: *id003
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

@@ -1,0 +1,14 @@
+id: PJ-12
+name: 'Purge: TIBCO message log'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:55
+  business_days_only: false
+schedule_text: Weekly Sun 03:55
+depends_on: []
+handler: job.pj_12
+calendar: bank
+notes: ''

@@ -1,0 +1,4 @@
+code: revolver_unavailable
+name: Revolver unavailable
+description: The committed revolver cannot be drawn, so headroom is cash only.
+levers: [{type: facility_freeze}]

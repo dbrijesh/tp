@@ -1,0 +1,343 @@
+models:
+  - id: check_issues
+    label: Issued checks
+    table: CheckIssue
+    scope: {company: company_id, account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: issue_date
+    dimensions:
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      status: {column: status, label: Status}
+      source: {column: source, label: Source}
+      arps: {column: arps_status, label: ARPS status}
+      voided: {column: void, label: Void}
+      stale: {column: stale, label: Stale}
+      month: {column: issue_date, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Checks, definition: Number of issued checks.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of check amounts.}
+      outstanding: {agg: count_where, column: status, in: [outstanding], label: Outstanding, definition: Checks issued and not yet paid or voided.}
+      paid: {agg: count_where, column: status, in: [paid], label: Paid, definition: Checks that have been paid.}
+      voided: {agg: count_where, column: status, in: [void], label: Voided, definition: Checks voided.}
+    fields:
+      check_number: {column: check_number, label: Check number}
+      issue_date: {column: issue_date, label: Issue date}
+      payee: {column: payee_name, label: Payee}
+      amount: {column: amount, label: Amount, money: true}
+      paid_date: {column: paid_date, label: Paid date}
+  - id: presented
+    label: Presented checks
+    table: PresentedItem
+    scope: {company: company_id, account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: presented_date
+    dimensions:
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      channel: {column: channel, label: Channel}
+      match: {column: match_status, label: Match status}
+      presentment: {column: presentment, label: Presentment}
+      day: {column: presented_date, label: Day}
+    measures:
+      count: {agg: count, label: Items, definition: Number of presented items.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of presented amounts.}
+      unmatched: {agg: count_where, column: match_status, in: [unmatched], label: Unmatched, definition: Presented items with no matching issue.}
+    fields:
+      check_number: {column: check_number, label: Check number}
+      presented_date: {column: presented_date, label: Presented}
+      amount: {column: amount, label: Amount, money: true}
+      payee: {column: payee_name_ocr, label: Payee (from image)}
+  - id: balance_history
+    label: Daily balances
+    table: BalanceSnapshot
+    scope: {account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: as_of
+    dimensions:
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      currency: {column: account.currency, label: Currency}
+      region: {column: account.currency, derive: region, label: Region}
+      balance_type: {column: balance_type_code, label: Balance type (015 closing ledger, 045 opening ledger)}
+      day: {column: as_of, label: Day}
+      month: {column: as_of, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Snapshots, definition: Number of balance snapshots.}
+      balance: {agg: sum, column: amount, money: true, label: Balance, definition: Sum of balances in the snapshots.}
+      average: {agg: avg, column: amount, money: true, label: Average balance, definition: Sum of balances divided by the number of snapshots.}
+      lowest: {agg: min, column: amount, money: true, label: Lowest balance, definition: Lowest balance in the period.}
+      highest: {agg: max, column: amount, money: true, label: Highest balance, definition: Highest balance in the period.}
+    fields:
+      as_of: {column: as_of, label: Date}
+      amount: {column: amount, label: Balance, money: true}
+  - id: sweeps
+    label: Sweep executions
+    table: SweepExecution
+    scope: {company: company_id, account: from_account_id}
+    date: business_date
+    dimensions:
+      status: {column: status, label: Status}
+      from_account: {column: from_account_id, label: From account}
+      to_account: {column: to_account_id, label: To account}
+      currency: {column: currency, label: Currency}
+      day: {column: business_date, label: Day}
+    measures:
+      count: {agg: count, label: Executions, definition: Number of sweep executions.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of amounts swept.}
+    fields:
+      business_date: {column: business_date, label: Date}
+      amount: {column: amount, label: Amount, money: true}
+  - id: forecast
+    label: Cash forecast entries
+    table: ForecastEntry
+    scope: {company: company_id}
+    date: date
+    dimensions:
+      category: {column: category, label: Category}
+      scenario: {column: scenario, label: Scenario}
+      source: {column: source, label: Source}
+      currency: {column: currency, label: Currency}
+      day: {column: date, label: Day}
+      month: {column: date, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Entries, definition: Number of forecast entries.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of forecast amounts (inflows positive).}
+    fields:
+      date: {column: date, label: Date}
+      amount: {column: amount, label: Amount, money: true}
+      description: {column: description, label: Description}
+  - id: lockbox
+    label: Lockbox items
+    table: LockboxItem
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      remittance: {column: remittance_status, label: Remittance status}
+      decision: {column: decision, label: Decision}
+    measures:
+      count: {agg: count, label: Items, definition: Number of lockbox items.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of lockbox item amounts.}
+      exceptions: {agg: count_where, column: remittance_status, in: [exception, missing], label: Exceptions, definition: Items with missing or mismatched remittance.}
+    fields:
+      payer: {column: payer_name, label: Payer}
+      check_number: {column: check_number, label: Check number}
+      amount: {column: amount, label: Amount, money: true}
+      invoices: {column: invoice_numbers, label: Invoices}
+  - id: rdc
+    label: Remote deposit items
+    table: RdcItem
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      status: {column: status, label: Status}
+      duplicate: {column: duplicate, label: Duplicate}
+    measures:
+      count: {agg: count, label: Items, definition: Number of remote deposit items.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of item amounts.}
+    fields:
+      check_number: {column: check_number, label: Check number}
+      amount: {column: amount, label: Amount, money: true}
+  - id: virtual_accounts
+    label: Virtual accounts
+    table: VirtualAccount
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      status: {column: status, label: Status}
+      purpose: {column: purpose, label: Purpose}
+    measures:
+      count: {agg: count, label: Virtual accounts, definition: Number of virtual accounts.}
+      balance: {agg: sum, column: balance, money: true, label: Balance, definition: Sum of virtual account balances.}
+      received_ytd: {agg: sum, column: received_ytd, money: true, label: Received this year, definition: Sum received this year.}
+    fields:
+      name: {column: name, label: Name}
+      virtual_number: {column: virtual_number, label: Number}
+      reference: {column: reference, label: Reference}
+      balance: {column: balance, label: Balance, money: true}
+  - id: invoice_matches
+    label: Invoice matching
+    table: ReceivableMatch
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      status: {column: status, label: Status}
+      method: {column: method, label: Method}
+    measures:
+      count: {agg: count, label: Matches, definition: Number of invoice matches.}
+      unmatched: {agg: count_where, column: status, in: [unmatched, suggested, exception], label: Needs attention, definition: Matches not confirmed.}
+    fields:
+      confidence: {column: confidence, label: Confidence}
+  - id: loans
+    label: Loans
+    table: Loan
+    scope: {company: company_id, account: account_id}
+    date: null
+    dimensions:
+      type: {column: loan_type, label: Loan type}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Loans, definition: Number of loans.}
+      principal: {agg: sum, column: principal, money: true, label: Principal, definition: Sum of outstanding principal.}
+      available_credit: {agg: sum, column: available_credit, money: true, label: Available credit, definition: Sum of undrawn credit.}
+      accrued_interest: {agg: sum, column: accrued_interest, money: true, label: Accrued interest, definition: Sum of interest accrued and not yet paid.}
+      next_due: {agg: sum, column: next_due_amount, money: true, label: Next payment due, definition: Sum of next payment amounts.}
+    fields:
+      name: {column: name, label: Loan}
+      rate: {column: rate, label: Rate}
+      maturity: {column: maturity_date, label: Maturity}
+      next_due_date: {column: next_due_date, label: Next due date}
+      principal: {column: principal, label: Principal, money: true}
+      next_due_amount: {column: next_due_amount, label: Next due amount, money: true}
+  - id: loan_schedule
+    label: Loan schedule lines
+    table: LoanSchedule
+    scope: {}
+    date: due_date
+    dimensions:
+      loan: {column: loan_id, label: Loan}
+      paid: {column: paid, label: Paid}
+    measures:
+      count: {agg: count, label: Lines, definition: Number of schedule lines.}
+      principal: {agg: sum, column: principal, money: true, label: Principal, definition: Principal due.}
+      interest: {agg: sum, column: interest, money: true, label: Interest, definition: Interest due.}
+    fields:
+      seq: {column: seq, label: No.}
+      due_date: {column: due_date, label: Due date}
+      principal: {column: principal, label: Principal, money: true}
+      interest: {column: interest, label: Interest, money: true}
+      balance: {column: balance, label: Balance, money: true}
+  - id: card_transactions
+    label: Card transactions
+    table: CardTransaction
+    scope: {company: company_id}
+    date: at
+    dimensions:
+      status: {column: status, label: Status}
+      mcc: {column: mcc, label: Merchant category}
+      merchant: {column: merchant, label: Merchant}
+      flagged: {column: flagged, label: Flagged}
+      card: {column: card_id, label: Card}
+      month: {column: at, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Transactions, definition: Number of card transactions.}
+      amount: {agg: sum, column: amount, money: true, label: Spend, definition: Sum of card transaction amounts.}
+      declined: {agg: count_where, column: status, in: [declined], label: Declined, definition: Declined card transactions.}
+    fields:
+      at: {column: at, label: When}
+      merchant: {column: merchant, label: Merchant}
+      amount: {column: amount, label: Amount, money: true}
+  - id: alert_deliveries
+    label: Alert deliveries
+    table: NotificationDelivery
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      channel: {column: channel, label: Channel}
+      status: {column: status, label: Status}
+      day: {column: at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Deliveries, definition: Number of alert deliveries.}
+      failed: {agg: count_where, column: status, in: [failed], label: Failed, definition: Deliveries that failed.}
+    fields:
+      at: {column: at, label: When}
+      destination: {column: destination, label: Destination}
+      error: {column: error, label: Error}
+  - id: service_requests
+    label: Service requests
+    table: ServiceRequest
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      type: {column: request_type, label: Request type}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Requests, definition: Number of service requests.}
+    fields:
+      reference: {column: reference, label: Reference}
+      sla_due_at: {column: sla_due_at, label: SLA due}
+  - id: crm_cases
+    label: CRM cases
+    table: CrmCase
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      queue: {column: queue, label: Queue}
+      status: {column: status, label: Status}
+      priority: {column: priority, label: Priority}
+      source_type: {column: source_type, label: Source}
+    measures:
+      count: {agg: count, label: Cases, definition: Number of CRM cases.}
+      open: {agg: count_where, column: status, in: [open, new, in_progress], label: Open, definition: Cases not yet resolved.}
+    fields:
+      case_number: {column: case_number, label: Case}
+      subject: {column: subject, label: Subject}
+  - id: logins
+    label: Sign-in events
+    table: LoginEvent
+    scope: {company: company_id}
+    date: at
+    dimensions:
+      outcome: {column: outcome, label: Outcome}
+      user: {column: login_id, label: Login ID}
+      new_device: {column: new_device, label: New device}
+      day: {column: at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Sign-ins, definition: Number of sign-in attempts.}
+      failed: {agg: count_where, column: outcome, in: [failed, locked, bad_password, bad_mfa], label: Failed, definition: Sign-in attempts that did not succeed.}
+      new_devices: {agg: count_where, column: new_device, in: [true], label: New devices, definition: Sign-ins from a device not seen before.}
+    fields:
+      at: {column: at, label: When}
+      ip: {column: ip, label: IP address}
+  - id: webhooks
+    label: Webhook deliveries
+    table: WebhookDelivery
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      event: {column: event_type, label: Event}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Deliveries, definition: Number of webhook deliveries.}
+      failed: {agg: count_where, column: status, in: [failed], label: Failed, definition: Deliveries that failed.}
+    fields:
+      attempts: {column: attempts, label: Attempts}
+      response: {column: response_code, label: Response code}
+      error: {column: error, label: Error}
+  - id: approvals
+    label: Approval requests
+    table: ApprovalRequest
+    scope: {company: company_id}
+    date: created_at
+    dimensions:
+      type: {column: object_type, label: Object type}
+      status: {column: status, label: Status}
+      initiator: {column: initiator_id, label: Initiator}
+      currency: {column: currency, label: Currency}
+      day: {column: created_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Requests, definition: Number of approval requests.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of amounts needing approval.}
+      pending: {agg: count_where, column: status, in: [pending], label: Pending, definition: Requests waiting for approval.}
+    fields:
+      summary: {column: summary, label: Summary}
+      amount: {column: amount, label: Amount, money: true}
+      expires_at: {column: expires_at, label: Expires}
+  - id: companies
+    label: Companies
+    table: Company
+    scope: {}
+    date: null
+    bank_only: true
+    dimensions:
+      segment: {column: segment, label: Segment}
+      tier: {column: tier, label: Tier}
+      status: {column: status, label: Status}
+      environment: {column: environment, label: Environment}
+    measures:
+      count: {agg: count, label: Companies, definition: Number of client companies.}
+    fields:
+      name: {column: name, label: Company}
+      short_code: {column: short_code, label: Code}
+      created_at: {column: created_at, label: Created}

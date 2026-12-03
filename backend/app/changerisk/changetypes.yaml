@@ -1,0 +1,38 @@
+# SAM-317: which events count as admin changes, and what kind. First match wins. `pattern` is an event type, with * as a wildcard.
+# `contains` (optional) is text that must appear in the event payload. Modules that make other kinds of change call changerisk.observe() directly.
+large_payment_amount: "100000.00"
+map:
+  - {pattern: "admin.user_created", change_type: admin_created, contains: admin}
+  - {pattern: "entitlement.admin_promoted", change_type: admin_promoted}
+  - {pattern: "entitlement.user_created", change_type: user_added}
+  - {pattern: "account.user_created", change_type: user_added}
+  - {pattern: "entitlement.limit_changed", change_type: limit_increase}
+  - {pattern: "limit.increased", change_type: limit_increase}
+  - {pattern: "payee.created", change_type: payee_added}
+  - {pattern: "payee.bank_changed", change_type: payee_bank_changed}
+  - {pattern: "payee_account.updated", change_type: payee_bank_changed}
+  - {pattern: "auth.mfa_removed", change_type: auth_reset}
+  - {pattern: "auth.reset", change_type: auth_reset}
+  - {pattern: "recovery.completed", change_type: auth_reset}
+  - {pattern: "profile.contact_changed", change_type: contact_changed}
+  - {pattern: "admin.contact_changed", change_type: contact_changed}
+  - {pattern: "approval.dual_admin_off", change_type: dual_admin_off}
+  - {pattern: "admin.dual_admin_off", change_type: dual_admin_off}
+  - {pattern: "admin.api_client_created", change_type: api_client_added}
+  - {pattern: "ent.change.applied", change_type: wire_release_granted, contains: release}
+  - {pattern: "ent.change.applied", change_type: entitlement_change}
+  - {pattern: "payment.released", change_type: payment_release}
+labels:
+  admin_created: A new administrator was added
+  admin_promoted: A user was made an administrator
+  user_added: A user was added
+  limit_increase: A payment limit was raised
+  payee_added: A payee was added
+  payee_bank_changed: A payee's bank details were changed
+  auth_reset: Sign-in factors were reset
+  contact_changed: The callback contact was changed
+  dual_admin_off: Dual administration was turned off
+  entitlement_change: Access rights were changed
+  wire_release_granted: Wire release was granted
+  api_client_added: An API client was added
+  payment_release: A payment was released

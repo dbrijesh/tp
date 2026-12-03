@@ -1,0 +1,12 @@
+id: BJ-27
+name: Cash projection re-fit (timing profiles, clearing curves, baselines) and backtest
+schedule:
+  business_days_only: false
+  kind: weekly
+  weekday: sun
+  times:
+  - 02:00
+schedule_text: Weekly, Sunday 02:00
+depends_on: []
+handler: job.bj_27
+calendar: bank

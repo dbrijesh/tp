@@ -1,0 +1,24 @@
+# SAM-295, 296: business and login-policy parameters. Each is typed, has an owner and an allowed range, and changes through the config core (maker, checker, effective date).
+# Values are read with params33.value(). The older SAM-103 settings (session.idle_timeout_seconds and others) stay where they are.
+- {key: login.timeout_low_risk_minutes, group: Sign-in policy, label: Session length, low risk, type: int, default: 480, min: 15, max: 720, owner: Security, unit: minutes}
+- {key: login.timeout_medium_risk_minutes, group: Sign-in policy, label: Session length, medium risk, type: int, default: 120, min: 15, max: 480, owner: Security, unit: minutes}
+- {key: login.timeout_high_risk_minutes, group: Sign-in policy, label: Session length, high risk, type: int, default: 30, min: 5, max: 120, owner: Security, unit: minutes}
+- {key: login.idle_timeout_minutes, group: Sign-in policy, label: Idle timeout, type: int, default: 15, min: 2, max: 60, owner: Security, unit: minutes}
+- {key: login.absolute_timeout_minutes, group: Sign-in policy, label: Longest a session can last, type: int, default: 720, min: 60, max: 1440, owner: Security, unit: minutes}
+- {key: login.device_trust_days, group: Sign-in policy, label: How long a device stays trusted, type: int, default: 30, min: 0, max: 90, owner: Security, unit: days}
+- {key: login.new_device_step_up, group: Sign-in policy, label: Ask for a passkey on a new device, type: bool, default: true, owner: Security}
+- {key: login.blocked_countries, group: Sign-in policy, label: Countries blocked for every client, type: list, default: [], owner: Security}
+- {key: login.max_concurrent_sessions, group: Sign-in policy, label: Sessions at once for one person, type: int, default: 1, min: 1, max: 5, owner: Security}
+- {key: billing.cycle_day, group: Billing, label: Billing day of the month, type: int, default: 1, min: 1, max: 28, owner: Pricing, unit: day}
+- {key: billing.proration_method, group: Billing, label: Proration method, type: enum, default: days_left, options: [days_left, none, full_month], owner: Pricing}
+- {key: billing.minimum_charge, group: Billing, label: Minimum monthly charge, type: money, default: "0.00", min: "0.00", max: "1000.00", owner: Pricing}
+- {key: payments.prenote_days, group: Payments, label: Days a prenote must wait, type: int, default: 3, min: 0, max: 10, owner: Payments, unit: business days}
+- {key: payments.payee_cooloff_hours, group: Payments, label: Hours before a new payee can be paid, type: int, default: 24, min: 0, max: 168, owner: Payments, unit: hours}
+- {key: payments.same_day_ach_limit, group: Payments, label: Same-day ACH limit per payment, type: money, default: "1000000.00", min: "0.00", max: "1000000.00", owner: Payments}
+- {key: contact.support_phone, group: Contact details, label: Support phone shown to clients, type: str, default: "1-800-555-0100", max: 40, owner: Client service}
+- {key: contact.support_email, group: Contact details, label: Support email shown to clients, type: str, default: "support@demobank.example", max: 120, owner: Client service}
+- {key: exit.logout_landing, group: Exit paths, label: Page shown after sign-out, type: str, default: "/login", max: 200, owner: Client service}
+- {key: exit.timeout_landing, group: Exit paths, label: Page shown after a timeout, type: str, default: "/login?timeout=1", max: 200, owner: Client service}
+- {key: links.help, group: Links, label: Help link, type: str, default: "/help", max: 200, owner: Client service}
+- {key: links.academy, group: Links, label: Academy link, type: str, default: "/academy", max: 200, owner: Client service}
+- {key: links.status_page, group: Links, label: Status page link, type: str, default: "https://status.demobank.example", max: 200, owner: Client service}

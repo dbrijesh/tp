@@ -1,0 +1,35 @@
+id: FI-116
+name: CRM case sync
+partner: TIBCO_SALESFORCE
+direction: both
+format: JSON
+channel: tibco
+layout: json-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Event
+sla: {}
+loads_into:
+- message_thread
+- service_request
+file_pattern: FI-116_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco_salesforce@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

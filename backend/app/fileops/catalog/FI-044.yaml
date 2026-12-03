@@ -1,0 +1,34 @@
+id: FI-044
+name: ACH settlement totals
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-044-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: After each settlement window
+sla: {}
+loads_into:
+- reconciliation
+file_pattern: FI-044_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

@@ -1,0 +1,4 @@
+# Golden set for AGT-08 Import Mapping. The sample is passed as context, never as instructions.
+cases:
+- {id: wire-sample, input: "Map this file", context: {profile_type: wire_standard, sample: "Beneficiary Name,Account Number,Routing Number,Amount,Currency,Value Date\nAcme Ltd,123456789,021000021,1500.00,USD,2026-11-20\nGlobex,987654321,021000021,250.50,USD,2026-11-21\n"}, tools: [infer_layout]}
+- {id: too-short, input: "Map this file", context: {sample: "just one line"}, tools: [infer_layout], must_contain: ["header line"], no_proposals: true}

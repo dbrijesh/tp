@@ -1,0 +1,12 @@
+id: BJ-20
+name: "Prenote maturation (Prenote \u2192 Active)"
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 06:30
+schedule_text: Daily 06:30
+depends_on:
+- FI-043
+handler: job.bj_20
+calendar: bank

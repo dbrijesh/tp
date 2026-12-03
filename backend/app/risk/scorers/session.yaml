@@ -1,0 +1,12 @@
+scorer: session
+version: 1
+purpose: Scores a sign-in or an in-session action so policies can decide whether to allow, step up or end it.
+bands: {medium: 30, high: 60, critical: 85}
+features:
+  - {id: new_device, label: "Device not seen before for this user", when: {fact: device_trust, op: eq, value: new}, weight: 25}
+  - {id: impossible_travel, label: "Sign-in too far from the last one to be the same person", when: {fact: signal, op: eq, value: impossible_travel}, weight: 70}
+  - {id: remote_access, label: "A remote access tool is running", when: {fact: signal, op: eq, value: remote_access_tool}, weight: 45}
+  - {id: new_country, label: "Country not seen for this user in 90 days", when: {fact: new_country, op: eq, value: true}, weight: 25}
+  - {id: odd_hours, label: "Outside the user's usual hours", when: {fact: outside_usual_hours, op: eq, value: true}, weight: 10}
+  - {id: failed_attempts, label: "Several failed sign-ins just before", when: {fact: failed_attempts, op: gte, value: 3}, weight: 20}
+  - {id: high_velocity, label: "Unusually many actions per minute", when: {fact: actions_per_min, op: gte, value: 30}, weight: 15}

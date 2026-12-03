@@ -1,0 +1,37 @@
+id: FI-112
+name: Fraud scores and holds
+partner: TIBCO_ENTERPRISE_FRAUD
+direction: out
+format: JSON
+channel: tibco
+layout: json-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Event
+sla: {}
+loads_into:
+- risk_assessment
+file_pattern: FI-112_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco_enterprise_fraud@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

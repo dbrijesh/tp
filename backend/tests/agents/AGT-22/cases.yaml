@@ -1,0 +1,3 @@
+# Golden set for AGT-22 Config Change Reviewer.
+cases:
+- {id: pending-change, input: "Review the pending change", tools: [change_review], no_proposals: true}

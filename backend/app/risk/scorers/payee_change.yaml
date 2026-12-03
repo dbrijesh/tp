@@ -1,0 +1,10 @@
+scorer: payee_change
+version: 1
+purpose: Scores a change to a payee's bank details, the usual first step of payment redirection fraud.
+bands: {medium: 30, high: 55, critical: 80}
+features:
+  - {id: bank_changed, label: "Bank or account number changed", when: {fact: bank_changed, op: eq, value: true}, weight: 40}
+  - {id: new_payee_paid_soon, label: "A payment to this payee is already scheduled", when: {fact: open_payments, op: gte, value: 1}, weight: 20}
+  - {id: foreign_bank, label: "New bank is in a different country", when: {fact: country_changed, op: eq, value: true}, weight: 30}
+  - {id: fresh_payee, label: "Payee is less than 30 days old", when: {fact: payee_age_days, op: lt, value: 30}, weight: 15}
+  - {id: large_open, label: "Open payments to this payee exceed 100,000", when: {fact: open_amount_base, op: gte, value: 100000}, weight: 15}

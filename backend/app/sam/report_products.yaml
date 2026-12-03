@@ -1,0 +1,30 @@
+# Special report products (SRP-01 / SRP-02). Edit freely; validated at startup by app/sam/report_products.py.
+# interface = the inbound interface that delivers it. format = print_image | pdf | csv | x12. split = the keys that split one file into per-company instances.
+# enrolment: a company sees a product only when it is enrolled (SRP-07). required_product = a product the company must also have (for example ACH special reports need ACHO).
+products:
+- {code: ACH_RETURN_DETAIL, name: ACH return detail, description: Every ACH return received for your origination, with reason codes., interface: FI-132, format: print_image, frequency: daily, split: [company, account], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_NOC, name: ACH notification of change report, description: Changes to account details that receivers' banks asked for., interface: FI-132, format: print_image, frequency: daily, split: [company], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_SETTLEMENT, name: ACH settlement report, description: What settled for your ACH files and when., interface: FI-132, format: print_image, frequency: daily, split: [company, account], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_ORIGINATOR_SUMMARY, name: ACH originator activity summary, description: Counts and totals of your ACH activity by day., interface: FI-132, format: print_image, frequency: daily, split: [company], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_EXPOSURE, name: ACH exposure report, description: Your ACH exposure against your limit., interface: FI-132, format: print_image, frequency: daily, split: [company], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_PRENOTE, name: ACH prenote report, description: Prenotes sent and their outcome., interface: FI-132, format: print_image, frequency: daily, split: [company], required_product: ACHO, fee_code: SRP001}
+- {code: ACH_RULE_LISTING, name: ACH authorization rule listing, description: The ACH authorization rules PEP+ holds for your accounts., interface: FI-131, format: print_image, frequency: weekly, split: [company, account], fee_code: SRP001}
+- {code: PEP_FILE_ACK, name: PEP+ file acknowledgement report, description: Acknowledgement of each file you sent to PEP+., interface: FI-131, format: print_image, frequency: daily, split: [company], fee_code: SRP001}
+- {code: PEP_REJECTED_BATCH, name: PEP+ rejected batch report, description: Batches PEP+ rejected and why., interface: FI-131, format: print_image, frequency: daily, split: [company], fee_code: SRP001}
+- {code: EDI_820, name: EDI 820 remittance report, description: Payment order and remittance advice details., interface: FI-133, format: x12, frequency: daily, split: [company, account], fee_code: SRP002}
+- {code: EDI_822, name: EDI 822 account analysis report, description: Account analysis in EDI form., interface: FI-133, format: x12, frequency: monthly, split: [company, account], fee_code: SRP002}
+- {code: EDI_TRANSLATION_ERRORS, name: EDI translation error report, description: EDI documents that could not be translated., interface: FI-133, format: print_image, frequency: daily, split: [company], fee_code: SRP002}
+- {code: AA_STATEMENT, name: Account analysis statement, description: Monthly statement of services used and fees., interface: FI-134, format: print_image, frequency: monthly, split: [company, account], fee_code: SRP003}
+- {code: AA_SERVICE_DETAIL, name: Account analysis service detail, description: Item level detail behind the account analysis fees., interface: FI-134, format: csv, frequency: monthly, split: [company, account], fee_code: SRP003}
+- {code: PP_FINAL_DISPOSITION, name: Positive pay final disposition report, description: The final outcome of every positive pay exception., interface: FI-135, format: print_image, frequency: daily, split: [company, account], required_product: CHKPP, fee_code: SRP004}
+- {code: ARP_RECON_PAID, name: ARP paid items reconciliation, description: Paid items reconciliation from account reconciliation., interface: FI-135, format: print_image, frequency: daily, split: [company, account], required_product: CHKPP, fee_code: SRP004}
+- {code: ARP_RECON_OUTSTANDING, name: ARP outstanding items report, description: Issued checks not yet paid., interface: FI-135, format: print_image, frequency: daily, split: [company, account], required_product: CHKPP, fee_code: SRP004}
+- {code: LOAN_BILLING_NOTICE, name: Loan billing notice, description: What is due on your loan and when., interface: FI-135, format: pdf, frequency: monthly, split: [company, account], fee_code: SRP005}
+- {code: INTEREST_STATEMENT, name: Interest statement, description: Interest earned or charged., interface: FI-135, format: pdf, frequency: monthly, split: [company, account], fee_code: SRP005}
+- {code: MISC, name: Miscellaneous, description: Reports that are not in the catalogue yet., interface: FI-135, format: print_image, frequency: adhoc, split: [company], fee_code: SRP009}
+# How to find the keys on each page of a print-image report (FOPS-37). A rule is a regular expression with one group, or fixed positions {line, start, length} counted from the top of the page.
+key_rules:
+  company: ['COMPANY(?: ID| CODE)?\s*[:=]\s*([A-Z0-9_-]{2,32})']
+  account: ['ACCOUNT(?: NUMBER| NO\.?)?\s*[:=]\s*([0-9*Xx-]{4,20})']
+  report_date: ['REPORT DATE\s*[:=]\s*(\d{2}/\d{2}/\d{4}|\d{8}|\d{4}-\d{2}-\d{2})']
+  product: ['REPORT(?: ID| CODE| PRODUCT)?\s*[:=]\s*([A-Z0-9_-]{3,32})']

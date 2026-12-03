@@ -1,0 +1,4 @@
+# Golden set for AGT-26 Test Data Generator.
+cases:
+- {id: payments-file, input: "Make 3 payments", tools: [synthesize_file], must_contain: ["3 rows", "made up"]}
+- {id: check-file, input: "Generate 4 checks for positive pay", tools: [synthesize_file], must_contain: ["check_issue_csv", "4 rows"]}

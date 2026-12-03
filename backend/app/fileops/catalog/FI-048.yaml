@@ -1,0 +1,37 @@
+id: FI-048
+name: ACH reversal file
+partner: PEP
+direction: out
+format: NACHA
+channel: tibco
+layout: nacha
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: On request within windows
+sla: {}
+loads_into:
+- payment (reversal)
+file_pattern: FI-048_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

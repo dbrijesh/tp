@@ -1,0 +1,12 @@
+id: BJ-42
+name: Stale feature flag report
+schedule:
+  business_days_only: false
+  kind: weekly
+  weekday: mon
+  times:
+  - 04:00
+schedule_text: Weekly
+depends_on: []
+handler: bankadmin.bj_42
+calendar: bank

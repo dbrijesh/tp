@@ -1,0 +1,36 @@
+id: FI-126
+name: Bank personnel (HR directory) feed
+partner: HR_DIRECTORY
+direction: in
+format: CSV
+channel: sftp
+layout: FI-126-csv
+handler: personnel_feed
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 01:00
+frequency_text: Daily 01:00 + intraday delta
+sla:
+  latest: 01:30
+loads_into:
+- personnel (SAM-95)
+file_pattern: FI-126_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: hr_directory@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

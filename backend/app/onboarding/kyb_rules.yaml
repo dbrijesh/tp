@@ -1,0 +1,30 @@
+# SAM-147: how check results and the industry combine into a KYB risk rating. Points add up; the cut-offs turn them into a rating.
+cutoffs: {medium: 25, high: 55}
+industry_risk:            # points by industry group
+  cash_intensive: 25      # restaurants, convenience, car wash, laundromat
+  money_services: 40
+  crypto: 45
+  gambling: 40
+  cannabis_adjacent: 45
+  precious_metals: 30
+  professional_services: 5
+  retail: 5
+  manufacturing: 5
+  technology: 5
+  healthcare: 5
+  nonprofit: 5
+  other: 10
+points:
+  registry_not_active: 40
+  registry_name_mismatch: 15
+  registry_young_entity: 10     # formed less than 12 months ago
+  ownership_inconsistent: 30
+  ownership_missing: 40
+  sanctions_open_hit: 100
+  sanctions_cleared_hit: 5
+  tin_no_match: 60
+  tin_not_issued: 50
+  tin_invalid: 60
+  foreign_owner: 10
+  high_volume_expected: 10      # expected monthly volume above 5 million
+blockers: [sanctions_open_hit, tin_no_match, tin_invalid, tin_not_issued, registry_not_active, ownership_missing]

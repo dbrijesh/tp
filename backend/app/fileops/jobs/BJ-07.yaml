@@ -1,0 +1,14 @@
+id: BJ-07
+name: Statement generation
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 1
+  times:
+  - 03:00
+schedule_text: Monthly BD1 + daily for ad hoc
+depends_on:
+- FI-017
+- FI-001
+handler: job.bj_07
+calendar: bank

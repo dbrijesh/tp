@@ -1,0 +1,8 @@
+scorer: session_behaviour
+version: 1
+purpose: Compares how the user types and moves with their own baseline over the last 30 sessions (SAM-194).
+bands: {medium: 25, high: 50, critical: 75}
+features:
+  - {id: large_deviation, label: "Typing and pointer behaviour is far from the usual for this user", when: {fact: behaviour_deviation, op: gte, value: 3}, weight: 50}
+  - {id: some_deviation, label: "Typing and pointer behaviour differs from the usual for this user", when: {all: [{fact: behaviour_deviation, op: gte, value: 2}, {fact: behaviour_deviation, op: lt, value: 3}]}, weight: 25}
+  - {id: paste_sensitive, label: "Pasted into sensitive fields several times", when: {fact: paste_sensitive, op: gte, value: 3}, weight: 20}

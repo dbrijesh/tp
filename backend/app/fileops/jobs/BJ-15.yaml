@@ -1,0 +1,11 @@
+id: BJ-15
+name: SQLite maintenance (ANALYZE, incremental VACUUM, backup)
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 03:30
+schedule_text: Daily 03:30
+depends_on: []
+handler: job.bj_15
+calendar: bank

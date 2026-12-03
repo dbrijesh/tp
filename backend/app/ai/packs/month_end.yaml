@@ -1,0 +1,13 @@
+id: PK-MONTH-END
+name: Month-end treasury pack
+description: Cash position, money in and out, payment mix, exceptions and returns for the month.
+default_period: last_month
+sections:
+- heading: Cash and liquidity
+  question: What is our cash position by entity?
+- heading: Money in and out
+  question: Show debits and credits for the period by entity
+- heading: How we paid
+  question: Show payments by rail for the period
+- heading: Returns and exceptions
+  question: What is the ACH return rate by SEC code?

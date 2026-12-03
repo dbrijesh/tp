@@ -1,0 +1,12 @@
+id: BJ-21
+name: ACH rule reconciliation portal vs PEP+
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '23:30'
+schedule_text: Daily 23:30
+depends_on:
+- FI-038
+handler: job.bj_21
+calendar: bank

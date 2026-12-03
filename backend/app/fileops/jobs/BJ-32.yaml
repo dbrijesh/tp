@@ -1,0 +1,13 @@
+id: BJ-32
+name: Weekly Cash Outlook (Cash Navigator recipe)
+schedule:
+  business_days_only: true
+  kind: weekly
+  weekday: mon
+  times:
+  - 08:00
+schedule_text: Mondays 08:00
+depends_on:
+- BJ-28
+handler: job.bj_32
+calendar: bank

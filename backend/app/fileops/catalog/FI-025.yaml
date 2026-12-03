@@ -1,0 +1,37 @@
+id: FI-025
+name: Escrow / IOLTA sub-ledger
+partner: MF_DDA
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-025-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 05:30
+frequency_text: Daily 05:30
+sla:
+  latest: 06:00
+loads_into:
+- account
+- balance_snapshot
+file_pattern: FI-025_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

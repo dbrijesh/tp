@@ -1,0 +1,3 @@
+# Golden set for AGT-18 Client Service Drafter.
+cases:
+- {id: newest-thread, input: "Draft a reply to the newest message", tools: [thread_context]}

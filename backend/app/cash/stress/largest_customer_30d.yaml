@@ -1,0 +1,4 @@
+code: largest_customer_30d
+name: Largest customer pays 30 days late
+description: The customer with the most open invoices in the window pays every one of them 30 days later than expected.
+levers: [{type: delay_receipts, counterparty: "@largest_customer", weeks: 4}]

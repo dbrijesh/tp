@@ -1,0 +1,42 @@
+id: FI-129
+name: PEP+ standard-format ACH activity
+partner: PEP_PLUS
+direction: in
+format: PEP+ standard format (fixed width)
+channel: tibco
+layout: FI-129-fixed
+handler: generic
+host_file_name: ACHSTD
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - '10:30'
+  - '14:30'
+  - '17:30'
+frequency_text: After each settlement window
+sla:
+  latest: 09:00
+loads_into:
+- ach_entry
+- transaction enrichment
+file_pattern: ACHSTD_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: true
+contacts:
+- name: ACH Ops
+  role: primary
+  email: pep_plus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

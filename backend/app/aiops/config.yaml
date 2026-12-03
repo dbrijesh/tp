@@ -1,0 +1,52 @@
+# AIOps settings (SAM-251..254). Seconds unless the key says otherwise. Change here, not in code.
+hops:           # order of a payment's journey; `partner` is the system that owns the hop
+  approvals:    {label: Approvals,               partner: PORTAL}
+  hub_accept:   {label: Payment hub accepts,     partner: PAY_HUB}      # FI-159
+  screening:    {label: Sanctions and fraud,     partner: SCREENING}
+  core_posting: {label: Core posting,            partner: CORE}         # FI-160
+  network_send: {label: Network ack,             partner: NETWORK}      # FI-161: sent, waiting for the network to acknowledge
+  network_ack:  {label: Settlement,              partner: NETWORK}      # acknowledged, waiting to settle
+  settlement:   {label: Settled,                 partner: NETWORK}
+  returns:      {label: Returns and recalls,     partner: NETWORK}
+status_hop:     # payment status -> the hop an item waits in
+  PENDING_APPROVAL: approvals
+  APPROVED: hub_accept
+  VALIDATING: hub_accept
+  SCREENING: screening
+  PENDING_RELEASE: screening
+  AWAITING_TRANSMISSION: core_posting
+  TRANSMITTED: network_send
+  ACKNOWLEDGED: network_ack
+  COMPLETED: settlement
+  RETURNED: returns
+  RECALLED: returns
+  REVERSED: returns
+rejected_status: [REJECTED_BY_BANK, FORMAT_REJECTED]
+network_partner:   # which network each rail goes through
+  ach_credit: FED_ACH
+  ach_debit: FED_ACH
+  wire_domestic: FEDWIRE
+  wire_intl: SWIFT
+  instant: TCH_RTP
+  book: CORE
+  check: CHECK_PROC
+  card: CARD_NET
+expected:          # how long an item may wait at a hop before it counts as stuck (seconds). `by_rail` overrides.
+  default: {hub_accept: 300, screening: 600, core_posting: 900, network_send: 1800, network_ack: 7200}
+  by_rail:
+    ach_credit: {network_send: 3600, network_ack: 86400}
+    ach_debit: {network_send: 3600, network_ack: 86400}
+    instant: {network_send: 60, network_ack: 60}
+    wire_domestic: {network_send: 900, network_ack: 3600}
+    wire_intl: {network_send: 7200, network_ack: 86400}
+    book: {network_send: 60, network_ack: 60}
+    check: {network_send: 86400, network_ack: 172800}
+    card: {network_send: 600, network_ack: 3600}
+anomaly:
+  k: 3                 # median plus k times the scaled MAD
+  weeks: 8             # same weekday and hour, this many weeks back
+  min_points: 4
+  floors: {volume: 3, reject_rate: 0.05, latency_p50: 60}
+  min_observed_volume: 5
+sla:
+  safety_margin_minutes: 15

@@ -1,0 +1,12 @@
+id: BJ-03
+name: Interest accrual posting (simulator)
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '20:00'
+schedule_text: EOD
+depends_on:
+- BJ-01
+handler: job.bj_03
+calendar: bank

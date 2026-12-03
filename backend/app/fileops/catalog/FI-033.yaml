@@ -1,0 +1,36 @@
+id: FI-033
+name: Origination acknowledgement
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-033-fixed
+handler: origination_ack
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - FI-032
+frequency_text: Within 15 min of each FI-032
+sla: {}
+loads_into:
+- payment status
+file_pattern: FI-033_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

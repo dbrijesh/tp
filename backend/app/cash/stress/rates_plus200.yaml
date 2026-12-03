@@ -1,0 +1,4 @@
+code: rates_plus200
+name: Rates up 200 bps
+description: Floating debt and deposit rates rise by 2 percentage points.
+levers: [{type: rate_shock, bps: 200}]

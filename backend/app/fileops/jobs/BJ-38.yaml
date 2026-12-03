@@ -1,0 +1,11 @@
+id: BJ-38
+name: Staff access scan and certification
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "01:00"
+schedule_text: Daily 01:00
+depends_on: []
+handler: bankadmin.bj_38
+calendar: bank

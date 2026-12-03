@@ -1,0 +1,19 @@
+# SAM-334: the control library. A control names the evidence that shows it works (`evidence`: collector keys) and the continuous checks that watch it (`tests`).
+# Compliance staff confirm and extend this mapping. FFIEC areas and SOC 2 common criteria are seeded.
+controls:
+  - {id: FFIEC-IS-1, framework: ffiec, area: Information security, title: Access to systems and data is limited to what each role needs, evidence: [access_reviews, sod_violations, session_terminations], tests: [no_orphaned_staff, sod_open_blockers]}
+  - {id: FFIEC-IS-2, framework: ffiec, area: Information security, title: Changes to security settings are approved by a second person, evidence: [change_sets, flag_changes], tests: [high_risk_two_checkers]}
+  - {id: FFIEC-AA-1, framework: ffiec, area: Authentication and access, title: Strong sign-in and session controls protect client and staff accounts, evidence: [session_terminations, change_risk_holds], tests: []}
+  - {id: FFIEC-OP-1, framework: ffiec, area: Operations, title: Incidents are detected, recorded and resolved, evidence: [incidents], tests: []}
+  - {id: FFIEC-BC-1, framework: ffiec, area: Business continuity, title: Data is kept as long as the rules say, and destroyed with evidence, evidence: [retention_certs], tests: [holds_reviewed]}
+  - {id: FFIEC-AU-1, framework: ffiec, area: Audit, title: The audit trail is complete, append only and sealed, evidence: [audit_chain, audit_extract], tests: [chain_verifies]}
+  - {id: SOC2-CC6.1, framework: soc2, area: Logical access, title: Logical access is restricted to authorised users, evidence: [access_reviews, sod_violations], tests: [no_orphaned_staff]}
+  - {id: SOC2-CC6.2, framework: soc2, area: Logical access, title: Access is granted and removed through an approved process, evidence: [access_reviews, change_sets], tests: [high_risk_two_checkers]}
+  - {id: SOC2-CC6.3, framework: soc2, area: Logical access, title: Access is reviewed and removed when no longer needed, evidence: [access_reviews, sod_violations], tests: [sod_open_blockers]}
+  - {id: SOC2-CC6.6, framework: soc2, area: Threats to access, title: Threats from outside the system boundary are managed, evidence: [session_terminations, change_risk_holds], tests: []}
+  - {id: SOC2-CC6.7, framework: soc2, area: Threats to access, title: Data is protected when it moves or is kept, evidence: [retention_certs], tests: []}
+  - {id: SOC2-CC6.8, framework: soc2, area: Threats to access, title: Unusual or unauthorised changes are prevented and detected, evidence: [change_risk_holds, flag_changes], tests: [high_risk_two_checkers]}
+  - {id: SOC2-CC7.2, framework: soc2, area: Monitoring, title: System activity is monitored for anomalies, evidence: [incidents, audit_chain], tests: [chain_verifies]}
+  - {id: SOC2-CC7.3, framework: soc2, area: Monitoring, title: Security events are evaluated, evidence: [incidents, change_risk_holds], tests: []}
+  - {id: SOC2-CC7.4, framework: soc2, area: Monitoring, title: Incidents are responded to and recovered from, evidence: [incidents], tests: []}
+  - {id: SOC2-CC8.1, framework: soc2, area: Change management, title: Changes are authorised, tested and approved before they go live, evidence: [change_sets, flag_changes, audit_extract], tests: [high_risk_two_checkers]}

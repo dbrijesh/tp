@@ -1,0 +1,86 @@
+"""Generates docs/openapi.json, docs/ERROR_CODES.md and docs/TRACEABILITY.md from the code and the spec.
+Run with the backend virtualenv:  backend/.venv/Scripts/python scripts/gen_docs.py   (or .venv/bin/python on macOS/Linux)."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.core.errors import ERROR_CODES  # noqa: E402
+from app.core.screens import SCREENS  # noqa: E402
+from app.main import app  # noqa: E402
+
+DOCS = ROOT / "docs"
+
+# requirement prefix -> (where it lives, tests that exercise it)
+MAP: dict[str, tuple[str, list[str]]] = {
+    "AUTH": ("backend/app/auth", ["test_phase1_identity"]), "PREF": ("backend/app/auth", ["test_phase1_identity"]), "ADM": ("backend/app/domain/admin", ["test_phase1_identity"]),
+    "DASH": ("backend/app/domain/dashboard", ["test_phase3_dashboard"]),
+    "ACCT": ("backend/app/domain/accounts", ["test_phase2_accounts_txns"]), "TXN": ("backend/app/domain/transactions", ["test_phase2_accounts_txns"]),
+    "XFER": ("backend/app/domain/payments/templates_router.py", ["test_phase4_payments"]), "PAY": ("backend/app/domain/payments", ["test_phase4_payments", "test_phase5_formats_payments"]),
+    "PAYEE": ("backend/app/domain/payees", ["test_phase4_payments"]), "APPR": ("backend/app/domain/approvals", ["test_phase4_payments", "test_phase1_identity"]),
+    "PP": ("backend/app/domain/pospay", ["test_phase6_pospay"]), "CHK": ("backend/app/domain/pospay", ["test_phase6_pospay"]),
+    "FRD": ("backend/app/domain/fraud", ["test_phase7_fraud", "test_v14_fraud_scenarios"]),
+    "LIQ": ("backend/app/domain/liquidity", ["test_phase9_liquidity"]), "REC": ("backend/app/domain/receivables", ["test_phase9_receivables_credit"]),
+    "LOAN": ("backend/app/domain/credit", ["test_phase9_receivables_credit"]), "CARD": ("backend/app/domain/credit", ["test_phase9_receivables_credit"]),
+    "RPT": ("backend/app/domain/reports, exports", ["test_v10_reports_files"]), "INT": ("backend/app/domain/integrations", ["test_v10_reports_files"]),
+    "ALRT": ("backend/app/domain/alerts", ["test_phase8_comms"]), "MSG": ("backend/app/domain/messaging", ["test_phase8_comms"]),
+    "HELP": ("backend/app/domain/help", ["test_v11_help"]), "BO": ("backend/app/domain/backoffice, fraud/bo_*", ["test_v12_backoffice"]), "AI": ("backend/app/domain/assistant", ["test_v13_assistant"]),
+}
+FEATURE_DIR = {"AUTH": "auth", "PREF": "profile", "ADM": "admin", "DASH": "dashboard", "ACCT": "accounts", "TXN": "transactions", "XFER": "transfers", "PAY": "payments", "PAYEE": "payees", "APPR": "approvals", "PP": "fraud",
+               "CHK": "fraud", "FRD": "fraud", "LIQ": "liquidity", "REC": "receivables", "LOAN": "credit", "CARD": "credit", "RPT": "reports", "INT": "integration", "ALRT": "comms", "MSG": "comms", "HELP": "learn",
+               "BO": "backoffice", "AI": "learn"}
+
+
+def gen_openapi() -> int:
+    spec = app.openapi()
+    (DOCS / "openapi.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+    return sum(len(v) for v in spec["paths"].values())
+
+
+def gen_errors() -> None:
+    lines = ["# Error codes", "", "Every error response has the shape `{\"error\": {\"code\", \"message\", \"details\", \"trace_id\"}}`. Messages are written for end users; `details` carries field errors and hints.", "",
+             "| Code | HTTP | Default message |", "|---|---|---|"]
+    for code, (status, msg) in sorted(ERROR_CODES.items()):
+        lines.append(f"| `{code}` | {status} | {msg} |")
+    (DOCS / "ERROR_CODES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def gen_traceability() -> tuple[int, int]:
+    spec = (DOCS / "SPEC.md").read_text(encoding="utf-8")
+    reqs: list[tuple[str, str]] = []
+    for m in re.finditer(r"^- \*\*([A-Z]+-\d+)\*\*\s*(.*)$", spec, re.M):
+        reqs.append((m.group(1), re.sub(r"\*\*|`", "", m.group(2))[:110].strip()))
+    tests_dir = ROOT / "backend" / "tests"
+    test_text = {p.stem: p.read_text(encoding="utf-8", errors="ignore") for p in tests_dir.glob("test_*.py")}
+    code_text = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in (ROOT / "backend" / "app").rglob("*.py"))
+    fe_root = ROOT / "frontend" / "src"
+    fe_text = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in fe_root.rglob("*.ts*")) if fe_root.exists() else ""
+    rows, unmapped = [], 0
+    for rid, text in reqs:
+        pre = rid.split("-")[0]
+        where, tests = MAP.get(pre, ("", []))
+        if not where:
+            unmapped += 1
+        in_code = rid in code_text
+        in_tests = [t for t in tests if t in test_text]
+        fe = f"frontend/src/features/{FEATURE_DIR[pre]}" if pre in FEATURE_DIR and (fe_root / "features" / FEATURE_DIR[pre]).exists() else ""
+        rows.append(f"| {rid} | {text.replace('|', '/')} | {where}{' (cited in code)' if in_code else ''} | {', '.join(in_tests)} | {fe} |")
+    out = ["# Traceability", "", "Generated by `scripts/gen_docs.py`. Each requirement ID from `docs/SPEC.md` section 7 maps to the module that implements it, the test files that exercise that module and the frontend feature folder.",
+           "Coverage is by module: a requirement is covered when its module's tests pass; see `docs/PHASE_NOTES.md` for what each phase simplified.", "", f"Requirements found: **{len(reqs)}**. Unmapped prefixes: **{unmapped}**.", "",
+           "| ID | Requirement | Backend module | Tests | Frontend |", "|---|---|---|---|---|", *rows, "", "## Screens and help", "", "| screenId | Route | Area | Help article |", "|---|---|---|---|"]
+    for sid, title, path, area, _s, _st in SCREENS:
+        out.append(f"| `{sid}` | `{path}` | {area} | screen-{sid} |")
+    (DOCS / "TRACEABILITY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    return len(reqs), unmapped
+
+
+if __name__ == "__main__":
+    n_paths = gen_openapi()
+    gen_errors()
+    n, un = gen_traceability()
+    print(f"openapi: {n_paths} operations; error codes: {len(ERROR_CODES)}; requirements: {n} (unmapped {un}); screens: {len(SCREENS)}")

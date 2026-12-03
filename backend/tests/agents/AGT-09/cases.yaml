@@ -1,0 +1,3 @@
+# Golden set for AGT-09 Recipient Change Guard.
+cases:
+- {id: unknown-recipient, input: "Check Nonexistent Supplies Inc", tools: [payee_change_review], must_contain: ["could not find"]}

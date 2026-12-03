@@ -1,0 +1,21 @@
+key: approval.wire_new_payee
+kind: approval
+name: Wires to new payees need two approvers
+description: A wire to a payee added in the last 30 days needs dual approval. Larger wires to any payee need a treasurer as well.
+body:
+  combine: strictest
+  rules:
+    - id: new_payee_wire
+      priority: 100
+      when: {all: [{fact: rail, op: in, value: [wire_domestic, wire_intl]}, {fact: payee_age_days, op: lt, value: 30}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}], reason: "Wire to a payee added in the last 30 days."}
+    - id: large_wire
+      priority: 90
+      when: {all: [{fact: rail, op: in, value: [wire_domestic, wire_intl]}, {fact: amount_base, op: gte, value: 1000000}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}, {type: role, role: treasurer}], reason: "Wire of one million or more."}
+  default: {decision: allow}
+tests:
+  - {name: 10-day-old payee needs two approvals, given: {rail: wire_domestic, payee_age_days: 10, amount_base: 5000}, expect: {decision: require_approval, matched_rule: new_payee_wire, obligation_count: 1}}
+  - {name: old payee small wire is allowed, given: {rail: wire_domestic, payee_age_days: 400, amount_base: 5000}, expect: {decision: allow}}
+  - {name: large wire needs a treasurer, given: {rail: wire_intl, payee_age_days: 400, amount_base: 2500000}, expect: {decision: require_approval, matched_rule: large_wire, obligation_count: 2}}
+  - {name: ACH is not covered, given: {rail: ach_credit, payee_age_days: 1, amount_base: 90000000}, expect: {decision: allow}}

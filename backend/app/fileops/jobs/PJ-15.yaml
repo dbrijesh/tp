@@ -1,0 +1,14 @@
+id: PJ-15
+name: 'Purge: Check image index entries'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:10
+  business_days_only: false
+schedule_text: Weekly Sun 03:10
+depends_on: []
+handler: job.pj_15
+calendar: bank
+notes: ''

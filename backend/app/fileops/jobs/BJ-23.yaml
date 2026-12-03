@@ -1,0 +1,11 @@
+id: BJ-23
+name: Secure message housekeeping
+schedule:
+  kind: daily
+  times:
+  - 01:30
+  business_days_only: false
+schedule_text: Daily 01:30
+depends_on: []
+handler: job.bj_23
+calendar: bank

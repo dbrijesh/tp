@@ -1,0 +1,36 @@
+id: FI-101
+name: Holiday calendars
+partner: REFERENCE_DATA
+direction: in
+format: CSV
+channel: sftp
+layout: FI-101-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 1
+  times:
+  - 03:00
+frequency_text: Monthly
+sla: {}
+loads_into:
+- holiday
+file_pattern: FI-101_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: reference_data@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

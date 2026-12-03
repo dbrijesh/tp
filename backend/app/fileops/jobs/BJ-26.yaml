@@ -1,0 +1,11 @@
+id: BJ-26
+name: Billing extract build for FI-137 and FI-138
+schedule:
+  kind: daily
+  times:
+  - '21:45'
+  business_days_only: false
+schedule_text: Daily 21:45; month-end final
+depends_on: []
+handler: job.bj_26
+calendar: bank

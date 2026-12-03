@@ -1,0 +1,14 @@
+id: PJ-01
+name: 'Purge: Expired sessions, refresh tokens and step-up challenges'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:00
+  business_days_only: false
+schedule_text: Weekly Sun 03:00
+depends_on: []
+handler: job.pj_01
+calendar: bank
+notes: ''

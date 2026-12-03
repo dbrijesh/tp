@@ -1,0 +1,248 @@
+# Semantic layer (RPT2-15..17). Models, dimensions and measures that reports, the designer, dashboards and agents query.
+# Dotted columns ("account.currency") use the model's `joins`. `scope.company` and `scope.account` drive row-level security (RPT2-11).
+models:
+  - id: balances
+    label: Account balances (latest)
+    table: AccountBalance
+    scope: {company: company_id, account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: null
+    dimensions:
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      currency: {column: account.currency, label: Currency}
+      region: {column: account.currency, derive: region, label: Region}
+      bank: {column: account.bank_name, label: Bank}
+      subtype: {column: account.account_subtype, label: Account sub-type}
+      entity: {column: account.legal_entity_id, label: Entity}
+    measures:
+      accounts: {agg: count, label: Accounts, definition: Number of accounts in the result.}
+      ledger: {agg: sum, column: current_ledger, money: true, label: Ledger balance, definition: Sum of current ledger balances.}
+      available: {agg: sum, column: current_available, money: true, label: Available balance, definition: Sum of balances that can be used now.}
+      collected: {agg: sum, column: collected, money: true, label: Collected balance, definition: Sum of collected funds.}
+      float_1day: {agg: sum, column: float_1day, money: true, label: 1-day float, definition: Deposits that become available in one business day.}
+      float_2plus: {agg: sum, column: float_2plus, money: true, label: 2+ day float, definition: Deposits that become available in two or more business days.}
+      total_float: {agg: sum, column: total_float, money: true, label: Total float, definition: All float on the accounts.}
+      holds: {agg: sum, column: hold_amount, money: true, label: Holds, definition: Amounts held against the accounts.}
+      target: {agg: sum, column: account.target_balance, money: true, label: Target balance, definition: Sum of the target balances set on the accounts.}
+      negative_accounts: {agg: count_where, column: current_ledger, lt: 0, label: Accounts below zero, definition: Accounts whose ledger balance is below zero.}
+  - id: transactions
+    label: Account transactions
+    table: Transaction
+    scope: {company: company_id, account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: posted_date
+    dimensions:
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      currency: {column: currency, label: Currency}
+      region: {column: currency, derive: region, label: Region}
+      rail: {column: rail, label: Rail}
+      sub_type: {column: rail_subtype, label: Sub-type}
+      sec_code: {column: sec_code, label: SEC code}
+      type_code: {column: bai_type_code, label: BAI type code}
+      category: {column: category, label: Category}
+      direction: {column: dc, label: Debit or credit}
+      status: {column: status, label: Status}
+      description: {column: description, label: Description}
+      day: {column: posted_date, label: Day}
+      month: {column: posted_date, grain: month, label: Month}
+      entity: {column: account.legal_entity_id, label: Legal entity}
+    measures:
+      count: {agg: count, label: Transactions, definition: Number of transactions.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of transaction amounts (debits and credits both positive).}
+      debits: {agg: sum_where, column: amount, where: {dc: D}, money: true, label: Debits, definition: Sum of debit transactions.}
+      credits: {agg: sum_where, column: amount, where: {dc: C}, money: true, label: Credits, definition: Sum of credit transactions.}
+      average: {agg: avg, column: amount, money: true, label: Average amount, definition: Average transaction amount.}
+      largest: {agg: max, column: amount, money: true, label: Largest, definition: Largest single transaction.}
+      returned: {agg: count_where, column: status, in: [returned], label: Returned, definition: Transactions that were returned.}
+      return_rate: {agg: ratio, numerator: returned, denominator: count, label: Return rate, definition: Returned transactions divided by all transactions.}
+  - id: payments
+    label: Payments
+    table: Payment
+    scope: {company: company_id, account: debit_account_id}
+    joins: {account: {table: Account, local: debit_account_id}}
+    date: value_date
+    dimensions:
+      rail: {column: rail, label: Rail}
+      payment_type: {column: payment_type, label: Payment type}
+      sub_type: {column: payment_subtype, label: Sub-type}
+      sec_code: {column: sec_code, label: SEC code}
+      status: {column: status, label: Status}
+      currency: {column: currency, label: Currency}
+      region: {column: currency, derive: region, label: Region}
+      account: {column: debit_account_id, label: Debit account}
+      account_name: {column: account.nickname, label: Debit account name}
+      recipient: {column: payee_name, label: Recipient}
+      entry_mode: {column: entry_mode, label: Entry mode}
+      direction: {column: direction, label: Incoming or outgoing}
+      risk_band: {column: risk_band, label: Risk band}
+      creator: {column: created_by, label: Created by}
+      day: {column: value_date, label: Value date}
+      month: {column: value_date, grain: month, label: Month}
+      entity: {column: account.legal_entity_id, label: Legal entity}
+    measures:
+      count: {agg: count, label: Payments, definition: Number of payments.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of payment amounts in their own currency.}
+      base_amount: {agg: sum, column: base_amount, money: true, label: Amount (base currency), definition: Sum of payment amounts converted to the base currency.}
+      average: {agg: avg, column: amount, money: true, label: Average amount, definition: Average payment amount.}
+      largest: {agg: max, column: amount, money: true, label: Largest, definition: Largest single payment.}
+      failed: {agg: count_where, column: status, in: [REJECTED_BY_BANK, FORMAT_REJECTED, EXPIRED, REJECTED_BY_APPROVER, REVERSED], label: Failed, definition: Payments the bank rejected, expired, or that were reversed or rejected by an approver.}
+      failure_rate: {agg: ratio, numerator: failed, denominator: count, label: Failure rate, definition: Failed payments divided by all payments.}
+      pending: {agg: count_where, column: status, in: [PENDING_APPROVAL, PENDING_RELEASE, DRAFT], label: Not yet sent, definition: Payments still waiting for approval, release or submission.}
+  - id: transfers
+    label: Transfers between accounts
+    table: Payment
+    fixed: {rail: book}
+    scope: {company: company_id, account: debit_account_id}
+    joins: {account: {table: Account, local: debit_account_id}}
+    date: value_date
+    dimensions:
+      status: {column: status, label: Status}
+      currency: {column: currency, label: Currency}
+      from_account: {column: debit_account_id, label: From account}
+      to_account: {column: credit_account_id, label: To account}
+      entry_mode: {column: entry_mode, label: Entry mode}
+      day: {column: value_date, label: Value date}
+      month: {column: value_date, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Transfers, definition: Number of transfers.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of transfer amounts.}
+      average: {agg: avg, column: amount, money: true, label: Average amount, definition: Average transfer amount.}
+      failed: {agg: count_where, column: status, in: [REJECTED_BY_BANK, FORMAT_REJECTED, EXPIRED, REJECTED_BY_APPROVER, REVERSED], label: Failed, definition: Transfers that did not complete.}
+      failure_rate: {agg: ratio, numerator: failed, denominator: count, label: Failure rate, definition: Failed transfers divided by all transfers.}
+  - id: recipients
+    label: Recipients
+    table: Payee
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      type: {column: type, label: Type}
+      status: {column: status, label: Status}
+      country: {column: country, label: Country}
+      screening: {column: screening_status, label: Screening status}
+      default_rail: {column: default_rail, label: Default rail}
+      created_by: {column: created_by, label: Created by}
+    measures:
+      count: {agg: count, label: Recipients, definition: Number of recipients.}
+      on_hold: {agg: count_where, column: status, in: [hold, suspended], label: On hold, definition: Recipients on hold or suspended.}
+      pending: {agg: count_where, column: status, in: [pending_approval], label: Waiting for approval, definition: Recipients not yet approved.}
+  - id: positive_pay
+    label: Positive pay exceptions
+    table: PPException
+    scope: {company: company_id, account: account_id}
+    joins: {account: {table: Account, local: account_id}}
+    date: exception_date
+    dimensions:
+      kind: {column: kind, label: Check or ACH}
+      status: {column: status, label: Status}
+      account: {column: account_id, label: Account}
+      account_name: {column: account.nickname, label: Account name}
+      sec_code: {column: sec_code, label: SEC code}
+      originator: {column: originator_name, label: Originator}
+      decided_by: {column: decision_by, label: Decided by}
+      day: {column: exception_date, label: Day}
+      month: {column: exception_date, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Exceptions, definition: Number of exceptions.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of exception amounts.}
+      open: {agg: count_where, column: status, in: [open], label: Open, definition: Exceptions waiting for a decision.}
+      returned: {agg: count_where, column: status, in: [returned], label: Returned, definition: Exceptions decided as return.}
+      paid: {agg: count_where, column: status, in: [paid], label: Paid, definition: Exceptions decided as pay.}
+      defaulted: {agg: count_where, column: status, in: [default_returned, default_paid], label: Decided by default, definition: Exceptions decided by the default decision at cut-off.}
+      return_rate: {agg: ratio, numerator: returned, denominator: count, label: Return rate, definition: Returned exceptions divided by all exceptions.}
+      default_rate: {agg: ratio, numerator: defaulted, denominator: count, label: Default rate, definition: Exceptions decided by default divided by all exceptions.}
+  - id: ach_rules
+    label: ACH authorization rules
+    table: AchFilterRule
+    scope: {company: company_id, account: account_id}
+    date: null
+    dimensions:
+      account: {column: account_id, label: Account}
+      rule_type: {column: rule_type, label: Rule type}
+      approval: {column: approval_status, label: Approval status}
+      sync: {column: sync_status, label: Sync status}
+      originator: {column: originator_name, label: Originator}
+      expires: {column: expires_at, label: Expiry date}
+    measures:
+      count: {agg: count, label: Rules, definition: Number of rules.}
+      pending: {agg: count_where, column: approval_status, in: [pending], label: Waiting for approval, definition: Rules not yet approved.}
+      rejected_by_hub: {agg: count_where, column: sync_status, in: [Rejected by PEP+], label: Rejected by PEP+, definition: Rules PEP+ refused.}
+  - id: stops
+    label: Stop payments
+    table: StopPayment
+    scope: {company: company_id, account: account_id}
+    date: issue_date
+    dimensions:
+      kind: {column: kind, label: Check or ACH}
+      status: {column: status, label: Status}
+      host_status: {column: host_status, label: Host status}
+      reason: {column: reason_code, label: Reason}
+      account: {column: account_id, label: Account}
+      expires: {column: expires_at, label: Expiry date}
+    measures:
+      count: {agg: count, label: Stops, definition: Number of stop payments.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of stop amounts.}
+      hits: {agg: sum, column: hit_count, label: Hits, definition: Times a presented item matched a stop.}
+      fees: {agg: sum, column: fee, money: true, label: Fees, definition: Fees charged for stops.}
+  - id: files
+    label: Files
+    table: FileInstance
+    scope: {company: company_id}
+    date: received_at
+    dimensions:
+      interface: {column: interface_code, label: Interface}
+      direction: {column: direction, label: Direction}
+      status: {column: status, label: Status}
+      channel: {column: channel, label: Channel}
+      day: {column: received_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Files, definition: Number of files.}
+      bytes: {agg: sum, column: size_bytes, label: Bytes, definition: Total file size in bytes.}
+      rejected: {agg: count_where, column: status, in: [rejected, duplicate], label: Rejected, definition: Files rejected or quarantined as duplicates.}
+      reject_rate: {agg: ratio, numerator: rejected, denominator: count, label: Reject rate, definition: Rejected files divided by all files.}
+  - id: jobs
+    label: File and batch job runs
+    table: JobRun
+    scope: {}
+    date: started_at
+    bank_only: true
+    dimensions:
+      job: {column: job_code, label: Job}
+      status: {column: status, label: Status}
+      trigger: {column: trigger, label: Trigger}
+      failed_stage: {column: failed_stage, label: Failed stage}
+      day: {column: started_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Runs, definition: Number of job runs.}
+      failed: {agg: count_where, column: status, in: [failed], label: Failed, definition: Runs that failed.}
+      success_rate: {agg: ratio_complement, numerator: failed, denominator: count, label: Success rate, definition: Runs that did not fail divided by all runs.}
+  - id: users
+    label: Users
+    table: User
+    scope: {company: company_id}
+    date: last_login_at
+    dimensions:
+      type: {column: user_type, label: User type}
+      status: {column: status, label: Status}
+      role: {column: staff_role, label: Staff role}
+      last_login: {column: last_login_at, grain: day, label: Last login day}
+    measures:
+      count: {agg: count, label: Users, definition: Number of users.}
+      locked: {agg: count_where, column: status, in: [locked], label: Locked, definition: Users locked out.}
+      never_logged_in: {agg: count_where, column: first_login_done, in: [false], label: Never signed in, definition: Users who have not completed a first sign-in.}
+  - id: audit
+    label: Audit events
+    table: AuditEvent
+    scope: {company: company_id}
+    date: occurred_at
+    dimensions:
+      action: {column: action, label: Action}
+      object_type: {column: object_type, label: Object type}
+      actor: {column: actor_user_id, label: Actor}
+      actor_type: {column: actor_type, label: Actor type}
+      outcome: {column: outcome, label: Outcome}
+      day: {column: occurred_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Events, definition: Number of audit events.}
+      denied: {agg: count_where, column: outcome, in: [denied, failure], label: Denied or failed, definition: Events that were refused or failed.}

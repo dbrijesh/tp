@@ -1,0 +1,37 @@
+id: FI-013
+name: Loan billing notices
+partner: MF_LOANS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-013-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 1
+  times:
+  - 03:00
+frequency_text: Monthly + on bill
+sla: {}
+loads_into:
+- document
+- loan
+file_pattern: FI-013_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_loans@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

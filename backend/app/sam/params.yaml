@@ -1,0 +1,208 @@
+# SAM-103 system parameters. Each entry says what the setting is, its limits and whether it needs a restart. Values are changed through the two-person approval flow.
+- key: session.idle_timeout_seconds
+  type: int
+  default: 900
+  min: 120
+  max: 3600
+  description: How long a signed-in person can be inactive before they are signed out.
+  owner: Security
+  restart: false
+- key: session.warning_seconds
+  type: int
+  default: 120
+  min: 30
+  max: 600
+  description: How long before sign-out the warning appears.
+  owner: Security
+  restart: false
+- key: agents.max_tool_calls
+  type: int
+  default: 20
+  min: 1
+  max: 60
+  description: The most look-ups an assistant can make in one run. The agent's own limit applies if it is lower.
+  owner: Platform
+  restart: false
+- key: exports.max_rows
+  type: int
+  default: 100000
+  min: 1000
+  max: 1000000
+  description: The most rows one export job can return.
+  owner: Operations
+  restart: false
+- key: fileops.sla_check_minutes
+  type: int
+  default: 15
+  min: 1
+  max: 120
+  description: How often the file monitor checks for late files.
+  owner: FileOps
+  restart: true
+- key: portal.banner_text
+  type: text
+  default: ""
+  max: 200
+  description: A short notice shown at the top of the client portal. Leave empty for none.
+  owner: Communications
+  restart: false
+- key: retention.pj_01_days
+  type: int
+  default: 30
+  min: 0
+  max: 36500
+  description: How many days expired sessions, refresh tokens and step-up challenges are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_02_days
+  type: int
+  default: 730
+  min: 0
+  max: 36500
+  description: How many days login events and device history are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_03_days
+  type: int
+  default: 396
+  min: 0
+  max: 36500
+  description: How many days in-app alerts (read and archived) are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_04_days
+  type: int
+  default: 396
+  min: 0
+  max: 36500
+  description: How many days notification delivery log and dev outbox are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_05_days
+  type: int
+  default: 0
+  min: 0
+  max: 36500
+  description: How many days secure message attachments past expiry are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_06_days
+  type: int
+  default: 2555
+  min: 0
+  max: 36500
+  description: How many days closed secure message threads are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_07_days
+  type: int
+  default: 7
+  min: 0
+  max: 36500
+  description: How many days export job files are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_08_days
+  type: int
+  default: 90
+  min: 0
+  max: 36500
+  description: How many days report run output files are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_09_days
+  type: int
+  default: 396
+  min: 0
+  max: 36500
+  description: How many days payment import files and import errors are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_10_days
+  type: int
+  default: 90
+  min: 0
+  max: 36500
+  description: How many days fileops staging records and resolved reject records are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_11_days
+  type: int
+  default: 2555
+  min: 0
+  max: 36500
+  description: How many days fileops archived files and special report files are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_12_days
+  type: int
+  default: 396
+  min: 0
+  max: 36500
+  description: How many days tibco message log are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_13_days
+  type: int
+  default: 396
+  min: 0
+  max: 36500
+  description: How many days agent run logs and tool call payloads are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_14_days
+  type: int
+  default: 2555
+  min: 0
+  max: 36500
+  description: How many days balances, transactions, statements and payments are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_15_days
+  type: int
+  default: 2555
+  min: 0
+  max: 36500
+  description: How many days check image index entries are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_16_days
+  type: int
+  default: 90
+  min: 0
+  max: 36500
+  description: How many days draft payments never submitted are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_17_days
+  type: int
+  default: 2555
+  min: 0
+  max: 36500
+  description: How many days closed and deleted users' personal data are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_18_days
+  type: int
+  default: 0
+  min: 0
+  max: 36500
+  description: How many days audit events are kept before the purge job removes them. 0 means never purge.
+  owner: Compliance
+  restart: false
+- key: retention.pj_04_outbox_days
+  type: int
+  default: 30
+  min: 1
+  max: 3650
+  description: How many days the development outbox is kept.
+  owner: Operations
+  restart: false
+- key: messaging.autoclose_days
+  type: int
+  default: 7
+  min: 1
+  max: 3650
+  description: How many days a resolved conversation waits before it closes by itself.
+  owner: Operations
+  restart: false

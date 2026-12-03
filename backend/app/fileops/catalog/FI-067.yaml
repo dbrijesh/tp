@@ -1,0 +1,39 @@
+id: FI-067
+name: ARPS exception items
+partner: SMS_ARP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-067-fixed
+handler: arps_exceptions
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - 07:30
+frequency_text: Business days 07:30
+sla:
+  latest: 08:00
+loads_into:
+- pp_exception (check)
+file_pattern: FI-067_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: true
+contacts:
+- name: Positive pay operations
+  role: primary
+  email: arps@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream:
+- BJ-11
+host_file_name: PPEXC02

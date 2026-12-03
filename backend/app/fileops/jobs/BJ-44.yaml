@@ -1,0 +1,11 @@
+id: BJ-44
+name: Audit chain seal
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "01:30"
+schedule_text: Daily 01:30
+depends_on: []
+handler: bankadmin.bj_44
+calendar: bank

@@ -1,0 +1,122 @@
+reports:
+- id: R-CHK-01
+  name: Check image report (images with data, PDF)
+  category: Check services
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Check image report (images with data, PDF)
+  status: ok
+  data_source: presented
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields:
+      - check_number
+      - presented_date
+      - account_name
+      - payee
+      - amount
+      - match
+    summary:
+      group_by: &id002
+      - account_name
+      - match
+      measures: &id001
+      - count
+      - amount
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-CHK-02
+  name: Deposited items
+  category: Check services
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Deposited items
+  status: no_source
+  data_source: null
+  note: Deposited item detail is not stored in this demo.
+  variants:
+    summary: &id003 {}
+    detail: *id003
+  parameters:
+  - date_range
+- id: R-CHK-03
+  name: Returned deposited items
+  category: Check services
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Returned deposited items
+  status: no_source
+  data_source: null
+  note: Returned deposited items are not stored in this demo.
+  variants:
+    summary: &id004 {}
+    detail: *id004
+  parameters:
+  - date_range
+- id: R-CHK-04
+  name: CDA funding requirement
+  category: Check services
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: CDA funding requirement
+  status: no_source
+  data_source: null
+  note: CDA funding data is not part of the reporting data yet.
+  variants:
+    summary: &id005 {}
+    detail: *id005
+  parameters:
+  - date_range

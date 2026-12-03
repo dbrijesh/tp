@@ -1,0 +1,4 @@
+code: top5_15d
+name: Top 5 customers pay 15 days late
+description: The five customers with the most open invoices each pay about two weeks late.
+levers: [{type: delay_receipts, counterparty: "@top5_customers", weeks: 2}]

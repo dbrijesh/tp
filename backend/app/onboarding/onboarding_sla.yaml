@@ -1,0 +1,7 @@
+# SAM-150: target hours per stage by segment. The clock pauses while the case waits on the applicant. Amber at 75 percent of the target, red when breached.
+amber_at: 0.75
+default_hours: {application: 4, identity_kyb: 24, documents: 72, products: 24, approval: 48, agreements: 72, setup: 48, activation: 8}
+by_segment:
+  corporate:      {identity_kyb: 48, approval: 96, setup: 96}
+  public:         {identity_kyb: 48, approval: 120}
+  small_business: {identity_kyb: 12, approval: 24}

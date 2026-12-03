@@ -1,0 +1,16 @@
+key: approval.wire_template_small
+kind: approval
+name: Small template wires need one approver
+description: A wire under $50,000 sent from a template needs one approver.
+body:
+  combine: strictest
+  rules:
+    - id: small_template_wire
+      priority: 50
+      when: {all: [{fact: iso_family, op: eq, value: wire}, {fact: from_template, op: eq, value: true}, {fact: amount_base, op: lt, value: 50000}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "Wire under $50,000 from a template."}
+  default: {decision: allow}
+tests:
+  - {name: small template wire needs one, given: {iso_family: wire, from_template: true, amount_base: 20000}, expect: {decision: require_approval, matched_rule: small_template_wire, obligation_count: 1}}
+  - {name: free-form wire is not covered, given: {iso_family: wire, from_template: false, amount_base: 20000}, expect: {decision: allow}}
+  - {name: large template wire is not covered, given: {iso_family: wire, from_template: true, amount_base: 60000}, expect: {decision: allow}}

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Flow Studio — 13-week projection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C2B1A;--muted:#5E6B5C;--page:#F4F7F3;--line:#E3E8E2;--g9:#1F5C1A;--g7:#2E7D25;--g5:#54B848;--g3:#9ED593;--g1:#DDF1D9;--g0:#F1F9EF;--n7:#9A3412;--n5:#E8590C;--n0:#FFF1E8;--slate:#334155;--blue:#2F6FB0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--g7)}a:hover{color:var(--g9)}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:8px 12px;border-radius:8px;color:#3E4A3C;text-decoration:none}
+nav a.on{background:var(--g0);color:var(--g9);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+h1{margin:0;font:700 32px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.4px}
+h2{margin:0;font:600 16px 'Space Grotesk',Inter,sans-serif}
+.sub{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kv{font:700 30px 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px;letter-spacing:-.4px}
+.layout{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:16px}
+.main{flex:999 1 720px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.chip{font:600 13px 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--g9);background:#EAF6E7;border:1px solid #C5E6BE;border-radius:6px;padding:1px 6px}
+.chip.neg{color:var(--n7);background:var(--n0);border-color:#F7C9AD}
+.lever{padding:12px 0;border-top:1px solid #EEF2ED}
+.lever:first-of-type{border-top:0}
+.lever label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;gap:8px}
+.lever .v{font:600 13px 'Space Grotesk',sans-serif;color:var(--g9);background:var(--g0);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.lever .hint{font-size:12px;color:var(--muted);margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--g7);margin-top:8px;height:24px}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+.toggle input{width:20px;height:20px;accent-color:var(--g7)}
+.btn{font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #D5DDD3;background:#fff;color:var(--ink)}
+.btn:hover{border-color:var(--g5)}
+.btn.primary{background:var(--g7);border-color:var(--g7);color:#fff}
+.btn.primary:hover{background:var(--g9)}
+.seg{display:inline-flex;border:1px solid #D5DDD3;border-radius:10px;overflow:hidden}
+.seg button{font:500 13px Inter,sans-serif;background:#fff;border:0;padding:8px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.agent{background:var(--ink);color:#fff;border-radius:14px;padding:16px}
+.agent p{margin:8px 0 0;color:#DDE6DB;line-height:1.6}
+.agent .chip{background:#2A3A27;border-color:#3A4A36;color:#C5E6BE}
+.agent .chip.neg{background:#3A2418;border-color:#5A3420;color:#FFB27A}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #EEF2ED}
+td.r,th.r{text-align:right}
+@media (prefers-reduced-motion: no-preference){.ease path,.ease rect,.ease circle{transition:all .25s ease-out}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#54B848"/><path d="M8 18 L13 10 L16 15 L20 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo Bank <span style="font:400 13px Inter;color:var(--muted)">eTreasury</span></div>
+  <nav aria-label="Main"><a href="Main.html">Dashboards</a><a href="#">Accounts</a><a href="#">Payments</a><a class="on" href="#">Liquidity</a><a href="Brief.html">Reports</a></nav>
+</div></header>
+
+<div class="wrap" style="padding-top:20px;padding-bottom:40px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+    <div>
+      <div class="sub" style="margin-bottom:4px">Liquidity · Cash Flow Studio</div>
+      <h1>13-week cash projection</h1>
+      <div class="sub" style="margin-top:6px">Northwind Holdings · APAC entities · USD · refreshed today 7:10 AM ET after prior-day files loaded</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="vBand" class="on">Range</button>
+        <button type="button" id="vPaths">Paths</button>
+      </div>
+      <button class="btn" type="button" id="reset">Reset to base</button>
+      <button class="btn primary" type="button">Save scenario</button>
+    </div>
+  </div>
+
+  <div class="kpis" style="margin-top:16px">
+    <div class="card"><div class="sub">Cash today</div><div class="kv">$412.6M</div><div class="sub">Opening balance, all APAC accounts</div></div>
+    <div class="card"><div class="sub">Lowest point (expected)</div><div class="kv" id="kLow">–</div><div class="sub" id="kLowW">–</div></div>
+    <div class="card"><div class="sub">Chance of going below buffer</div><div class="kv" id="kProb">–</div><div class="sub">Buffer: <span class="num" style="font-weight:600">$350M</span> minimum operating cash</div></div>
+    <div class="card"><div class="sub">Headroom at the low point</div><div class="kv" id="kHead">–</div><div class="sub">Cash + undrawn revolver ($75M) − buffer</div></div>
+  </div>
+
+  <div class="layout">
+    <div class="main">
+      <section class="card" aria-label="Projection chart">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline">
+          <h2>Projected cash · next 13 weeks</h2>
+          <span class="sub">Expected line with 80% range · actuals for the last 4 weeks</span>
+        </div>
+        <svg id="fan" class="ease" viewBox="0 0 900 360" width="100%" role="img" aria-label="Projected cash for 13 weeks with an 80 percent range, compared with the 350 million buffer"></svg>
+        <div class="legend">
+          <span><i style="background:#1C2B1A"></i>Actual</span>
+          <span><i style="background:#2E7D25"></i>Scenario (expected)</span>
+          <span><i style="background:#C5E6BE"></i>80% range</span>
+          <span><i style="background:#9AA79A"></i>Base case</span>
+          <span><i style="background:#E8590C"></i>Buffer $350M</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Chance of breach by week">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+          <h2>Chance of dropping below the buffer, by week</h2>
+          <span class="sub">From 2,000 simulated paths</span>
+        </div>
+        <svg id="prob" class="ease" viewBox="0 0 900 120" width="100%" role="img" aria-label="Breach probability per week"></svg>
+      </section>
+
+      <div class="grid2">
+        <section class="card" aria-label="Weekly inflows and outflows">
+          <h2>What comes in and goes out</h2>
+          <div class="sub">Inflows up, outflows down, net as dots · $M</div>
+          <svg id="flows" class="ease" viewBox="0 0 440 260" width="100%" role="img" aria-label="Weekly inflows and outflows by category"></svg>
+          <div class="legend">
+            <span><i style="background:#2E7D25"></i>Customers</span><span><i style="background:#9ED593"></i>Other in</span>
+            <span><i style="background:#E8590C"></i>Suppliers</span><span><i style="background:#334155"></i>Payroll</span><span><i style="background:#9A3412"></i>Tax, debt, capex</span>
+          </div>
+        </section>
+        <section class="card" aria-label="What moves the low point most">
+          <h2>What moves the low point most</h2>
+          <div class="sub">Change in lowest expected cash if each lever is pushed to its limit</div>
+          <svg id="tornado" class="ease" viewBox="0 0 440 260" width="100%" role="img" aria-label="Sensitivity of the lowest cash point to each lever"></svg>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Big known items">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2>Largest known items in the window</h2><span class="sub">Committed or scheduled · drives the shape of the line</span></div>
+        <div style="overflow-x:auto;margin-top:8px"><table>
+          <thead><tr><th>Week</th><th>Item</th><th>Source</th><th>Certainty</th><th class="r">Amount</th></tr></thead>
+          <tbody id="items"></tbody>
+        </table></div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="agent" aria-label="Scenario Simulator agent">
+        <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#9ED593"/></svg><strong style="font:700 15px 'Space Grotesk',sans-serif">Scenario Simulator</strong></div>
+        <div id="narr"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <button class="btn" type="button" id="fix" style="background:#2A3A27;border-color:#3A4A36;color:#fff">Find the smallest fix</button>
+        </div>
+        <div class="num" style="font-size:12px;color:#9FB09C;margin-top:10px">Numbers come from the simulation engine · the agent writes the words</div>
+      </section>
+
+      <section class="card" aria-label="Scenario levers">
+        <h2>What if…</h2>
+        <div class="sub" style="margin-bottom:6px">Move a lever; the projection reruns instantly</div>
+        <div class="lever"><label for="lPF">Pacific Freight pays late <span class="v" id="vPF"></span></label><div class="hint">Largest customer · $36M due in the window</div><input type="range" id="lPF" min="0" max="6" step="1" value="0"></div>
+        <div class="lever"><label for="lHC">Customer receipts come in lower <span class="v" id="vHC"></span></label><div class="hint">Applies to all customer receipts</div><input type="range" id="lHC" min="0" max="10" step="1" value="0"></div>
+        <div class="lever"><label for="lFX">EUR vs USD <span class="v" id="vFX"></span></label><div class="hint">EUR receipts 20% of customers · EUR payables 25% of suppliers</div><input type="range" id="lFX" min="-10" max="10" step="1" value="0"></div>
+        <div class="lever"><label for="lRV">Draw on revolver in week 5 <span class="v" id="vRV"></span></label><div class="hint">$75M undrawn · cost about 6.1% a year</div><input type="range" id="lRV" min="0" max="75" step="1" value="0"></div>
+        <div class="lever"><label class="toggle"><input type="checkbox" id="lCX"> Defer week 8 capex ($9M) to week 13</label></div>
+        <div class="lever"><label class="toggle"><input type="checkbox" id="lTX"> Pay the week 6 tax instalment early in week 4</label></div>
+      </section>
+    </aside>
+  </div>
+  <p class="sub" style="margin-top:18px">Demo data · Northwind Holdings · projection as of Mon 16 Nov 2026.</p>
+</div>
+
+<script>
+(function(){
+  var W=13, OPEN=412.6, BUF=350, REV=75;
+  var start=new Date(2026,10,16);
+  function wkLabel(i){var d=new Date(start);d.setDate(d.getDate()+7*i);return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];}
+  var base={
+    cust:[51,53,52,54,65,52,53,54,61,53,55,52,64],
+    pf:[0,0,0,0,14,0,0,0,10,0,0,0,12],
+    other:[3,3,3,3,3,3,3,3,3,3,3,3,3],
+    payroll:[4,25,4,25,4,25,4,25,4,25,4,25,4],
+    sup:[38,40,41,39,42,40,43,41,40,42,44,41,40],
+    tax:[0,0,0,0,0,26,0,0,0,0,0,0,12],
+    debt:[0,0,6,0,0,0,6,0,15,0,6,0,0],
+    capex:[0,0,0,0,0,0,0,9,0,4,0,5,0]
+  };
+  var actual=[398.2,405.1,401.7,412.6];
+  var el=function(id){return document.getElementById(id)};
+  var L={pf:0,hc:0,fx:0,rv:0,cx:false,tx:false}, view='band';
+
+  function flows(l){
+    var f={}; Object.keys(base).forEach(function(k){f[k]=base[k].slice()});
+    if(l.pf){ for(var i=0;i<W;i++){ if(base.pf[i]){ f.cust[i]-=base.pf[i]; var j=i+l.pf; if(j<W) f.cust[j]+=base.pf[i]; } } }
+    for(var i=0;i<W;i++){ f.cust[i]*= (1-l.hc/100); f.cust[i]+= f.cust[i]*0.2*l.fx/100; f.sup[i]+= f.sup[i]*0.25*l.fx/100; }
+    f.draw=new Array(W).fill(0); f.draw[4]=l.rv;
+    if(l.cx){ f.capex[7]-=9; f.capex[12]+=9; }
+    if(l.tx){ f.tax[5]-=26; f.tax[3]+=26; }
+    return f;
+  }
+  function project(l){
+    var f=flows(l), bal=OPEN, p50=[], lo=[], hi=[], prob=[], nets=[];
+    for(var i=0;i<W;i++){
+      var inn=f.cust[i]+f.other[i]+f.draw[i], out=f.payroll[i]+f.sup[i]+f.tax[i]+f.debt[i]+f.capex[i];
+      bal+=inn-out; nets.push(inn-out);
+      var s=3.5*Math.sqrt(i+1)*(1+l.hc/40+l.pf/20);
+      p50.push(bal); lo.push(bal-1.2816*s); hi.push(bal+1.2816*s);
+      prob.push(Phi((BUF-bal)/s));
+    }
+    var m=0; for(var i=1;i<W;i++) if(p50[i]<p50[m]) m=i;
+    var pm=0; for(var i=1;i<W;i++) if(prob[i]>prob[pm]) pm=i;
+    var drawn=l.rv;
+    return {f:f,p50:p50,lo:lo,hi:hi,prob:prob,nets:nets,min:p50[m],minW:m,pmax:prob[pm],pmaxW:pm,head:p50[m]+(REV-drawn)-BUF};
+  }
+  function Phi(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
+  function M(v){return (v<0?'−':'')+'$'+Math.abs(v).toFixed(1)+'M'}
+  function pct(p){return (p<0.01?'<1':Math.round(p*100))+'%'}
+
+  function drawFan(r,b){
+    var hiV=Math.max.apply(null,r.hi.concat(b.p50,actual,[OPEN])), loV=Math.min.apply(null,r.lo.concat([BUF-10]));
+    var TOP=Math.ceil((hiV+5)/25)*25, BOT=Math.floor((loV-5)/25)*25;
+    var x0=60,x1=880,y=function(v){return 20+(TOP-v)/(TOP-BOT)*290};
+    var X=function(i){return x0+(i+4)*( (x1-x0)/16 )}; // i from -4..12 (actual index -4..-1, projection 0..12)
+    var s='';
+    var ticks=[]; for(var tv=BOT; tv<=TOP; tv+=25) ticks.push(tv);
+    ticks.forEach(function(v){ s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#EEF2ED"/><text x="'+(x0-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="#5E6B5C" style="font:11px Space Grotesk,sans-serif">$'+v+'M</text>'; });
+    s+='<rect x="'+x0+'" y="'+y(BUF)+'" width="'+(x1-x0)+'" height="'+(y(BOT)-y(BUF))+'" fill="#FFF1E8" opacity=".55"/>';
+    s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y(BUF)+'" y2="'+y(BUF)+'" stroke="#E8590C" stroke-width="2" stroke-dasharray="6 5"/>';
+    s+='<text x="'+(x1-4)+'" y="'+(y(BUF)-6)+'" text-anchor="end" fill="#9A3412" style="font:600 12px Inter,sans-serif">Buffer $350M</text>';
+    var tx=X(-1); s+='<line x1="'+tx+'" x2="'+tx+'" y1="14" y2="316" stroke="#1C2B1A" stroke-dasharray="2 4"/><text x="'+(tx+6)+'" y="24" fill="#1C2B1A" style="font:600 11px Inter,sans-serif">Today</text>';
+    if(view==='band'){
+      var up='', dn='';
+      for(var i=0;i<W;i++){ up+=(i?'L':'M')+X(i)+','+y(r.hi[i]).toFixed(1); }
+      for(var i=W-1;i>=0;i--){ dn+='L'+X(i)+','+y(r.lo[i]).toFixed(1); }
+      s+='<path d="M'+tx+','+y(OPEN)+' '+up.replace(/^M/,'L')+dn+'Z" fill="#C5E6BE" opacity=".75"/>';
+    } else {
+      var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+      for(var k=0;k<40;k++){ var d='M'+tx+','+y(OPEN), acc=0; for(var i=0;i<W;i++){ acc+= (rnd()+rnd()+rnd()-1.5)*4.2*(1+L.hc/40+L.pf/20); var v=r.p50[i]+acc; d+=' L'+X(i)+','+y(v).toFixed(1);} s+='<path d="'+d+'" fill="none" stroke="#54B848" stroke-opacity=".22" stroke-width="1.2"/>'; }
+    }
+    var bp='M'+tx+','+y(OPEN); for(var i=0;i<W;i++) bp+=' L'+X(i)+','+y(b.p50[i]).toFixed(1);
+    s+='<path d="'+bp+'" fill="none" stroke="#9AA79A" stroke-width="2" stroke-dasharray="5 4"/>';
+    var ap='M'+X(-4)+','+y(actual[0]); for(var i=1;i<4;i++) ap+=' L'+X(i-4)+','+y(actual[i]);
+    s+='<path d="'+ap+'" fill="none" stroke="#1C2B1A" stroke-width="3" stroke-linejoin="round"/>';
+    var p='M'+tx+','+y(OPEN); for(var i=0;i<W;i++) p+=' L'+X(i)+','+y(r.p50[i]).toFixed(1);
+    s+='<path d="'+p+'" fill="none" stroke="#2E7D25" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var mx=X(r.minW), my=y(r.min), below=r.min<BUF;
+    s+='<circle cx="'+mx+'" cy="'+my+'" r="7" fill="'+(below?'#E8590C':'#1F5C1A')+'" stroke="#fff" stroke-width="3"/>';
+    var bx=Math.min(Math.max(mx-80,x0),x1-170), by=my>200?my-62:my+16;
+    s+='<rect x="'+bx+'" y="'+by+'" width="170" height="44" rx="8" fill="'+(below?'#FFF1E8':'#F1F9EF')+'" stroke="'+(below?'#F7C9AD':'#C5E6BE')+'"/>';
+    s+='<text x="'+(bx+10)+'" y="'+(by+19)+'" fill="'+(below?'#9A3412':'#1F5C1A')+'" style="font:700 13px Space Grotesk,sans-serif">Low point '+M(r.min)+'</text>';
+    s+='<text x="'+(bx+10)+'" y="'+(by+35)+'" fill="#5E6B5C" style="font:500 11px Inter,sans-serif">Week '+(r.minW+1)+' · w/c '+wkLabel(r.minW)+'</text>';
+    for(var i=-4;i<W;i+=2){ var lab=i<0?('−'+(-i)+'w'):wkLabel(i); s+='<text x="'+X(i)+'" y="340" text-anchor="middle" fill="#5E6B5C" style="font:11px Inter,sans-serif">'+lab+'</text>'; }
+    el('fan').innerHTML=s;
+  }
+  function drawProb(r){
+    var s='', x0=60, x1=880, bw=(x1-x0)/W;
+    for(var i=0;i<W;i++){ var p=r.prob[i], h=Math.max(2,p*80), x=x0+i*bw+6;
+      var c=p>=0.25?'#E8590C':(p>=0.1?'#F4A261':'#C5E6BE');
+      s+='<rect x="'+x+'" y="'+(92-h)+'" width="'+(bw-12)+'" height="'+h+'" rx="4" fill="'+c+'"/>';
+      s+='<text x="'+(x+(bw-12)/2)+'" y="'+(86-h)+'" text-anchor="middle" fill="#1C2B1A" style="font:600 11px Space Grotesk,sans-serif">'+pct(p)+'</text>';
+      s+='<text x="'+(x+(bw-12)/2)+'" y="112" text-anchor="middle" fill="#5E6B5C" style="font:11px Inter,sans-serif">W'+(i+1)+'</text>'; }
+    s+='<line x1="'+x0+'" x2="'+x1+'" y1="92" y2="92" stroke="#C9D3C6"/>';
+    el('prob').innerHTML=s;
+  }
+  function drawFlows(r){
+    var f=r.f, s='', x0=30, bw=(430-x0)/W, y0=130, k=1.4;
+    for(var i=0;i<W;i++){ var x=x0+i*bw+3, w=bw-6, y=y0;
+      [[f.cust[i],'#2E7D25'],[f.other[i]+f.draw[i],'#9ED593']].forEach(function(a){ var h=a[0]/k; y-=h; s+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h.toFixed(1)+'" fill="'+a[1]+'"/>'; });
+      y=y0;
+      [[f.sup[i],'#E8590C'],[f.payroll[i],'#334155'],[f.tax[i]+f.debt[i]+f.capex[i],'#9A3412']].forEach(function(a){ var h=a[0]/k; s+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h.toFixed(1)+'" fill="'+a[1]+'"/>'; y+=h; });
+      var ny=y0-r.nets[i]/k; s+='<circle cx="'+(x+w/2)+'" cy="'+ny.toFixed(1)+'" r="3.5" fill="#fff" stroke="#1C2B1A" stroke-width="2"/>';
+      if(i%2===0) s+='<text x="'+(x+w/2)+'" y="252" text-anchor="middle" fill="#5E6B5C" style="font:10px Inter,sans-serif">W'+(i+1)+'</text>'; }
+    s+='<line x1="'+x0+'" x2="430" y1="'+y0+'" y2="'+y0+'" stroke="#1C2B1A"/>';
+    el('flows').innerHTML=s;
+  }
+  function drawTornado(){
+    var b=project({pf:0,hc:0,fx:0,rv:0,cx:false,tx:false}).min;
+    var items=[
+      ['Customer receipts −10%',{pf:0,hc:10,fx:0,rv:0,cx:false,tx:false}],
+      ['Revolver draw $40M',{pf:0,hc:0,fx:0,rv:40,cx:false,tx:false}],
+      ['Pacific Freight 6 weeks late',{pf:6,hc:0,fx:0,rv:0,cx:false,tx:false}],
+      ['EUR −10%',{pf:0,hc:0,fx:-10,rv:0,cx:false,tx:false}],
+      ['EUR +10%',{pf:0,hc:0,fx:10,rv:0,cx:false,tx:false}],
+      ['Defer week 8 capex',{pf:0,hc:0,fx:0,rv:0,cx:true,tx:false}]
+    ].map(function(a){return [a[0],project(a[1]).min-b]}).sort(function(a,c){return Math.abs(c[1])-Math.abs(a[1])});
+    var mx=Math.max.apply(null,items.map(function(a){return Math.abs(a[1])})), cx=300, s='';
+    s+='<line x1="'+cx+'" x2="'+cx+'" y1="10" y2="250" stroke="#C9D3C6"/>';
+    items.forEach(function(a,i){ var y=18+i*38, w=Math.abs(a[1])/mx*95, neg=a[1]<0;
+      s+='<text x="10" y="'+(y+15)+'" fill="#1C2B1A" style="font:500 12px Inter,sans-serif">'+a[0]+'</text>';
+      s+='<rect x="'+(neg?cx-w:cx)+'" y="'+y+'" width="'+Math.max(w,2)+'" height="22" rx="5" fill="'+(neg?'#E8590C':'#2E7D25')+'"/>';
+      s+='<text x="436" y="'+(y+15)+'" text-anchor="end" fill="'+(neg?'#9A3412':'#1F5C1A')+'" style="font:600 12px Space Grotesk,sans-serif">'+(a[1]>=0?'+':'')+M(a[1])+'</text>'; });
+    el('tornado').innerHTML=s;
+  }
+  function drawItems(r){
+    var f=r.f, rows=[];
+    for(var i=0;i<W;i++){
+      if(f.payroll[i]>10) rows.push([i,'Payroll (bi-weekly)','Recurring series RS-0007','Committed',-f.payroll[i]]);
+      if(f.tax[i]) rows.push([i,'Tax instalment','Tax template · TXP','Committed',-f.tax[i]]);
+      if(base.debt[i]>=15&&f.debt[i]) rows.push([i,'Term loan principal','Loan schedule FI-012','Committed',-f.debt[i]]);
+      if(f.capex[i]>=5) rows.push([i,'Equipment capex','Manual plan entry','Planned',-f.capex[i]]);
+      if(f.draw[i]) rows.push([i,'Revolver drawdown','Scenario lever','Scenario',f.draw[i]]);
+    }
+    for(var i=0;i<W;i++){ var pf=0; for(var j=0;j<W;j++){ if(base.pf[j]&&j+L.pf===i) pf+=base.pf[j]; } if(pf) rows.push([i,'Pacific Freight receipt','Open invoices · pays in 31 days on average','Expected',pf*(1-L.hc/100)]); }
+    rows.sort(function(a,b){return Math.abs(b[4])-Math.abs(a[4])}); rows=rows.slice(0,7).sort(function(a,b){return a[0]-b[0]});
+    el('items').innerHTML=rows.map(function(x){ var neg=x[4]<0, cert=x[3]==='Committed'?'<span class="chip">Committed</span>':(x[3]==='Scenario'?'<span class="chip" style="background:#EEF2F7;border-color:#C9D6E6;color:#2F4F7A">Scenario</span>':'<span class="chip neg" style="background:#FFF6DB;border-color:#F2DFA2;color:#7A4F00">'+x[3]+'</span>');
+      return '<tr><td class="num">W'+(x[0]+1)+' · '+wkLabel(x[0])+'</td><td style="font-weight:500">'+x[1]+'</td><td style="color:#5E6B5C">'+x[2]+'</td><td>'+cert+'</td><td class="r num" style="font-weight:600;color:'+(neg?'#9A3412':'#1F5C1A')+'">'+(neg?'−':'+')+'$'+Math.abs(x[4]).toFixed(1)+'M</td></tr>'; }).join('');
+  }
+  function narrate(r,b){
+    var changed=L.pf||L.hc||L.fx||L.rv||L.cx||L.tx, c=function(v,neg){return '<span class="chip'+(neg?' neg':'')+'">'+v+'</span>'};
+    var h='<p>';
+    if(!changed){ h+='Base case: cash bottoms out at '+c(M(b.min),b.min<BUF)+' in week '+(b.minW+1)+', after payroll, tax and the week 9 loan repayment. The chance of dipping below the buffer peaks at '+c(pct(b.pmax),b.pmax>0.15)+' in week '+(b.pmaxW+1)+'.</p><p>Try moving Pacific Freight’s payment late, or ask me to find the smallest fix.'; }
+    else { var d=r.min-b.min; h+='With your changes the low point is '+c(M(r.min),r.min<BUF)+' in week '+(r.minW+1)+', '+c((d>=0?'+':'')+M(d),d<0)+' versus base. Breach risk peaks at '+c(pct(r.pmax),r.pmax>0.15)+' in week '+(r.pmaxW+1)+'.';
+      if(r.pmax>0.15) h+='</p><p>That is above the 15% comfort level. The cheapest fix is usually a short revolver draw before week 6, or moving the week 8 capex.';
+      else h+='</p><p>Risk stays within the 15% comfort level.'; }
+    el('narr').innerHTML=h+'</p>';
+  }
+  function update(){
+    el('vPF').textContent=L.pf?L.pf+' wk'+(L.pf>1?'s':''):'On time';
+    el('vHC').textContent=L.hc?'−'+L.hc+'%':'As forecast';
+    el('vFX').textContent=(L.fx>0?'+':'')+L.fx+'%';
+    el('vRV').textContent=L.rv?'$'+L.rv+'M':'None';
+    var b=project({pf:0,hc:0,fx:0,rv:0,cx:false,tx:false}), r=project(L);
+    el('kLow').textContent=M(r.min); el('kLow').style.color=r.min<BUF?'#9A3412':'#1C2B1A';
+    el('kLowW').textContent='Week '+(r.minW+1)+' · w/c '+wkLabel(r.minW);
+    el('kProb').textContent=pct(r.pmax); el('kProb').style.color=r.pmax>0.15?'#9A3412':'#1F5C1A';
+    el('kHead').textContent=M(r.head);
+    drawFan(r,b); drawProb(r); drawFlows(r); drawItems(r); narrate(r,b);
+  }
+  function bind(id,key,fn){ el(id).addEventListener('input',function(e){ L[key]=fn(e.target); update(); }); }
+  bind('lPF','pf',function(t){return +t.value}); bind('lHC','hc',function(t){return +t.value});
+  bind('lFX','fx',function(t){return +t.value}); bind('lRV','rv',function(t){return +t.value});
+  bind('lCX','cx',function(t){return t.checked}); bind('lTX','tx',function(t){return t.checked});
+  el('vBand').onclick=function(){view='band';this.classList.add('on');el('vPaths').classList.remove('on');update();};
+  el('vPaths').onclick=function(){view='paths';this.classList.add('on');el('vBand').classList.remove('on');update();};
+  el('reset').onclick=function(){L={pf:0,hc:0,fx:0,rv:0,cx:false,tx:false};['lPF','lHC','lFX','lRV'].forEach(function(i){el(i).value=0});el('lCX').checked=false;el('lTX').checked=false;update();};
+  el('fix').onclick=function(){
+    var tries=[[L.cx,'draw'],[true,'draw and defer']];
+    for(var k=0;k<tries.length;k++){ for(var d=0; d<=REV; d++){ var t=Object.assign({},L,{rv:d,cx:tries[k][0]}); if(project(t).pmax<=0.15){
+      L.rv=d; L.cx=tries[k][0]; el('lRV').value=d; el('lCX').checked=L.cx; update();
+      el('narr').innerHTML+='<p>Smallest fix found: draw <span class="chip">$'+d+'M</span> on the revolver in week 5'+(tries[k][0]&&k===1?' and defer the week 8 capex':'')+'. Breach risk stays at or below 15% in every week. Save the scenario to send it for approval.</p>'; return; } } }
+    el('narr').innerHTML+='<p>The revolver and capex deferral together cannot bring risk under 15%. This needs a funding decision; I can draft a note to the treasurer.</p>';
+  };
+  drawTornado(); update();
+})();
+</script>
+</body>
+</html>

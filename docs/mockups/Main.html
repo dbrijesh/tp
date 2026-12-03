@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Studio — APAC Liquidity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7F3}
+a{color:#2E7D25}a:hover{color:#1F5C1A}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
+.chip{font:600 13px/1 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;color:#1F5C1A;background:#EAF6E7;border:1px solid #C5E6BE;border-radius:6px;padding:3px 6px;cursor:pointer;margin:0 1px}
+.chip:hover{background:#DDF1D9;border-color:#54B848}
+.chip.on{background:#1F5C1A;color:#FFFFFF;border-color:#1F5C1A}
+.chip.neg{color:#9A3412;background:#FFF1E8;border-color:#F7C9AD}
+.chip.neg.on{background:#9A3412;color:#FFFFFF;border-color:#9A3412}
+.card{background:#FFFFFF;border:1px solid #E3E8E2;border-radius:14px;padding:18px;box-sizing:border-box;min-width:0}
+.skel{background:linear-gradient(90deg,#EEF2ED 0%,#F7F9F7 50%,#EEF2ED 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.fade{animation:fi .5s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.s3{grid-column:span 3}.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12}
+@media (max-width:1100px){.s3{grid-column:span 6}.s5,.s7{grid-column:span 12}}
+@media (max-width:620px){.s3{grid-column:span 12}}
+.pill{font:500 13px Inter,sans-serif;color:#1C2B1A;background:#FFFFFF;border:1px solid #D5DDD3;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box}
+.pill:hover{border-color:#54B848;color:#1F5C1A}
+.pill.sel{background:#1C2B1A;color:#FFFFFF;border-color:#1C2B1A}
+.btn{font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;border:1px solid #D5DDD3;background:#FFFFFF;color:#1C2B1A}
+.btn.primary{background:#2E7D25;border-color:#2E7D25;color:#FFFFFF}
+.btn.primary:hover{background:#1F5C1A;color:#FFFFFF}
+.btn:hover{border-color:#54B848}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C2B1A; min-height: 100vh; background: #F4F7F3">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E8E2">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#54B848"></rect><path d="M8 18 L13 10 L16 15 L20 9" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="font: 700 16px 'Space Grotesk', Inter, sans-serif">Demo Bank</span>
+        <span style="font-size: 13px; color: #5E6B5C">eTreasury</span>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px" aria-label="Main">
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; background: #F1F9EF; color: #1F5C1A; font-weight: 600; text-decoration: none">Dashboards</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Accounts</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Payments</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Fraud Center</a>
+        <a href="Brief.html" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Reports</a>
+      </nav>
+      <div style="flex: 1 1 200px"></div>
+      <label style="display: flex; align-items: center; gap: 8px; background: #F4F7F3; border: 1px solid #E3E8E2; border-radius: 10px; padding: 0 12px; min-height: 40px; flex: 0 1 340px">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="#2E7D25" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -9999px">Ask</span>
+        <input type="text" placeholder="Ask or build…   Ctrl K" style="border: 0; background: transparent; font: 14px Inter, sans-serif; width: 100%; outline: none; color: #1C2B1A">
+      </label>
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #1C2B1A; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 600" aria-label="Signed in as Priya Raman">PR</div>
+    </div>
+  </header>
+
+  <div style="max-width: 1440px; margin: 0 auto; padding: 20px 24px 40px; box-sizing: border-box">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 18px">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E6B5C; margin-bottom: 6px">
+          <span style="display: inline-flex; align-items: center; gap: 6px; background: #1C2B1A; color: #FFFFFF; border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: 12px">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#9ED593"></path></svg>
+            Built with Dashboard Studio
+          </span>
+          <span>Version 3 · edited 2 min ago</span>
+        </div>
+        <h1 style="margin: 0; font: 700 34px/1.1 'Space Grotesk', Inter, sans-serif; letter-spacing: -0.5px">APAC Liquidity</h1>
+        <p style="margin: 6px 0 0; color: #5E6B5C; font-size: 15px">Cash, targets, FX exposure and intercompany flows for the five APAC entities</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span class="pill">Region: APAC</span>
+        <span class="pill">Last 30 days</span>
+        <span class="pill">USD</span>
+        <a class="btn" href="Story.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1C2B1A"></path></svg>
+          Story
+        </a>
+        <button class="btn primary" type="button">Save dashboard</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <!-- CANVAS -->
+      <main style="flex: 999 1 720px; min-width: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px">
+
+        <!-- KPI: cash -->
+        <section class="card s3" aria-label="Available cash">
+          <sc-if value="{{ready.kpi}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <div style="font-size: 13px; color: #5E6B5C; font-weight: 500">Available cash</div>
+              <div class="num" style="font-size: 34px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -0.5px">$412.6M</div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2E7D25; font-weight: 600">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1l4 6H1z" fill="#2E7D25"></path></svg>
+                <span class="num">+$18.3M</span><span style="color: #5E6B5C; font-weight: 400">vs yesterday</span>
+              </div>
+              <svg viewBox="0 0 220 44" width="100%" height="44" style="margin-top: 10px" aria-hidden="true">
+                <polyline points="0,34 16,30 32,32 48,26 64,28 80,22 96,25 112,20 128,24 144,18 160,21 176,30 192,16 220,10" fill="none" stroke="#54B848" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                <circle cx="220" cy="10" r="3.5" fill="#1F5C1A"></circle>
+              </svg>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.kpi}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 14px; width: 50%"></div><div class="skel" style="height: 36px; width: 70%; margin-top: 12px"></div><div class="skel" style="height: 44px; margin-top: 14px"></div>
+          </sc-if>
+        </section>
+
+        <!-- KPI: below target -->
+        <section class="card s3" aria-label="Accounts below target">
+          <sc-if value="{{ready.kpi}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <div style="font-size: 13px; color: #5E6B5C; font-weight: 500">Below target balance</div>
+              <div style="display: flex; align-items: baseline; gap: 8px; margin: 6px 0 2px">
+                <span class="num" style="font-size: 34px; font-weight: 700; color: #9A3412">3</span>
+                <span style="font-size: 15px; color: #3E4A3C">accounts</span>
+              </div>
+              <div style="font-size: 13px; color: #5E6B5C"><span class="num" style="color: #9A3412; font-weight: 600">$10.3M</span> short in total</div>
+              <div style="display: flex; gap: 4px; margin-top: 16px" aria-hidden="true">
+                <span style="flex: 1; height: 10px; border-radius: 3px; background: #E8590C"></span>
+                <span style="flex: 1; height: 10px; border-radius: 3px; background: #E8590C"></span>
+                <span style="flex: 1; height: 10px; border-radius: 3px; background: #E8590C"></span>
+                <span style="flex: 1; height: 10px; border-radius: 3px; background: #9ED593"></span>
+                <span style="flex: 1; height: 10px; border-radius: 3px; background: #9ED593"></span>
+              </div>
+              <div style="font-size: 12px; color: #5E6B5C; margin-top: 6px">3 of 5 target-managed accounts</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.kpi}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 14px; width: 50%"></div><div class="skel" style="height: 36px; width: 40%; margin-top: 12px"></div><div class="skel" style="height: 30px; margin-top: 22px"></div>
+          </sc-if>
+        </section>
+
+        <!-- KPI: FX -->
+        <section class="card s3" aria-label="FX exposure">
+          <sc-if value="{{ready.kpi}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <div style="font-size: 13px; color: #5E6B5C; font-weight: 500">Non-USD exposure</div>
+              <div class="num" style="font-size: 34px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -0.5px">$96.4M</div>
+              <div style="font-size: 13px; color: #5E6B5C"><span class="num" style="font-weight: 600; color: #1C2B1A">23%</span> of APAC cash</div>
+              <div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 16px" aria-hidden="true">
+                <span style="width: 40%; background: #1F5C1A"></span><span style="width: 26%; background: #2E7D25"></span><span style="width: 16%; background: #54B848"></span><span style="width: 11%; background: #9ED593"></span><span style="width: 7%; background: #DDF1D9"></span>
+              </div>
+              <div style="font-size: 12px; color: #5E6B5C; margin-top: 6px">EUR · SGD · HKD · AUD · JPY</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.kpi}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 14px; width: 50%"></div><div class="skel" style="height: 36px; width: 70%; margin-top: 12px"></div><div class="skel" style="height: 30px; margin-top: 22px"></div>
+          </sc-if>
+        </section>
+
+        <!-- KPI: 2 PM clock -->
+        <section class="card s3" aria-label="Positive pay decisions due" style="background: #1C2B1A; border-color: #1C2B1A; color: #FFFFFF">
+          <sc-if value="{{ready.kpi}}" hint-placeholder-val="{{ true }}">
+            <div class="fade" style="display: flex; gap: 14px; align-items: center">
+              <svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="64 percent of the decision window used">
+                <circle cx="46" cy="46" r="38" fill="none" stroke="#33452F" stroke-width="9"></circle>
+                <circle cx="46" cy="46" r="38" fill="none" stroke="#FFB27A" stroke-width="9" stroke-linecap="round" stroke-dasharray="153 239" transform="rotate(-90 46 46)"></circle>
+                <text x="46" y="44" text-anchor="middle" fill="#FFFFFF" style="font: 700 18px 'Space Grotesk', sans-serif">2:20</text>
+                <text x="46" y="60" text-anchor="middle" fill="#B9C7B6" style="font: 500 10px Inter, sans-serif">left</text>
+              </svg>
+              <div>
+                <div style="font-size: 13px; color: #B9C7B6; font-weight: 500">Positive pay decisions</div>
+                <div class="num" style="font-size: 34px; font-weight: 700; margin: 2px 0">14</div>
+                <div style="font-size: 13px; color: #DDE6DB">due by 2:00 PM ET</div>
+                <a href="#" style="color: #9ED593; font-size: 13px; font-weight: 600">Open Fraud Center</a>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.kpi}}" hint-placeholder-val="{{ false }}">
+            <div style="height: 92px; border-radius: 8px; background: #2A3A27"></div>
+          </sc-if>
+        </section>
+
+        <!-- Treemap -->
+        <section class="card s7" aria-label="Cash by entity">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h2 style="margin: 0; font: 600 16px 'Space Grotesk', Inter, sans-serif">Cash by entity</h2>
+            <span style="font-size: 12px; color: #5E6B5C">Treemap · available balance</span>
+          </div>
+          <sc-if value="{{ready.mid}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <div style="display: flex; height: 248px; gap: 4px; margin-top: 14px">
+                <div style="width: 34.5%; background: #1F5C1A; color: #FFFFFF; border-radius: 10px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+                  <span style="font-size: 13px; font-weight: 600">Northwind Singapore</span>
+                  <span><span class="num" style="font-size: 26px; font-weight: 700">$142.3M</span><br><span style="font-size: 12px; color: #C5E6BE">34% of total</span></span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+                  <div style="flex: 66.6; display: flex; gap: 4px">
+                    <div style="width: 54.8%; background: #2E7D25; color: #FFFFFF; border-radius: 10px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+                      <span style="font-size: 13px; font-weight: 600">Hong Kong</span><span class="num" style="font-size: 20px; font-weight: 700">$98.7M</span>
+                    </div>
+                    <div style="flex: 1; background: #54B848; color: #10260D; border-radius: 10px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+                      <span style="font-size: 13px; font-weight: 600">Australia</span><span class="num" style="font-size: 20px; font-weight: 700">$81.4M</span>
+                    </div>
+                  </div>
+                  <div style="flex: 33.4; display: flex; gap: 4px">
+                    <div style="width: 60.9%; background: #9ED593; color: #10260D; border-radius: 10px; padding: 10px 12px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end">
+                      <span style="font-size: 13px; font-weight: 600">India</span><span class="num" style="font-size: 17px; font-weight: 700">$54.9M</span>
+                    </div>
+                    <div style="flex: 1; background: #DDF1D9; color: #10260D; border-radius: 10px; padding: 10px 12px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end">
+                      <span style="font-size: 13px; font-weight: 600">Japan</span><span class="num" style="font-size: 17px; font-weight: 700">$35.3M</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #3E4A3C">
+                <sc-if value="{{ready.caption}}" hint-placeholder-val="{{ true }}">Singapore holds <button type="button" class="{{facts.F6.cls}}" onClick="{{facts.F6.open}}">$142.3M</button>, a third of the <button type="button" class="{{facts.F1.cls}}" onClick="{{facts.F1.open}}">$412.6M</button> APAC total.</sc-if>
+                <sc-if value="{{wait.caption}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6B5C">Writing caption…</span></sc-if>
+              </p>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.mid}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 248px; margin-top: 14px"></div>
+          </sc-if>
+        </section>
+
+        <!-- Bullets -->
+        <section class="card s5" aria-label="Target balances">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h2 style="margin: 0; font: 600 16px 'Space Grotesk', Inter, sans-serif">Actual vs target</h2>
+            <span style="font-size: 12px; color: #5E6B5C">Bullet · $M</span>
+          </div>
+          <sc-if value="{{ready.mid}}" hint-placeholder-val="{{ true }}">
+            <div class="fade" style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px">
+              <sc-for list="{{bullets}}" as="b" hint-placeholder-count="5">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px">
+                    <span style="font-weight: 500">{{b.name}}</span>
+                    <span class="num" style="{{b.valStyle}}">{{b.actual}} <span style="color: #5E6B5C; font-weight: 400">/ {{b.target}}</span></span>
+                  </div>
+                  <div style="position: relative; height: 14px; background: #EEF2ED; border-radius: 4px">
+                    <div style="{{b.barStyle}}"></div>
+                    <div style="{{b.tickStyle}}"></div>
+                  </div>
+                </div>
+              </sc-for>
+              <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.7; color: #3E4A3C">
+                <sc-if value="{{ready.caption}}" hint-placeholder-val="{{ true }}">Three accounts sit below target, <button type="button" class="{{facts.F10.cls}}" onClick="{{facts.F10.open}}">$10.3M</button> short. Singapore Ops is the largest gap.</sc-if>
+                <sc-if value="{{wait.caption}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6B5C">Writing caption…</span></sc-if>
+              </p>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.mid}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 248px; margin-top: 14px"></div>
+          </sc-if>
+        </section>
+
+        <!-- Trend -->
+        <section class="card s7" aria-label="Net flow trend">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+            <h2 style="margin: 0; font: 600 16px 'Space Grotesk', Inter, sans-serif">Net cash flow</h2>
+            <div style="display: flex; gap: 6px" role="group" aria-label="Grain">
+              <button type="button" class="{{grainDailyCls}}" onClick="{{setDaily}}">Daily</button>
+              <button type="button" class="{{grainWeeklyCls}}" onClick="{{setWeekly}}">Weekly</button>
+            </div>
+          </div>
+          <sc-if value="{{ready.low}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <sc-if value="{{isDaily}}" hint-placeholder-val="{{ true }}">
+                <svg viewBox="0 0 660 230" width="100%" style="margin-top: 10px" role="img" aria-label="Daily net flow, last 30 days, with a dip on 12 November">
+                  <line x1="30" y1="{{zeroY}}" x2="640" y2="{{zeroY}}" stroke="#C9D3C6" stroke-dasharray="4 4"></line>
+                  <rect x="30" y="34" width="610" height="22" fill="#F1F9EF"></rect>
+                  <text x="34" y="49" fill="#2E7D25" style="font: 500 11px Inter, sans-serif">Normal range</text>
+                  <polyline points="{{dailyPoints}}" fill="none" stroke="#2E7D25" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  <circle cx="{{dip.x}}" cy="{{dip.y}}" r="7" fill="#E8590C" stroke="#FFFFFF" stroke-width="3"></circle>
+                  <line x1="{{dip.x}}" y1="{{dip.y}}" x2="{{dip.lx}}" y2="186" stroke="#E8590C" stroke-width="1.2"></line>
+                  <rect x="{{dip.bx}}" y="176" width="150" height="40" rx="8" fill="#FFF1E8" stroke="#F7C9AD"></rect>
+                  <text x="{{dip.tx}}" y="193" fill="#9A3412" style="font: 700 13px 'Space Grotesk', sans-serif">12 Nov · −$4.2M</text>
+                  <text x="{{dip.tx}}" y="208" fill="#9A3412" style="font: 500 11px Inter, sans-serif">$5.0M below normal</text>
+                  <text x="30" y="226" fill="#5E6B5C" style="font: 11px Inter, sans-serif">15 Oct</text>
+                  <text x="320" y="226" fill="#5E6B5C" style="font: 11px Inter, sans-serif">29 Oct</text>
+                  <text x="602" y="226" fill="#5E6B5C" style="font: 11px Inter, sans-serif">13 Nov</text>
+                </svg>
+              </sc-if>
+              <sc-if value="{{isWeekly}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 660 230" width="100%" style="margin-top: 10px" role="img" aria-label="Weekly net flow, last 5 weeks">
+                  <line x1="30" y1="{{wZeroY}}" x2="640" y2="{{wZeroY}}" stroke="#C9D3C6"></line>
+                  <sc-for list="{{weeks}}" as="w" hint-placeholder-count="5">
+                    <rect x="{{w.x}}" y="{{w.y}}" width="80" height="{{w.h}}" rx="6" fill="{{w.fill}}"></rect>
+                    <text x="{{w.lx}}" y="{{w.ly}}" text-anchor="middle" fill="#1C2B1A" style="font: 600 12px 'Space Grotesk', sans-serif">{{w.val}}</text>
+                    <text x="{{w.lx}}" y="224" text-anchor="middle" fill="#5E6B5C" style="font: 11px Inter, sans-serif">{{w.label}}</text>
+                  </sc-for>
+                </svg>
+              </sc-if>
+              <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #3E4A3C">
+                <sc-if value="{{ready.caption}}" hint-placeholder-val="{{ true }}">Net flow dipped to <button type="button" class="{{facts.F7.cls}}" onClick="{{facts.F7.open}}">−$4.2M</button> on 12 Nov, <button type="button" class="{{facts.F8.cls}}" onClick="{{facts.F8.open}}">$5.0M</button> below the 30-day norm. <a href="Brief.html" style="font-weight: 600">Why did it change?</a></sc-if>
+                <sc-if value="{{wait.caption}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6B5C">Writing caption…</span></sc-if>
+              </p>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.low}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 230px; margin-top: 10px"></div>
+          </sc-if>
+        </section>
+
+        <!-- FX bars -->
+        <section class="card s5" aria-label="FX exposure by currency">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h2 style="margin: 0; font: 600 16px 'Space Grotesk', Inter, sans-serif">FX exposure by currency</h2>
+            <span style="font-size: 12px; color: #5E6B5C">Sorted bars · $M</span>
+          </div>
+          <sc-if value="{{ready.low}}" hint-placeholder-val="{{ true }}">
+            <div class="fade" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{fx}}" as="c" hint-placeholder-count="5">
+                <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 56px; align-items: center; gap: 10px">
+                  <span style="font: 600 13px 'Space Grotesk', sans-serif">{{c.ccy}}</span>
+                  <div style="height: 22px; background: #F4F7F3; border-radius: 6px"><div style="{{c.barStyle}}"></div></div>
+                  <span class="num" style="font-size: 13px; font-weight: 600; text-align: right">{{c.val}}</span>
+                </div>
+              </sc-for>
+              <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #3E4A3C">
+                <sc-if value="{{ready.caption}}" hint-placeholder-val="{{ true }}">EUR is the largest exposure at <button type="button" class="{{facts.F9.cls}}" onClick="{{facts.F9.open}}">$38.2M</button>, mostly supplier payables in Singapore.</sc-if>
+                <sc-if value="{{wait.caption}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6B5C">Writing caption…</span></sc-if>
+              </p>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.low}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 230px; margin-top: 14px"></div>
+          </sc-if>
+        </section>
+
+        <!-- River -->
+        <section class="card s12" aria-label="Intercompany cash flows">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h2 style="margin: 0; font: 600 16px 'Space Grotesk', Inter, sans-serif">Where APAC cash went · intercompany sweeps, last 30 days</h2>
+            <span style="font-size: 12px; color: #5E6B5C">Flow · width = amount</span>
+          </div>
+          <sc-if value="{{ready.low}}" hint-placeholder-val="{{ true }}">
+            <div class="fade">
+              <svg viewBox="0 0 1100 230" width="100%" style="margin-top: 12px" role="img" aria-label="Intercompany flows from four APAC entities to the US concentration master and the Singapore regional treasury centre">
+                <path d="M160,45 C555,45 555,45 940,45" stroke="#54B848" stroke-opacity="0.45" stroke-width="70" fill="none"></path>
+                <path d="M160,108.5 C555,108.5 555,100.5 940,100.5" stroke="#54B848" stroke-opacity="0.38" stroke-width="41" fill="none"></path>
+                <path d="M160,134 C555,134 555,180 940,180" stroke="#334155" stroke-opacity="0.3" stroke-width="10" fill="none"></path>
+                <path d="M160,161.5 C555,161.5 555,135.5 940,135.5" stroke="#54B848" stroke-opacity="0.34" stroke-width="29" fill="none"></path>
+                <path d="M160,179 C555,179 555,188 940,188" stroke="#334155" stroke-opacity="0.3" stroke-width="6" fill="none"></path>
+                <path d="M160,196 C555,196 555,156 940,156" stroke="#54B848" stroke-opacity="0.3" stroke-width="12" fill="none"></path>
+                <path d="M160,208 C555,208 555,197 940,197" stroke="#334155" stroke-opacity="0.3" stroke-width="12" fill="none"></path>
+                <rect x="150" y="10" width="10" height="70" rx="2" fill="#1F5C1A"></rect>
+                <rect x="150" y="88" width="10" height="51" rx="2" fill="#2E7D25"></rect>
+                <rect x="150" y="147" width="10" height="35" rx="2" fill="#3F9A35"></rect>
+                <rect x="150" y="190" width="10" height="24" rx="2" fill="#54B848"></rect>
+                <rect x="940" y="10" width="10" height="152" rx="2" fill="#1C2B1A"></rect>
+                <rect x="940" y="175" width="10" height="28" rx="2" fill="#334155"></rect>
+                <text x="140" y="42" text-anchor="end" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">Singapore</text>
+                <text x="140" y="58" text-anchor="end" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$24.0M</text>
+                <text x="140" y="110" text-anchor="end" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">Hong Kong</text>
+                <text x="140" y="126" text-anchor="end" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$17.5M</text>
+                <text x="140" y="162" text-anchor="end" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">Australia</text>
+                <text x="140" y="177" text-anchor="end" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$12.0M</text>
+                <text x="140" y="203" text-anchor="end" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">India</text>
+                <text x="140" y="218" text-anchor="end" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$8.0M</text>
+                <text x="960" y="76" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">US concentration</text>
+                <text x="960" y="93" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">master ••0001</text>
+                <text x="960" y="111" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$52.0M</text>
+                <text x="960" y="186" fill="#1C2B1A" style="font: 600 13px Inter, sans-serif">SG treasury centre</text>
+                <text x="960" y="202" fill="#5E6B5C" style="font: 600 12px 'Space Grotesk', sans-serif">$9.5M</text>
+              </svg>
+              <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #3E4A3C">
+                <sc-if value="{{ready.caption}}" hint-placeholder-val="{{ true }}">Sweeps moved <button type="button" class="{{facts.F11.cls}}" onClick="{{facts.F11.open}}">$61.5M</button> out of APAC in 30 days; most went to the US concentration master.</sc-if>
+                <sc-if value="{{wait.caption}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6B5C">Writing caption…</span></sc-if>
+              </p>
+            </div>
+          </sc-if>
+          <sc-if value="{{wait.low}}" hint-placeholder-val="{{ false }}">
+            <div class="skel" style="height: 230px; margin-top: 12px"></div>
+          </sc-if>
+        </section>
+      </main>
+
+      <!-- STUDIO PANEL -->
+      <aside style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E2; border-radius: 14px; display: flex; flex-direction: column" aria-label="Dashboard Studio">
+        <div style="padding: 16px 18px; border-bottom: 1px solid #E3E8E2; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#54B848"></path></svg>
+            <span style="font: 700 15px 'Space Grotesk', Inter, sans-serif">Dashboard Studio</span>
+          </div>
+          <button type="button" class="pill" onClick="{{replay}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="#1C2B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Replay build
+          </button>
+        </div>
+
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="align-self: flex-end; max-width: 88%; background: #1C2B1A; color: #FFFFFF; border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 14px; line-height: 1.5">
+            Build me a liquidity view for our APAC entities: cash by entity, FX exposure, and anything below target.
+          </div>
+
+          <div style="background: #F7F9F7; border: 1px solid #E3E8E2; border-radius: 12px; padding: 12px 14px">
+            <div style="font-size: 12px; font-weight: 600; color: #5E6B5C; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px">Plan</div>
+            <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{plan}}" as="p" hint-placeholder-count="6">
+                <li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start">
+                  <sc-if value="{{p.done}}" hint-placeholder-val="{{ true }}">
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-label="Done"><circle cx="9" cy="9" r="9" fill="#2E7D25"></circle><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{p.active}}" hint-placeholder-val="{{ false }}">
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-label="In progress"><circle cx="9" cy="9" r="7" fill="none" stroke="#DDF1D9" stroke-width="3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#2E7D25" stroke-width="3" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 9 9" to="360 9 9" dur="0.9s" repeatCount="indefinite"></animateTransform></path></svg>
+                  </sc-if>
+                  <sc-if value="{{p.pending}}" hint-placeholder-val="{{ false }}">
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-label="Waiting"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#C9D3C6" stroke-width="1.5"></circle></svg>
+                  </sc-if>
+                  <div>
+                    <div style="{{p.labelStyle}}">{{p.label}}</div>
+                    <div style="font-size: 12px; color: #5E6B5C">{{p.detail}}</div>
+                  </div>
+                </li>
+              </sc-for>
+            </ol>
+          </div>
+
+          <sc-if value="{{ready.review}}" hint-placeholder-val="{{ true }}">
+            <div class="fade" style="border: 1px solid #E3E8E2; border-radius: 12px; padding: 12px 14px">
+              <div style="font-size: 12px; font-weight: 600; color: #5E6B5C; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px">Reviewer fixed 2 things</div>
+              <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #3E4A3C">
+                <li>Changed the FX pie to sorted bars so small currencies stay readable</li>
+                <li>Added the 2 PM decision clock: 14 exceptions are due today</li>
+              </ul>
+              <div class="num" style="margin-top: 10px; font-size: 12px; color: #5E6B5C">7 model calls · 19 s · $0.04 · names pseudonymised</div>
+            </div>
+          </sc-if>
+
+          <div style="border: 1px solid #C5E6BE; background: #F1F9EF; border-radius: 12px; padding: 12px 14px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span style="font-size: 12px; font-weight: 600; color: #1F5C1A; text-transform: uppercase; letter-spacing: 0.6px">Where this number comes from</span>
+              <span style="font-size: 12px; color: #2E7D25">Click any figure</span>
+            </div>
+            <div class="num" style="font-size: 26px; font-weight: 700; margin-top: 6px">{{sel.value}}</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{sel.label}}</div>
+            <div style="font-size: 13px; color: #3E4A3C; line-height: 1.5; margin-top: 6px">{{sel.query}}</div>
+            <div style="font-size: 12px; color: #5E6B5C; margin-top: 6px">{{sel.meta}}</div>
+            <a href="#" style="display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600">Open the rows</a>
+          </div>
+
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px">
+              <button type="button" class="pill" onClick="{{setWeekly}}">Weekly</button>
+              <button type="button" class="pill">Split by entity</button>
+              <button type="button" class="pill">Show as waterfall</button>
+              <a class="pill" href="Brief.html">Why did it change?</a>
+            </div>
+            <label style="display: block; font-size: 12px; color: #5E6B5C; margin-bottom: 4px" for="studio-ask">Ask Studio to change the dashboard</label>
+            <div style="display: flex; gap: 8px">
+              <textarea id="studio-ask" rows="2" placeholder="e.g. add ACH returns for APAC this month" style="flex: 1; min-width: 0; resize: none; border: 1px solid #D5DDD3; border-radius: 10px; padding: 10px 12px; font: 14px Inter, sans-serif; color: #1C2B1A"></textarea>
+              <button type="button" class="btn primary" aria-label="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="#FFFFFF"></path></svg>
+              </button>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px">
+              <button type="button" class="btn" style="flex: 1">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#1C2B1A" stroke-width="1.8"></rect><path d="M3 15l5-4 4 3 3-2 6 4" fill="none" stroke="#1C2B1A" stroke-width="1.8"></path></svg>
+                Build from a sketch
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <p style="margin: 18px 0 0; font-size: 12px; color: #5E6B5C">Demo data · Northwind Holdings · as of 13 Nov 2026, 11:40 AM ET · Every figure is a fact from a scoped query; the model writes words only.</p>
+  </div>
+</div>
+</script>
+<script>
+/* Tiny standalone renderer for the mockup templates: {{holes}}, <sc-for>, <sc-if>, onX handlers, setState. */
+(function () {
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function attrs(tag) { var o = {}, re = /([\w$-]+)="([^"]*)"/g, m; while ((m = re.exec(tag))) o[m[1]] = m[2]; return o; }
+  function holeOf(s) { var m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+  function findClose(src, tag, from) {
+    var re = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 1, m; re.lastIndex = from;
+    while ((m = re.exec(src))) { depth += m[1] ? -1 : 1; if (depth === 0) return { start: m.index, end: re.lastIndex }; }
+    throw new Error('Unclosed ' + tag);
+  }
+  var handlers, hid;
+  function fill(text, scope) {
+    text = text.replace(/\son([A-Z][a-zA-Z]*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (_, ev, p) {
+      var fn = lookup(p, scope); var id = 'h' + (hid++); handlers[id] = fn;
+      return ' data-dc-on' + ev.toLowerCase() + '="' + id + '"';
+    });
+    return text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { return esc(lookup(p, scope)); });
+  }
+  function render(src, scope) {
+    var out = '', pos = 0, re = /<(sc-for|sc-if)\b[^>]*>/g, m;
+    while ((m = re.exec(src))) {
+      out += fill(src.slice(pos, m.index), scope);
+      var tag = m[1], a = attrs(m[0]), close = findClose(src, tag, re.lastIndex), inner = src.slice(re.lastIndex, close.start);
+      if (tag === 'sc-if') { if (lookup(holeOf(a.value) || 'false', scope)) out += render(inner, scope); }
+      else {
+        var list = lookup(holeOf(a.list) || '', scope) || [], as = a.as || 'item';
+        list.forEach(function (it, i) { var s = Object.create(scope); s[as] = it; s.$index = i; out += render(inner, s); });
+      }
+      pos = close.end; re.lastIndex = close.end;
+    }
+    return out + fill(src.slice(pos), scope);
+  }
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    for (var i = a.attributes.length - 1; i >= 0; i--) { var n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+    for (var j = 0; j < b.attributes.length; j++) { var at = b.attributes[j]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    if (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') return;
+    var ac = Array.prototype.slice.call(a.childNodes), bc = Array.prototype.slice.call(b.childNodes);
+    for (var k = 0; k < bc.length; k++) { if (k < ac.length) morph(ac[k], bc[k]); else a.appendChild(bc[k]); }
+    for (var r = bc.length; r < ac.length; r++) a.removeChild(ac[r]);
+  }
+  window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); this.__render(); };
+  window.DCLogic.prototype.forceUpdate = function () { this.__render(); };
+  window.mountDC = function (Component) {
+    var tpl = document.getElementById('dc-template').textContent, root = document.getElementById('dc-root');
+    var c = new Component({}), first = true;
+    c.__render = function () {
+      handlers = {}; hid = 0;
+      var html = render(tpl, c.renderVals()), tmp = document.createElement('div'); tmp.innerHTML = html;
+      if (first) { root.innerHTML = ''; while (tmp.firstChild) root.appendChild(tmp.firstChild); first = false; }
+      else morph(root, (function () { var d = document.createElement('div'); d.id = 'dc-root'; while (tmp.firstChild) d.appendChild(tmp.firstChild); return d; })());
+      root.__h = handlers;
+    };
+    ['click', 'input', 'change', 'mouseover'].forEach(function (ev) {
+      root.addEventListener(ev, function (e) {
+        var el = e.target.closest && e.target.closest('[data-dc-on' + ev + ']'); if (!el) return;
+        var fn = root.__h[el.getAttribute('data-dc-on' + ev)]; if (typeof fn === 'function') fn(e);
+      });
+    });
+    c.__render();
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 7, fact: 'F7', grain: 'daily' };
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    var self = this;
+    var step = this.state.step;
+    var FACTS = {
+      F1: { value: '$412.6M', label: 'Available cash, APAC', neg: false, query: 'Sum of available balance · 5 APAC legal entities · 63 accounts · converted to USD', meta: 'As of 13 Nov 11:40 AM ET · source: current-day BAI2 (FI-002)' },
+      F6: { value: '$142.3M', label: 'Available cash, Northwind Singapore', neg: false, query: 'Sum of available balance · legal entity = Northwind Singapore · 21 accounts · USD', meta: 'As of 13 Nov 11:40 AM ET · 34% of APAC total' },
+      F7: { value: '−$4.2M', label: 'Net cash flow on 12 Nov', neg: true, query: 'Credits minus debits · posted date = 12 Nov · APAC entities · excluding book transfers · USD', meta: 'Prior-day BAI2 (FI-001) · 1,284 transactions' },
+      F8: { value: '$5.0M', label: 'Gap to the 30-day norm', neg: true, query: '12 Nov net flow compared with the median daily net flow, 14 Oct – 11 Nov', meta: 'Anomaly check (median and MAD, weekday adjusted)' },
+      F9: { value: '$38.2M', label: 'EUR exposure', neg: false, query: 'Sum of EUR balances and open EUR payables · APAC entities · converted at 1.0842', meta: 'FX rates as of 13 Nov 11:30 AM ET' },
+      F10: { value: '$10.3M', label: 'Total shortfall to target', neg: true, query: 'Sum of (target − available) for accounts below target · 3 accounts', meta: 'Targets from sweep structures (FI-021)' },
+      F11: { value: '$61.5M', label: 'Intercompany sweeps out of APAC', neg: false, query: 'Sum of sweep and ZBA transfers · from APAC entities · last 30 days', meta: '74 sweep executions · BJ-04' }
+    };
+    var facts = {};
+    Object.keys(FACTS).forEach(function (k) {
+      var f = FACTS[k];
+      var on = self.state.fact === k;
+      facts[k] = {
+        cls: 'chip' + (f.neg ? ' neg' : '') + (on ? ' on' : ''),
+        open: function () { self.setState({ fact: k }); }
+      };
+    });
+    var s = FACTS[this.state.fact] || FACTS.F7;
+    var sel = { value: s.value, label: s.label, query: s.query, meta: s.meta };
+
+    var ready = { kpi: step >= 3, mid: step >= 4, low: step >= 5, caption: step >= 6, review: step >= 7 };
+    var wait = { kpi: !ready.kpi, mid: !ready.mid, low: !ready.low, caption: !ready.caption };
+
+    var planDefs = [
+      ['Understand the request', 'APAC = 5 entities · 63 accounts · USD'],
+      ['Lay out 8 widgets', 'KPI row, then structure, then trends'],
+      ['Query cash and targets', '4 queries · 210 ms'],
+      ['Query FX and intercompany flows', '3 queries · 180 ms · 1 anomaly found'],
+      ['Write captions', '7 facts linked · 0 typed numbers'],
+      ['Review the dashboard', 'Coverage 3/3 · chart rules passed']
+    ];
+    var plan = planDefs.map(function (d, i) {
+      var n = i + 1;
+      var done = step > n || step >= 7;
+      var active = !done && step === n;
+      return {
+        label: d[0], detail: done || active ? d[1] : 'Waiting',
+        done: done, active: active, pending: !done && !active,
+        labelStyle: 'font-size: 14px; font-weight: ' + (active ? '700' : '500') + '; color: ' + (done || active ? '#1C2B1A' : '#7A8678')
+      };
+    });
+
+    var bulletsData = [
+      ['Singapore Ops ••4471', 18.2, 25], ['HK Payroll ••2210', 6.1, 8], ['AU Collections ••9034', 3.4, 5],
+      ['India Ops ••5512', 12.0, 10], ['Japan Ops ••7781', 9.8, 9]
+    ];
+    var bullets = bulletsData.map(function (b) {
+      var below = b[1] < b[2];
+      var max = 30;
+      return {
+        name: b[0], actual: '$' + b[1].toFixed(1) + 'M', target: '$' + b[2].toFixed(1) + 'M',
+        valStyle: 'font-weight: 600; color: ' + (below ? '#9A3412' : '#1F5C1A'),
+        barStyle: 'position: absolute; left: 0; top: 3px; height: 8px; border-radius: 3px; width: ' + (b[1] / max * 100).toFixed(1) + '%; background: ' + (below ? '#E8590C' : '#2E7D25'),
+        tickStyle: 'position: absolute; top: -2px; width: 3px; height: 18px; border-radius: 2px; background: #1C2B1A; left: calc(' + (b[2] / max * 100).toFixed(1) + '% - 1px)'
+      };
+    });
+
+    var fxData = [['EUR', 38.2], ['SGD', 24.6], ['HKD', 15.1], ['AUD', 11.0], ['JPY', 7.5]];
+    var fxShades = ['#1F5C1A', '#2E7D25', '#54B848', '#9ED593', '#C5E6BE'];
+    var fx = fxData.map(function (c, i) {
+      return { ccy: c[0], val: '$' + c[1].toFixed(1) + 'M', barStyle: 'height: 22px; border-radius: 6px; width: ' + (c[1] / 40 * 100).toFixed(1) + '%; background: ' + fxShades[i] };
+    });
+
+    var vals = [1.2,0.6,0.9,1.4,0.3,-0.2,1.1,0.8,0.5,1.6,0.9,0.4,1.0,0.7,-0.4,1.3,0.9,1.1,0.6,0.2,1.5,0.8,0.7,1.0,0.4,1.2,0.9,0.6,-4.2,1.1];
+    function X(i) { return 30 + i * (610 / 29); }
+    function Y(v) { return 20 + (2 - v) / 7 * 160; }
+    var dailyPoints = vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ');
+    var dx = X(28), dy = Y(-4.2);
+    var dip = { x: dx.toFixed(1), y: dy.toFixed(1), lx: (dx - 60).toFixed(1), bx: (dx - 200).toFixed(1), tx: (dx - 190).toFixed(1) };
+
+    var wk = [[vals.slice(0,6),'15–20 Oct'],[vals.slice(6,12),'21–27 Oct'],[vals.slice(12,18),'28 Oct–3 Nov'],[vals.slice(18,24),'4–10 Nov'],[vals.slice(24,30),'11–13 Nov']];
+    function WY(v) { return 30 + (8 - v) / 10 * 170; }
+    var wZero = WY(0);
+    var weeks = wk.map(function (w, i) {
+      var sum = w[0].reduce(function (a, b) { return a + b; }, 0);
+      var top = Math.min(WY(sum), wZero), h = Math.abs(WY(sum) - wZero);
+      var x = 70 + i * 120;
+      return {
+        x: x, y: top.toFixed(1), h: Math.max(h, 2).toFixed(1), fill: sum < 1 ? '#E8590C' : '#2E7D25',
+        lx: x + 40, ly: (sum >= 0 ? top - 8 : top + h + 16).toFixed(1),
+        val: (sum < 0 ? '−' : '+') + '$' + Math.abs(sum).toFixed(1) + 'M', label: w[1]
+      };
+    });
+
+    var daily = this.state.grain === 'daily';
+    return {
+      facts: facts, sel: sel, ready: ready, wait: wait, plan: plan, bullets: bullets, fx: fx,
+      dailyPoints: dailyPoints, zeroY: Y(0).toFixed(1), dip: dip, weeks: weeks, wZeroY: wZero.toFixed(1),
+      isDaily: daily, isWeekly: !daily,
+      grainDailyCls: 'pill' + (daily ? ' sel' : ''), grainWeeklyCls: 'pill' + (!daily ? ' sel' : ''),
+      setDaily: function () { self.setState({ grain: 'daily' }); },
+      setWeekly: function () { self.setState({ grain: 'weekly' }); },
+      replay: function () {
+        if (self.timer) clearInterval(self.timer);
+        self.setState({ step: 0 });
+        self.timer = setInterval(function () {
+          var n = self.state.step + 1;
+          self.setState({ step: n });
+          if (n >= 7) { clearInterval(self.timer); self.timer = null; }
+        }, 900);
+      }
+    };
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>

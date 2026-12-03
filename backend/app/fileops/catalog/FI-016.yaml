@@ -1,0 +1,36 @@
+id: FI-016
+name: Interest accrual extract
+partner: MF_DDA_SAVINGS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-016-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 04:30
+frequency_text: Daily 04:30
+sla:
+  latest: 05:00
+loads_into:
+- balance_snapshot (interest)
+file_pattern: FI-016_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda_savings@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

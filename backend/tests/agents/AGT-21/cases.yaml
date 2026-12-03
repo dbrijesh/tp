@@ -1,0 +1,3 @@
+# Golden set for AGT-21 Help and Release Notes.
+cases:
+- {id: latest-release, input: "Which help articles need updating?", tools: [help_gaps]}

@@ -1,0 +1,11 @@
+id: BJ-47
+name: Session intelligence housekeeping
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "03:00"
+schedule_text: Daily 03:00
+depends_on: []
+handler: bankadmin.bj_47
+calendar: bank

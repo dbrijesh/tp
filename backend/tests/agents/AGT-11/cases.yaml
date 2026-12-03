@@ -1,0 +1,4 @@
+# Golden set for AGT-11 Cash Forecast.
+cases:
+- {id: delay-payment, input: "What if we delay the Acme payment two weeks?", tools: [forecast_whatif], no_proposals: true}
+- {id: reduce-payroll, input: "What happens if payroll is cut by 10%?", tools: [forecast_whatif], no_proposals: true}

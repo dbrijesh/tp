@@ -1,0 +1,14 @@
+id: PJ-11
+name: 'Purge: FileOps archived files and special report files'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:50
+  business_days_only: false
+schedule_text: Weekly Sun 03:50
+depends_on: []
+handler: job.pj_11
+calendar: bank
+notes: ''

@@ -1,0 +1,322 @@
+reports:
+- id: R-REC-01
+  name: Lockbox deposits
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Lockbox deposits
+  status: ok
+  data_source: lockbox
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id002
+      - remittance
+      - decision
+      measures: &id001
+      - count
+      - amount
+    detail:
+      fields: &id003
+      - payer
+      - check_number
+      - amount
+      - remittance
+      - decision
+      - invoices
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-02
+  name: Lockbox exceptions
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Lockbox exceptions
+  status: ok
+  data_source: lockbox
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id003
+    exception:
+      fields: *id003
+      filters:
+        remittance:
+        - exception
+        - missing
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-03
+  name: RDC deposits
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: RDC deposits
+  status: ok
+  data_source: rdc
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id005
+      - status
+      measures: &id004
+      - count
+      - amount
+    detail:
+      fields:
+      - check_number
+      - amount
+      - status
+      - duplicate
+  fixed_filters: {}
+  default_date: none
+  totals: *id004
+  default_grouping: *id005
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-04
+  name: Incoming payments (ACH, wire, RTP/FedNow)
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Incoming payments (ACH, wire, RTP/FedNow)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id007
+      - rail
+      - status
+      measures: &id006
+      - count
+      - amount
+    detail:
+      fields:
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - account_name
+  fixed_filters:
+    direction: IN
+  default_date: last_30
+  totals: *id006
+  default_grouping: *id007
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-05
+  name: Virtual account activity
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Virtual account activity
+  status: ok
+  data_source: virtual_accounts
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id009
+      - status
+      - purpose
+      measures: &id008
+      - count
+      - balance
+      - received_ytd
+    detail:
+      fields:
+      - name
+      - virtual_number
+      - reference
+      - status
+      - balance
+  fixed_filters: {}
+  default_date: none
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-06
+  name: Invoice matching results
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Invoice matching results
+  status: ok
+  data_source: invoice_matches
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id012
+      - status
+      - method
+      measures: &id011
+      - count
+    detail:
+      fields: &id010
+      - status
+      - method
+      - confidence
+    exception:
+      fields: *id010
+      filters:
+        status:
+        - unmatched
+        - suggested
+        - exception
+  fixed_filters: {}
+  default_date: none
+  totals: *id011
+  default_grouping: *id012
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-REC-07
+  name: ACH collections and returns
+  category: Receivables
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH collections and returns
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id014
+      - status
+      measures: &id013
+      - count
+      - amount
+    detail:
+      fields:
+      - posted_date
+      - account_name
+      - direction
+      - amount
+      - currency
+      - type_code
+      - rail
+      - description
+      - bank_ref
+  fixed_filters:
+    rail: ach
+    direction: C
+  default_date: last_30
+  totals: *id013
+  default_grouping: *id014
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

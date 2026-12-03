@@ -1,0 +1,38 @@
+id: FI-030
+name: External bank intraday
+partner: EXTERNAL_BANKS
+direction: in
+format: camt.052
+channel: sftp
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 60
+  window:
+  - 07:00
+  - '18:00'
+frequency_text: Hourly
+sla: {}
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-030_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: external_banks@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

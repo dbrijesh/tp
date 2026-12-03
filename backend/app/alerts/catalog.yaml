@@ -1,0 +1,145 @@
+# Alert definitions (SAM-285). Editable in SAM: a change is a config-core version with maker and checker, and the YAML here is the seed.
+# triggers: event types from the event store; a trailing .* matches a family. filter: the policy condition grammar over the event's fields and payload.
+# audience: actor | company_admins | approvers | permission (with `permission`). templates use {field} from the event; a missing field is left blank.
+# mandatory alerts cannot be switched off; users may only choose the channel (SAM-286). urgent alerts ignore quiet hours and digests (SAM-289, 290).
+alerts:
+  - key: new_device_signin
+    name: Sign-in from a new device
+    category: security
+    severity: warning
+    mandatory: true
+    urgent: true
+    triggers: [auth.login_new_device, auth.device_new]
+    audience: [{type: actor}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 30
+    templates:
+      in_app: {title: "New device signed in", body: "Your account signed in from a device we have not seen before. If this was not you, change your password and tell your administrator."}
+      email: {title: "New device signed in", body: "Your account signed in from a device we have not seen before. If this was not you, change your password and tell your administrator."}
+  - key: payee_bank_changed
+    name: Payee bank details changed
+    category: security
+    severity: warning
+    mandatory: true
+    triggers: [payee.bank_changed, payee.account_updated, payee_account.updated]
+    audience: [{type: company_admins}, {type: actor}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 60
+    templates:
+      in_app: {title: "Payee bank details changed", body: "Bank details for a payee were changed. Check the change before you pay this payee."}
+      email: {title: "Payee bank details changed", body: "Bank details for a payee were changed. Check the change before you pay this payee."}
+  - key: user_added
+    name: User added
+    category: security
+    severity: info
+    mandatory: true
+    triggers: [entitlement.user_created, account.user_created, admin.user_created]
+    audience: [{type: company_admins}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 10
+    templates:
+      in_app: {title: "A user was added", body: "A new user was added to your company."}
+      email: {title: "A user was added", body: "A new user was added to your company."}
+  - key: limit_increased
+    name: Limit increased
+    category: security
+    severity: warning
+    mandatory: true
+    triggers: [limit.changed, limit.increased]
+    filter: {fact: direction, op: ne, value: decrease}
+    audience: [{type: company_admins}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 30
+    templates:
+      in_app: {title: "A limit was increased", body: "A user or company limit was increased."}
+      email: {title: "A limit was increased", body: "A user or company limit was increased."}
+  - key: entitlement_changed
+    name: Entitlements changed
+    category: security
+    severity: warning
+    mandatory: true
+    triggers: [entitlement.change_applied, entitlement.grant_added, entitlement.role_assigned]
+    audience: [{type: company_admins}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 30
+    templates:
+      in_app: {title: "Access was changed", body: "Someone's access to your company changed. Review it under Users."}
+      email: {title: "Access was changed", body: "Someone's access to your company changed. Review it under Users."}
+  - key: credential_reset
+    name: Password or passkey reset
+    category: security
+    severity: critical
+    mandatory: true
+    urgent: true
+    triggers: [auth.password_reset, auth.passkey_revoked, auth.passkey_registered, auth.recovery_done]
+    audience: [{type: actor}, {type: company_admins}]
+    default_channels: [in_app, email, sms]
+    dedupe_minutes: 10
+    templates:
+      in_app: {title: "Sign-in method changed", body: "A password or passkey was reset or changed. If this was not you, contact your administrator at once."}
+      email: {title: "Sign-in method changed", body: "A password or passkey was reset or changed. If this was not you, contact your administrator at once."}
+      sms: {title: "Sign-in method changed. If this was not you, contact your administrator."}
+  - key: session_ended_for_risk
+    name: Session ended for risk
+    category: security
+    severity: critical
+    mandatory: true
+    urgent: true
+    triggers: [session.action_terminate, session.terminated_for_risk]
+    audience: [{type: actor}, {type: company_admins}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 15
+    templates:
+      in_app: {title: "A session was ended for safety", body: "We ended a session because it looked risky. Sign in again and check your recent activity."}
+      email: {title: "A session was ended for safety", body: "We ended a session because it looked risky. Sign in again and check your recent activity."}
+  - key: wire_in_over
+    name: Incoming wire over an amount
+    category: payments
+    severity: info
+    subscribable: true
+    triggers: [payment.wire_received, payment.incoming_wire]
+    filter: {fact: amount, op: gte, value: "{threshold}"}
+    params: {threshold: 100000}
+    audience: [{type: permission, permission: payments.view}]
+    default_channels: [in_app]
+    dedupe_minutes: 5
+    templates:
+      in_app: {title: "Incoming wire", body: "A wire of {amount} {currency} arrived."}
+      email: {title: "Incoming wire", body: "A wire of {amount} {currency} arrived."}
+  - key: payment_returned
+    name: Payment returned
+    category: payments
+    severity: warning
+    subscribable: true
+    triggers: [payment.returned, payment.reversed]
+    audience: [{type: actor}, {type: permission, permission: payments.view}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 5
+    templates:
+      in_app: {title: "A payment was returned", body: "A payment came back. Open it to see why and what to do next."}
+      email: {title: "A payment was returned", body: "A payment came back. Open it to see why and what to do next."}
+  - key: file_rejected
+    name: File rejected
+    category: files
+    severity: warning
+    subscribable: true
+    triggers: [file.rejected, file.import_rejected, payment_import.rejected]
+    audience: [{type: actor}]
+    default_channels: [in_app, email]
+    dedupe_minutes: 5
+    templates:
+      in_app: {title: "A file was rejected", body: "A file you sent was rejected. Open the file to see which rows to fix."}
+      email: {title: "A file was rejected", body: "A file you sent was rejected. Open the file to see which rows to fix."}
+  - key: approval_waiting
+    name: Approval waiting too long
+    category: approvals
+    severity: warning
+    subscribable: true
+    triggers: [approval.waiting_overdue]
+    params: {hours: 4}
+    audience: [{type: approvers}]
+    default_channels: [in_app]
+    dedupe_minutes: 240
+    templates:
+      in_app: {title: "An approval is waiting", body: "A payment has waited for approval for more than {hours} hours."}
+      email: {title: "An approval is waiting", body: "A payment has waited for approval for more than {hours} hours."}

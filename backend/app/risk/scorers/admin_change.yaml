@@ -1,0 +1,17 @@
+scorer: admin_change
+version: 1
+purpose: Scores an administrative change (entitlements, limits, payees, contacts) for takeover and insider risk.
+bands: {medium: 30, high: 60, critical: 80}
+features:
+  - {id: limit_increase, label: "Raises a payment limit", when: {fact: change_type, op: eq, value: limit_increase}, weight: 30}
+  - {id: new_admin, label: "Creates or promotes an administrator", when: {fact: change_type, op: in, value: [admin_created, admin_promoted]}, weight: 30}
+  - {id: new_payee, label: "Adds a payee", when: {fact: change_type, op: eq, value: payee_added}, weight: 15}
+  - {id: contact_change, label: "Changes the callback contact", when: {fact: change_type, op: eq, value: contact_changed}, weight: 35}
+  - {id: new_company, label: "Company is less than 30 days old", when: {fact: company_age_days, op: lt, value: 30}, weight: 15}
+  - {id: new_actor, label: "Made by a user with less than 7 days' tenure", when: {fact: actor_tenure_days, op: lt, value: 7}, weight: 20}
+  - {id: after_hours, label: "Made outside business hours", when: {fact: business_hours, op: eq, value: false}, weight: 10}
+  - {id: recent_other_changes, label: "Follows other admin changes in 24 hours", when: {fact: changes_24h, op: gte, value: 2}, weight: 20}
+  - {id: big_limit_jump, label: "Raises a limit to at least twice its old value", when: {fact: limit_ratio, op: gte, value: 2}, weight: 15}
+  - {id: risky_session, label: "Made in a risky session", when: {fact: session_risk, op: gte, value: 50}, weight: 15}
+  - {id: new_device_change, label: "Made from a device not seen before", when: {fact: new_device, op: eq, value: true}, weight: 10}
+  - {id: after_recovery, label: "Follows an account recovery in the last 7 days", when: {fact: recent_recovery, op: eq, value: true}, weight: 20}

@@ -1,0 +1,25 @@
+key: alert.runbook_auto
+kind: alert
+name: Runbook steps that may run on their own
+description: A low-risk step marked automatic in its runbook runs by itself, once per alert. Every other step waits for an operator.
+body:
+  combine: strictest
+  rules:
+    - id: repeat_needs_operator
+      priority: 80
+      when: {fact: prior_runs_of_step, op: gte, value: 1}
+      then: {decision: require_approval, reason: "This step already ran once for this alert. An operator decides whether to run it again."}
+    - id: not_low_risk
+      priority: 70
+      when: {fact: risk, op: ne, value: low}
+      then: {decision: require_approval, reason: "Only low-risk steps can run on their own."}
+    - id: not_marked_automatic
+      priority: 60
+      when: {fact: runbook_auto, op: eq, value: false}
+      then: {decision: require_approval, reason: "The runbook does not mark this step as automatic."}
+  default: {decision: allow}
+tests:
+  - {name: a low-risk automatic step runs once, given: {risk: low, runbook_auto: true, prior_runs_of_step: 0}, expect: {decision: allow}}
+  - {name: a repeat needs an operator, given: {risk: low, runbook_auto: true, prior_runs_of_step: 1}, expect: {decision: require_approval, matched_rule: repeat_needs_operator}}
+  - {name: a high-risk step needs an operator, given: {risk: high, runbook_auto: true, prior_runs_of_step: 0}, expect: {decision: require_approval, matched_rule: not_low_risk}}
+  - {name: a step the runbook does not mark automatic waits, given: {risk: low, runbook_auto: false, prior_runs_of_step: 0}, expect: {decision: require_approval, matched_rule: not_marked_automatic}}

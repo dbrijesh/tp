@@ -1,0 +1,5720 @@
+# Permission tree (ENT-02/03). Generated once from SPEC_ENHANCEMENTS 6.2, edit freely. Code = module.feature.function.action
+permissions:
+- code: dashboard.personal.view
+  description: Personal dashboards - view
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.personal.create
+  description: Personal dashboards - create
+  module: dashboard
+  action: create
+  grantable: true
+  sensitive: false
+- code: dashboard.personal.edit
+  description: Personal dashboards - edit
+  module: dashboard
+  action: edit
+  grantable: true
+  sensitive: false
+- code: dashboard.personal.delete
+  description: Personal dashboards - delete
+  module: dashboard
+  action: delete
+  grantable: true
+  sensitive: false
+- code: dashboard.shared.view
+  description: Shared dashboards - view
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.shared.create
+  description: Shared dashboards - create
+  module: dashboard
+  action: create
+  grantable: true
+  sensitive: false
+- code: dashboard.shared.edit
+  description: Shared dashboards - edit
+  module: dashboard
+  action: edit
+  grantable: true
+  sensitive: false
+- code: dashboard.shared.delete
+  description: Shared dashboards - delete
+  module: dashboard
+  action: delete
+  grantable: true
+  sensitive: false
+- code: dashboard.treasury_monitor.view
+  description: Treasury monitor - view
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.balances.view
+  description: 'Dashboard widget: balances - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.cash_position.view
+  description: 'Dashboard widget: cash_position - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.approvals.view
+  description: 'Dashboard widget: approvals - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.alerts.view
+  description: 'Dashboard widget: alerts - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.cutoffs.view
+  description: 'Dashboard widget: cutoffs - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.positive_pay.view
+  description: 'Dashboard widget: positive_pay - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.payments_status.view
+  description: 'Dashboard widget: payments_status - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.forecast.view
+  description: 'Dashboard widget: forecast - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.fx.view
+  description: 'Dashboard widget: fx - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.loans.view
+  description: 'Dashboard widget: loans - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.cards.view
+  description: 'Dashboard widget: cards - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.lockbox.view
+  description: 'Dashboard widget: lockbox - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.files.view
+  description: 'Dashboard widget: files - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.exceptions.view
+  description: 'Dashboard widget: exceptions - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.limits.view
+  description: 'Dashboard widget: limits - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.news.view
+  description: 'Dashboard widget: news - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.kpi.view
+  description: 'Dashboard widget: kpi - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.waterfall.view
+  description: 'Dashboard widget: waterfall - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.sankey.view
+  description: 'Dashboard widget: sankey - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.heatmap.view
+  description: 'Dashboard widget: heatmap - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.treemap.view
+  description: 'Dashboard widget: treemap - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.map.view
+  description: 'Dashboard widget: map - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.widgets.bullet.view
+  description: 'Dashboard widget: bullet - view'
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.ai_designer.view
+  description: AI dashboard designer - view
+  module: dashboard
+  action: view
+  grantable: true
+  sensitive: false
+- code: dashboard.ai_designer.create
+  description: AI dashboard designer - create
+  module: dashboard
+  action: create
+  grantable: true
+  sensitive: false
+- code: accounts.overview.view
+  description: 'Accounts: overview - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.overview.export
+  description: 'Accounts: overview - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.detail.view
+  description: 'Accounts: detail - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.detail.export
+  description: 'Accounts: detail - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.groups.view
+  description: 'Accounts: groups - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.groups.export
+  description: 'Accounts: groups - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.groups.create
+  description: 'Accounts: groups - create'
+  module: accounts
+  action: create
+  grantable: true
+  sensitive: false
+- code: accounts.groups.edit
+  description: 'Accounts: groups - edit'
+  module: accounts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: accounts.groups.delete
+  description: 'Accounts: groups - delete'
+  module: accounts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: accounts.books.view
+  description: 'Accounts: books - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.books.export
+  description: 'Accounts: books - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.books.create
+  description: 'Accounts: books - create'
+  module: accounts
+  action: create
+  grantable: true
+  sensitive: false
+- code: accounts.books.edit
+  description: 'Accounts: books - edit'
+  module: accounts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: accounts.books.delete
+  description: 'Accounts: books - delete'
+  module: accounts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: accounts.nicknames.view
+  description: 'Accounts: nicknames - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.nicknames.export
+  description: 'Accounts: nicknames - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.nicknames.create
+  description: 'Accounts: nicknames - create'
+  module: accounts
+  action: create
+  grantable: true
+  sensitive: false
+- code: accounts.nicknames.edit
+  description: 'Accounts: nicknames - edit'
+  module: accounts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: accounts.nicknames.delete
+  description: 'Accounts: nicknames - delete'
+  module: accounts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: accounts.verification_letter.view
+  description: 'Accounts: verification_letter - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.verification_letter.export
+  description: 'Accounts: verification_letter - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.multi_bank.view
+  description: 'Accounts: multi_bank - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.multi_bank.export
+  description: 'Accounts: multi_bank - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.ledger.view
+  description: 'Balance type: ledger - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.ledger.export
+  description: 'Balance type: ledger - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.available.view
+  description: 'Balance type: available - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.available.export
+  description: 'Balance type: available - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.collected.view
+  description: 'Balance type: collected - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.collected.export
+  description: 'Balance type: collected - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.float.view
+  description: 'Balance type: float - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.float.export
+  description: 'Balance type: float - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.opening.view
+  description: 'Balance type: opening - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.opening.export
+  description: 'Balance type: opening - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.intraday.view
+  description: 'Balance type: intraday - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.intraday.export
+  description: 'Balance type: intraday - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.projected.view
+  description: 'Balance type: projected - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.projected.export
+  description: 'Balance type: projected - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.interest.view
+  description: 'Balance type: interest - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.interest.export
+  description: 'Balance type: interest - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.loan.view
+  description: 'Balance type: loan - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.loan.export
+  description: 'Balance type: loan - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.balances.cd.view
+  description: 'Balance type: cd - view'
+  module: accounts
+  action: view
+  grantable: true
+  sensitive: false
+- code: accounts.balances.cd.export
+  description: 'Balance type: cd - export'
+  module: accounts
+  action: export
+  grantable: true
+  sensitive: false
+- code: accounts.account_numbers.view_masked
+  description: Full account numbers - view masked
+  module: accounts
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: accounts.account_numbers.view_full
+  description: Full account numbers - view full
+  module: accounts
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: transactions.search.view
+  description: 'Transactions: search - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.search.export
+  description: 'Transactions: search - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.current_day.view
+  description: 'Transactions: current_day - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.current_day.export
+  description: 'Transactions: current_day - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.prior_day.view
+  description: 'Transactions: prior_day - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.prior_day.export
+  description: 'Transactions: prior_day - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.saved_searches.view
+  description: 'Transactions: saved_searches - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.saved_searches.create
+  description: 'Transactions: saved_searches - create'
+  module: transactions
+  action: create
+  grantable: true
+  sensitive: false
+- code: transactions.saved_searches.edit
+  description: 'Transactions: saved_searches - edit'
+  module: transactions
+  action: edit
+  grantable: true
+  sensitive: false
+- code: transactions.saved_searches.delete
+  description: 'Transactions: saved_searches - delete'
+  module: transactions
+  action: delete
+  grantable: true
+  sensitive: false
+- code: transactions.saved_searches.export
+  description: 'Transactions: saved_searches - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.tags_notes.view
+  description: 'Transactions: tags_notes - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.tags_notes.create
+  description: 'Transactions: tags_notes - create'
+  module: transactions
+  action: create
+  grantable: true
+  sensitive: false
+- code: transactions.tags_notes.edit
+  description: 'Transactions: tags_notes - edit'
+  module: transactions
+  action: edit
+  grantable: true
+  sensitive: false
+- code: transactions.tags_notes.delete
+  description: 'Transactions: tags_notes - delete'
+  module: transactions
+  action: delete
+  grantable: true
+  sensitive: false
+- code: transactions.tags_notes.export
+  description: 'Transactions: tags_notes - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.reconciliation.view
+  description: 'Transactions: reconciliation - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.reconciliation.export
+  description: 'Transactions: reconciliation - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.images.view
+  description: 'Transactions: images - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.images.export
+  description: 'Transactions: images - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.disputes.view
+  description: 'Transactions: disputes - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.disputes.export
+  description: 'Transactions: disputes - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transactions.export.view
+  description: 'Transactions: export - view'
+  module: transactions
+  action: view
+  grantable: true
+  sensitive: false
+- code: transactions.export.export
+  description: 'Transactions: export - export'
+  module: transactions
+  action: export
+  grantable: true
+  sensitive: false
+- code: transfers.single.view
+  description: 'Transfers: single - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.single.initiate
+  description: 'Transfers: single - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.single.approve
+  description: 'Transfers: single - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.loan.view
+  description: 'Transfers: loan - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.loan.initiate
+  description: 'Transfers: loan - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.loan.approve
+  description: 'Transfers: loan - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.one_to_many.view
+  description: 'Transfers: one_to_many - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.one_to_many.initiate
+  description: 'Transfers: one_to_many - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.one_to_many.approve
+  description: 'Transfers: one_to_many - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_one.view
+  description: 'Transfers: many_to_one - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_one.initiate
+  description: 'Transfers: many_to_one - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_one.approve
+  description: 'Transfers: many_to_one - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_many.view
+  description: 'Transfers: many_to_many - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_many.initiate
+  description: 'Transfers: many_to_many - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.many_to_many.approve
+  description: 'Transfers: many_to_many - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.cross_entity.view
+  description: 'Transfers: cross_entity - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.cross_entity.initiate
+  description: 'Transfers: cross_entity - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.cross_entity.approve
+  description: 'Transfers: cross_entity - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.cross_currency.view
+  description: 'Transfers: cross_currency - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.cross_currency.initiate
+  description: 'Transfers: cross_currency - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.cross_currency.approve
+  description: 'Transfers: cross_currency - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.cross_company.view
+  description: 'Transfers: cross_company - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.cross_company.initiate
+  description: 'Transfers: cross_company - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.cross_company.approve
+  description: 'Transfers: cross_company - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.recurring.view
+  description: 'Transfers: recurring - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.recurring.initiate
+  description: 'Transfers: recurring - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.recurring.approve
+  description: 'Transfers: recurring - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.templates.view
+  description: 'Transfers: templates - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.templates.initiate
+  description: 'Transfers: templates - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.templates.approve
+  description: 'Transfers: templates - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.import.view
+  description: 'Transfers: import - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.import.initiate
+  description: 'Transfers: import - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.import.approve
+  description: 'Transfers: import - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: transfers.import_history.view
+  description: 'Transfers: import_history - view'
+  module: transfers
+  action: view
+  grantable: true
+  sensitive: false
+- code: transfers.import_history.initiate
+  description: 'Transfers: import_history - initiate'
+  module: transfers
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: transfers.import_history.approve
+  description: 'Transfers: import_history - approve'
+  module: transfers
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd.view
+  description: ACH ccd - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd.initiate
+  description: ACH ccd - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd.approve
+  description: ACH ccd - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd.release
+  description: ACH ccd - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_plus.view
+  description: ACH ccd_plus - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_plus.initiate
+  description: ACH ccd_plus - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_plus.approve
+  description: ACH ccd_plus - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_plus.release
+  description: ACH ccd_plus - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.ctx.view
+  description: ACH ctx - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ctx.initiate
+  description: ACH ctx - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ctx.approve
+  description: ACH ctx - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ctx.release
+  description: ACH ctx - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd.view
+  description: ACH ppd - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd.initiate
+  description: ACH ppd - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd.approve
+  description: ACH ppd - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd.release
+  description: ACH ppd - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd_plus.view
+  description: ACH ppd_plus - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd_plus.initiate
+  description: ACH ppd_plus - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd_plus.approve
+  description: ACH ppd_plus - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ppd_plus.release
+  description: ACH ppd_plus - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.payroll.view
+  description: ACH payroll - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.payroll.initiate
+  description: ACH payroll - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.payroll.approve
+  description: ACH payroll - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.payroll.release
+  description: ACH payroll - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.federal.view
+  description: ACH tax.federal - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.federal.initiate
+  description: ACH tax.federal - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.federal.approve
+  description: ACH tax.federal - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.federal.release
+  description: ACH tax.federal - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.state.view
+  description: ACH tax.state - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.state.initiate
+  description: ACH tax.state - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.state.approve
+  description: ACH tax.state - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.state.release
+  description: ACH tax.state - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.local.view
+  description: ACH tax.local - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.local.initiate
+  description: ACH tax.local - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.local.approve
+  description: ACH tax.local - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.tax.local.release
+  description: ACH tax.local - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.child_support.view
+  description: ACH child_support - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.child_support.initiate
+  description: ACH child_support - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.child_support.approve
+  description: ACH child_support - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.child_support.release
+  description: ACH child_support - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.iat.view
+  description: ACH iat - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.iat.initiate
+  description: ACH iat - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.iat.approve
+  description: ACH iat - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.iat.release
+  description: ACH iat - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.web_debit.view
+  description: ACH web_debit - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.web_debit.initiate
+  description: ACH web_debit - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.web_debit.approve
+  description: ACH web_debit - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.web_debit.release
+  description: ACH web_debit - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.tel_debit.view
+  description: ACH tel_debit - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.tel_debit.initiate
+  description: ACH tel_debit - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.tel_debit.approve
+  description: ACH tel_debit - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.tel_debit.release
+  description: ACH tel_debit - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_debit.view
+  description: ACH ccd_debit - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_debit.initiate
+  description: ACH ccd_debit - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_debit.approve
+  description: ACH ccd_debit - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.ccd_debit.release
+  description: ACH ccd_debit - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.prenote.view
+  description: ACH prenote - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.prenote.initiate
+  description: ACH prenote - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.prenote.approve
+  description: ACH prenote - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.prenote.release
+  description: ACH prenote - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.reversal.view
+  description: ACH reversal - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.reversal.initiate
+  description: ACH reversal - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.reversal.approve
+  description: ACH reversal - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.reversal.release
+  description: ACH reversal - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.same_day.view
+  description: ACH same_day - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.same_day.initiate
+  description: ACH same_day - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.same_day.approve
+  description: ACH same_day - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.same_day.release
+  description: ACH same_day - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.ach.addenda.view
+  description: ACH addenda - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.ach.addenda.initiate
+  description: ACH addenda - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.ach.addenda.approve
+  description: ACH addenda - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.ach.addenda.release
+  description: ACH addenda - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.domestic.view
+  description: Wire domestic - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.domestic.initiate
+  description: Wire domestic - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.domestic.approve
+  description: Wire domestic - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.domestic.release
+  description: Wire domestic - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.usd.view
+  description: Wire international.usd - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.usd.initiate
+  description: Wire international.usd - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.usd.approve
+  description: Wire international.usd - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.usd.release
+  description: Wire international.usd - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.fx.view
+  description: Wire international.fx - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.fx.initiate
+  description: Wire international.fx - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.fx.approve
+  description: Wire international.fx - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.international.fx.release
+  description: Wire international.fx - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.book.view
+  description: Wire book - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.book.initiate
+  description: Wire book - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.book.approve
+  description: Wire book - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.book.release
+  description: Wire book - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.tax.view
+  description: Wire tax - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.tax.initiate
+  description: Wire tax - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.tax.approve
+  description: Wire tax - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.tax.release
+  description: Wire tax - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.recall.view
+  description: Wire recall - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.recall.initiate
+  description: Wire recall - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.recall.approve
+  description: Wire recall - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.recall.release
+  description: Wire recall - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.intermediary.view
+  description: Wire intermediary - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.intermediary.initiate
+  description: Wire intermediary - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.intermediary.approve
+  description: Wire intermediary - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.intermediary.release
+  description: Wire intermediary - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.wire.fx_quote.view
+  description: Wire fx_quote - view
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.wire.fx_quote.initiate
+  description: Wire fx_quote - initiate
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.wire.fx_quote.approve
+  description: Wire fx_quote - approve
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.wire.fx_quote.release
+  description: Wire fx_quote - release
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.instant.rtp.view
+  description: 'Instant: rtp - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.instant.rtp.initiate
+  description: 'Instant: rtp - initiate'
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.instant.rtp.approve
+  description: 'Instant: rtp - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.instant.rtp.release
+  description: 'Instant: rtp - release'
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.instant.fednow.view
+  description: 'Instant: fednow - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.instant.fednow.initiate
+  description: 'Instant: fednow - initiate'
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.instant.fednow.approve
+  description: 'Instant: fednow - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.instant.fednow.release
+  description: 'Instant: fednow - release'
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_send.view
+  description: 'Instant: rfp_send - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_send.initiate
+  description: 'Instant: rfp_send - initiate'
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_send.approve
+  description: 'Instant: rfp_send - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_send.release
+  description: 'Instant: rfp_send - release'
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_receive.view
+  description: 'Instant: rfp_receive - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_receive.initiate
+  description: 'Instant: rfp_receive - initiate'
+  module: payments
+  action: initiate
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_receive.approve
+  description: 'Instant: rfp_receive - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.instant.rfp_receive.release
+  description: 'Instant: rfp_receive - release'
+  module: payments
+  action: release
+  grantable: true
+  sensitive: false
+- code: payments.common.single_entry.view
+  description: 'Payments: single_entry - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.single_entry.create
+  description: 'Payments: single_entry - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.single_entry.approve
+  description: 'Payments: single_entry - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.templates.view
+  description: 'Payments: templates - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.templates.create
+  description: 'Payments: templates - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.templates.approve
+  description: 'Payments: templates - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.template_groups.view
+  description: 'Payments: template_groups - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.template_groups.create
+  description: 'Payments: template_groups - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.template_groups.approve
+  description: 'Payments: template_groups - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.multi_template.view
+  description: 'Payments: multi_template - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.multi_template.create
+  description: 'Payments: multi_template - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.multi_template.approve
+  description: 'Payments: multi_template - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.batch.view
+  description: 'Payments: batch - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.batch.create
+  description: 'Payments: batch - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.batch.approve
+  description: 'Payments: batch - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.recurring.view
+  description: 'Payments: recurring - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.recurring.create
+  description: 'Payments: recurring - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.recurring.approve
+  description: 'Payments: recurring - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.payment_center.view
+  description: 'Payments: payment_center - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.payment_center.export
+  description: 'Payments: payment_center - export'
+  module: payments
+  action: export
+  grantable: true
+  sensitive: false
+- code: payments.common.same_day_modify.view
+  description: 'Payments: same_day_modify - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.same_day_modify.create
+  description: 'Payments: same_day_modify - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.same_day_modify.approve
+  description: 'Payments: same_day_modify - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.edit_own_until_approved.view
+  description: 'Payments: edit_own_until_approved - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.edit_own_until_approved.create
+  description: 'Payments: edit_own_until_approved - create'
+  module: payments
+  action: create
+  grantable: true
+  sensitive: false
+- code: payments.common.edit_own_until_approved.approve
+  description: 'Payments: edit_own_until_approved - approve'
+  module: payments
+  action: approve
+  grantable: true
+  sensitive: false
+- code: payments.common.calendar.view
+  description: 'Payments: calendar - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.calendar.export
+  description: 'Payments: calendar - export'
+  module: payments
+  action: export
+  grantable: true
+  sensitive: false
+- code: payments.common.fees_view.view
+  description: 'Payments: fees_view - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.fees_view.export
+  description: 'Payments: fees_view - export'
+  module: payments
+  action: export
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_standard.view
+  description: 'Import profile: wire_standard - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_standard.import
+  description: 'Import profile: wire_standard - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_standard.manage
+  description: 'Import profile: wire_standard - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_repetitive.view
+  description: 'Import profile: wire_repetitive - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_repetitive.import
+  description: 'Import profile: wire_repetitive - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_repetitive.manage
+  description: 'Import profile: wire_repetitive - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_non_repetitive.view
+  description: 'Import profile: wire_non_repetitive - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_non_repetitive.import
+  description: 'Import profile: wire_non_repetitive - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.wire_non_repetitive.manage
+  description: 'Import profile: wire_non_repetitive - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_nacha.view
+  description: 'Import profile: ach_nacha - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_nacha.import
+  description: 'Import profile: ach_nacha - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_nacha.manage
+  description: 'Import profile: ach_nacha - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_user_defined.view
+  description: 'Import profile: ach_user_defined - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_user_defined.import
+  description: 'Import profile: ach_user_defined - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.ach_user_defined.manage
+  description: 'Import profile: ach_user_defined - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.transfer.view
+  description: 'Import profile: transfer - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.transfer.import
+  description: 'Import profile: transfer - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.transfer.manage
+  description: 'Import profile: transfer - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.pospay_issue.view
+  description: 'Import profile: pospay_issue - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.pospay_issue.import
+  description: 'Import profile: pospay_issue - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.pospay_issue.manage
+  description: 'Import profile: pospay_issue - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.recipient.view
+  description: 'Import profile: recipient - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.recipient.import
+  description: 'Import profile: recipient - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.recipient.manage
+  description: 'Import profile: recipient - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: payments.common.import.stop_payment.view
+  description: 'Import profile: stop_payment - view'
+  module: payments
+  action: view
+  grantable: true
+  sensitive: false
+- code: payments.common.import.stop_payment.import
+  description: 'Import profile: stop_payment - import'
+  module: payments
+  action: import
+  grantable: true
+  sensitive: false
+- code: payments.common.import.stop_payment.manage
+  description: 'Import profile: stop_payment - manage'
+  module: payments
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.inbox.view
+  description: 'Approvals: inbox - view'
+  module: approvals
+  action: view
+  grantable: true
+  sensitive: false
+- code: approvals.inbox.approve
+  description: 'Approvals: inbox - approve'
+  module: approvals
+  action: approve
+  grantable: true
+  sensitive: false
+- code: approvals.inbox.manage
+  description: 'Approvals: inbox - manage'
+  module: approvals
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.inbox.grant
+  description: 'Approvals: inbox - grant'
+  module: approvals
+  action: grant
+  grantable: true
+  sensitive: false
+- code: approvals.bulk_approve.view
+  description: 'Approvals: bulk_approve - view'
+  module: approvals
+  action: view
+  grantable: true
+  sensitive: false
+- code: approvals.bulk_approve.approve
+  description: 'Approvals: bulk_approve - approve'
+  module: approvals
+  action: approve
+  grantable: true
+  sensitive: false
+- code: approvals.bulk_approve.manage
+  description: 'Approvals: bulk_approve - manage'
+  module: approvals
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.bulk_approve.grant
+  description: 'Approvals: bulk_approve - grant'
+  module: approvals
+  action: grant
+  grantable: true
+  sensitive: false
+- code: approvals.rules.manage.view
+  description: 'Approvals: rules.manage - view'
+  module: approvals
+  action: view
+  grantable: true
+  sensitive: false
+- code: approvals.rules.manage.approve
+  description: 'Approvals: rules.manage - approve'
+  module: approvals
+  action: approve
+  grantable: true
+  sensitive: false
+- code: approvals.rules.manage.manage
+  description: 'Approvals: rules.manage - manage'
+  module: approvals
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.rules.manage.grant
+  description: 'Approvals: rules.manage - grant'
+  module: approvals
+  action: grant
+  grantable: true
+  sensitive: false
+- code: approvals.rules.simulate.view
+  description: 'Approvals: rules.simulate - view'
+  module: approvals
+  action: view
+  grantable: true
+  sensitive: false
+- code: approvals.rules.simulate.approve
+  description: 'Approvals: rules.simulate - approve'
+  module: approvals
+  action: approve
+  grantable: true
+  sensitive: false
+- code: approvals.rules.simulate.manage
+  description: 'Approvals: rules.simulate - manage'
+  module: approvals
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.rules.simulate.grant
+  description: 'Approvals: rules.simulate - grant'
+  module: approvals
+  action: grant
+  grantable: true
+  sensitive: false
+- code: approvals.delegation.view
+  description: 'Approvals: delegation - view'
+  module: approvals
+  action: view
+  grantable: true
+  sensitive: false
+- code: approvals.delegation.approve
+  description: 'Approvals: delegation - approve'
+  module: approvals
+  action: approve
+  grantable: true
+  sensitive: false
+- code: approvals.delegation.manage
+  description: 'Approvals: delegation - manage'
+  module: approvals
+  action: manage
+  grantable: true
+  sensitive: false
+- code: approvals.delegation.grant
+  description: 'Approvals: delegation - grant'
+  module: approvals
+  action: grant
+  grantable: true
+  sensitive: false
+- code: recipients.master_recipient.view
+  description: 'Recipients: master_recipient - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.master_recipient.edit
+  description: 'Recipients: master_recipient - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.master_recipient.approve
+  description: 'Recipients: master_recipient - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.ach.view
+  description: 'Recipients: accounts.ach - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.ach.edit
+  description: 'Recipients: accounts.ach - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.ach.approve
+  description: 'Recipients: accounts.ach - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.wire.view
+  description: 'Recipients: accounts.wire - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.wire.edit
+  description: 'Recipients: accounts.wire - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.wire.approve
+  description: 'Recipients: accounts.wire - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.review.view
+  description: 'Recipients: review - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.review.edit
+  description: 'Recipients: review - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.review.approve
+  description: 'Recipients: review - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.prenote.view
+  description: 'Recipients: prenote - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.prenote.edit
+  description: 'Recipients: prenote - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.prenote.approve
+  description: 'Recipients: prenote - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.hold.view
+  description: 'Recipients: hold - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.hold.edit
+  description: 'Recipients: hold - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.hold.approve
+  description: 'Recipients: hold - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.preferred_banks.view
+  description: 'Recipients: preferred_banks - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.preferred_banks.edit
+  description: 'Recipients: preferred_banks - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.preferred_banks.approve
+  description: 'Recipients: preferred_banks - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.bank_search.view
+  description: 'Recipients: bank_search - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.bank_search.edit
+  description: 'Recipients: bank_search - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.bank_search.approve
+  description: 'Recipients: bank_search - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.import.view
+  description: 'Recipients: import - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.import.edit
+  description: 'Recipients: import - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.import.approve
+  description: 'Recipients: import - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.export.view
+  description: 'Recipients: export - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.export.edit
+  description: 'Recipients: export - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.export.approve
+  description: 'Recipients: export - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.groups.view
+  description: 'Recipients: groups - view'
+  module: recipients
+  action: view
+  grantable: true
+  sensitive: false
+- code: recipients.groups.edit
+  description: 'Recipients: groups - edit'
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: false
+- code: recipients.groups.approve
+  description: 'Recipients: groups - approve'
+  module: recipients
+  action: approve
+  grantable: true
+  sensitive: false
+- code: recipients.accounts.ach.number.view_masked
+  description: Recipient account numbers - view masked
+  module: recipients
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: recipients.accounts.ach.number.view_full
+  description: Recipient account numbers - view full
+  module: recipients
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: recipients.accounts.ach.number.edit
+  description: Recipient account numbers - edit
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: true
+- code: recipients.address.view_masked
+  description: Recipient address - view masked
+  module: recipients
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: recipients.address.view_full
+  description: Recipient address - view full
+  module: recipients
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: recipients.address.edit
+  description: Recipient address - edit
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: true
+- code: recipients.tax_id.view_masked
+  description: Recipient tax ID - view masked
+  module: recipients
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: recipients.tax_id.view_full
+  description: Recipient tax ID - view full
+  module: recipients
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: recipients.tax_id.edit
+  description: Recipient tax ID - edit
+  module: recipients
+  action: edit
+  grantable: true
+  sensitive: true
+- code: fraud.center.view
+  description: 'Fraud Center: center - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.center.edit
+  description: 'Fraud Center: center - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.center.decide
+  description: 'Fraud Center: center - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.arps.exception.view
+  description: 'Fraud Center: arps.exception - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.arps.exception.edit
+  description: 'Fraud Center: arps.exception - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.arps.exception.decide
+  description: 'Fraud Center: arps.exception - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.ach.exception.view
+  description: 'Fraud Center: ach.exception - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.ach.exception.edit
+  description: 'Fraud Center: ach.exception - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.ach.exception.decide
+  description: 'Fraud Center: ach.exception - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.teller.view
+  description: 'Fraud Center: teller - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.teller.edit
+  description: 'Fraud Center: teller - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.teller.decide
+  description: 'Fraud Center: teller - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.issues.single.view
+  description: 'Fraud Center: issues.single - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.issues.single.edit
+  description: 'Fraud Center: issues.single - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.issues.single.decide
+  description: 'Fraud Center: issues.single - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.issues.bulk.view
+  description: 'Fraud Center: issues.bulk - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.issues.bulk.edit
+  description: 'Fraud Center: issues.bulk - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.issues.bulk.decide
+  description: 'Fraud Center: issues.bulk - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.issues.void.view
+  description: 'Fraud Center: issues.void - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.issues.void.edit
+  description: 'Fraud Center: issues.void - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.issues.void.decide
+  description: 'Fraud Center: issues.void - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.issues.import.view
+  description: 'Fraud Center: issues.import - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.issues.import.edit
+  description: 'Fraud Center: issues.import - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.issues.import.decide
+  description: 'Fraud Center: issues.import - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.ach_auth_rule.view
+  description: 'Fraud Center: ach_auth_rule - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.ach_auth_rule.edit
+  description: 'Fraud Center: ach_auth_rule - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.ach_auth_rule.decide
+  description: 'Fraud Center: ach_auth_rule - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.stops.single.view
+  description: 'Fraud Center: stops.single - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.stops.single.edit
+  description: 'Fraud Center: stops.single - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.stops.single.decide
+  description: 'Fraud Center: stops.single - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.stops.multiple.view
+  description: 'Fraud Center: stops.multiple - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.stops.multiple.edit
+  description: 'Fraud Center: stops.multiple - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.stops.multiple.decide
+  description: 'Fraud Center: stops.multiple - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.stops.range.view
+  description: 'Fraud Center: stops.range - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.stops.range.edit
+  description: 'Fraud Center: stops.range - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.stops.range.decide
+  description: 'Fraud Center: stops.range - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.stops.ach.view
+  description: 'Fraud Center: stops.ach - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.stops.ach.edit
+  description: 'Fraud Center: stops.ach - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.stops.ach.decide
+  description: 'Fraud Center: stops.ach - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.research.view
+  description: 'Fraud Center: research - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.research.edit
+  description: 'Fraud Center: research - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.research.decide
+  description: 'Fraud Center: research - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.image_search.view
+  description: 'Fraud Center: image_search - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.image_search.edit
+  description: 'Fraud Center: image_search - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.image_search.decide
+  description: 'Fraud Center: image_search - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.cases.view
+  description: 'Fraud Center: cases - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.cases.edit
+  description: 'Fraud Center: cases - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.cases.decide
+  description: 'Fraud Center: cases - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.report_fraud.view
+  description: 'Fraud Center: report_fraud - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.report_fraud.edit
+  description: 'Fraud Center: report_fraud - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.report_fraud.decide
+  description: 'Fraud Center: report_fraud - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: fraud.security_score.view
+  description: 'Fraud Center: security_score - view'
+  module: fraud
+  action: view
+  grantable: true
+  sensitive: false
+- code: fraud.security_score.edit
+  description: 'Fraud Center: security_score - edit'
+  module: fraud
+  action: edit
+  grantable: true
+  sensitive: false
+- code: fraud.security_score.decide
+  description: 'Fraud Center: security_score - decide'
+  module: fraud
+  action: decide
+  grantable: true
+  sensitive: false
+- code: checks.inquiry.view
+  description: 'Checks: inquiry - view'
+  module: checks
+  action: view
+  grantable: true
+  sensitive: false
+- code: checks.inquiry.export
+  description: 'Checks: inquiry - export'
+  module: checks
+  action: export
+  grantable: true
+  sensitive: false
+- code: checks.inquiry.print
+  description: 'Checks: inquiry - print'
+  module: checks
+  action: print
+  grantable: true
+  sensitive: false
+- code: checks.research.view
+  description: 'Checks: research - view'
+  module: checks
+  action: view
+  grantable: true
+  sensitive: false
+- code: checks.research.export
+  description: 'Checks: research - export'
+  module: checks
+  action: export
+  grantable: true
+  sensitive: false
+- code: checks.research.print
+  description: 'Checks: research - print'
+  module: checks
+  action: print
+  grantable: true
+  sensitive: false
+- code: checks.images.view
+  description: 'Checks: images - view'
+  module: checks
+  action: view
+  grantable: true
+  sensitive: false
+- code: checks.images.export
+  description: 'Checks: images - export'
+  module: checks
+  action: export
+  grantable: true
+  sensitive: false
+- code: checks.images.print
+  description: 'Checks: images - print'
+  module: checks
+  action: print
+  grantable: true
+  sensitive: false
+- code: checks.cda.view
+  description: 'Checks: cda - view'
+  module: checks
+  action: view
+  grantable: true
+  sensitive: false
+- code: checks.cda.export
+  description: 'Checks: cda - export'
+  module: checks
+  action: export
+  grantable: true
+  sensitive: false
+- code: checks.cda.print
+  description: 'Checks: cda - print'
+  module: checks
+  action: print
+  grantable: true
+  sensitive: false
+- code: checks.image_content.view_masked
+  description: Check image content - view masked
+  module: checks
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: checks.image_content.view_full
+  description: Check image content - view full
+  module: checks
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: liquidity.cash_position.view
+  description: 'Liquidity: cash_position - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.cash_position.create
+  description: 'Liquidity: cash_position - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.cash_position.edit
+  description: 'Liquidity: cash_position - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.cash_position.delete
+  description: 'Liquidity: cash_position - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: liquidity.sweeps.view
+  description: 'Liquidity: sweeps - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.sweeps.create
+  description: 'Liquidity: sweeps - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.sweeps.edit
+  description: 'Liquidity: sweeps - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.sweeps.delete
+  description: 'Liquidity: sweeps - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: liquidity.forecast.view
+  description: 'Liquidity: forecast - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.forecast.create
+  description: 'Liquidity: forecast - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.forecast.edit
+  description: 'Liquidity: forecast - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.forecast.delete
+  description: 'Liquidity: forecast - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: liquidity.pooling.view
+  description: 'Liquidity: pooling - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.pooling.create
+  description: 'Liquidity: pooling - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.pooling.edit
+  description: 'Liquidity: pooling - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.pooling.delete
+  description: 'Liquidity: pooling - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: liquidity.investment.view
+  description: 'Liquidity: investment - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.investment.create
+  description: 'Liquidity: investment - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.investment.edit
+  description: 'Liquidity: investment - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.investment.delete
+  description: 'Liquidity: investment - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: liquidity.fx.view
+  description: 'Liquidity: fx - view'
+  module: liquidity
+  action: view
+  grantable: true
+  sensitive: false
+- code: liquidity.fx.create
+  description: 'Liquidity: fx - create'
+  module: liquidity
+  action: create
+  grantable: true
+  sensitive: false
+- code: liquidity.fx.edit
+  description: 'Liquidity: fx - edit'
+  module: liquidity
+  action: edit
+  grantable: true
+  sensitive: false
+- code: liquidity.fx.delete
+  description: 'Liquidity: fx - delete'
+  module: liquidity
+  action: delete
+  grantable: true
+  sensitive: false
+- code: receivables.lockbox.view
+  description: 'Receivables: lockbox - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.lockbox.edit
+  description: 'Receivables: lockbox - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.lockbox.decide
+  description: 'Receivables: lockbox - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.rdc.view
+  description: 'Receivables: rdc - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.rdc.edit
+  description: 'Receivables: rdc - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.rdc.decide
+  description: 'Receivables: rdc - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.incoming.view
+  description: 'Receivables: incoming - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.incoming.edit
+  description: 'Receivables: incoming - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.incoming.decide
+  description: 'Receivables: incoming - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.virtual_accounts.view
+  description: 'Receivables: virtual_accounts - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.virtual_accounts.edit
+  description: 'Receivables: virtual_accounts - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.virtual_accounts.decide
+  description: 'Receivables: virtual_accounts - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.matching.view
+  description: 'Receivables: matching - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.matching.edit
+  description: 'Receivables: matching - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.matching.decide
+  description: 'Receivables: matching - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.collections.view
+  description: 'Receivables: collections - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.collections.edit
+  description: 'Receivables: collections - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.collections.decide
+  description: 'Receivables: collections - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: receivables.rfp.view
+  description: 'Receivables: rfp - view'
+  module: receivables
+  action: view
+  grantable: true
+  sensitive: false
+- code: receivables.rfp.edit
+  description: 'Receivables: rfp - edit'
+  module: receivables
+  action: edit
+  grantable: true
+  sensitive: false
+- code: receivables.rfp.decide
+  description: 'Receivables: rfp - decide'
+  module: receivables
+  action: decide
+  grantable: true
+  sensitive: false
+- code: loans.view.view
+  description: 'Loans: view - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.view.create
+  description: 'Loans: view - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.view.submit
+  description: 'Loans: view - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.view.approve
+  description: 'Loans: view - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: loans.drawdown.view
+  description: 'Loans: drawdown - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.drawdown.create
+  description: 'Loans: drawdown - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.drawdown.submit
+  description: 'Loans: drawdown - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.drawdown.approve
+  description: 'Loans: drawdown - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: loans.payment.view
+  description: 'Loans: payment - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.payment.create
+  description: 'Loans: payment - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.payment.submit
+  description: 'Loans: payment - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.payment.approve
+  description: 'Loans: payment - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: loans.statements.view
+  description: 'Loans: statements - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.statements.create
+  description: 'Loans: statements - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.statements.submit
+  description: 'Loans: statements - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.statements.approve
+  description: 'Loans: statements - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: loans.covenants.view
+  description: 'Loans: covenants - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.covenants.create
+  description: 'Loans: covenants - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.covenants.submit
+  description: 'Loans: covenants - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.covenants.approve
+  description: 'Loans: covenants - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: loans.letters_of_credit.view
+  description: 'Loans: letters_of_credit - view'
+  module: loans
+  action: view
+  grantable: true
+  sensitive: false
+- code: loans.letters_of_credit.create
+  description: 'Loans: letters_of_credit - create'
+  module: loans
+  action: create
+  grantable: true
+  sensitive: false
+- code: loans.letters_of_credit.submit
+  description: 'Loans: letters_of_credit - submit'
+  module: loans
+  action: submit
+  grantable: true
+  sensitive: false
+- code: loans.letters_of_credit.approve
+  description: 'Loans: letters_of_credit - approve'
+  module: loans
+  action: approve
+  grantable: true
+  sensitive: false
+- code: cards.view.view
+  description: 'Cards: view - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.view.create
+  description: 'Cards: view - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.view.edit
+  description: 'Cards: view - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.view.manage
+  description: 'Cards: view - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.issue.view
+  description: 'Cards: issue - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.issue.create
+  description: 'Cards: issue - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.issue.edit
+  description: 'Cards: issue - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.issue.manage
+  description: 'Cards: issue - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.limits.view
+  description: 'Cards: limits - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.limits.create
+  description: 'Cards: limits - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.limits.edit
+  description: 'Cards: limits - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.limits.manage
+  description: 'Cards: limits - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.suspend.view
+  description: 'Cards: suspend - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.suspend.create
+  description: 'Cards: suspend - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.suspend.edit
+  description: 'Cards: suspend - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.suspend.manage
+  description: 'Cards: suspend - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.virtual_card.view
+  description: 'Cards: virtual_card - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.virtual_card.create
+  description: 'Cards: virtual_card - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.virtual_card.edit
+  description: 'Cards: virtual_card - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.virtual_card.manage
+  description: 'Cards: virtual_card - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.transactions.view
+  description: 'Cards: transactions - view'
+  module: cards
+  action: view
+  grantable: true
+  sensitive: false
+- code: cards.transactions.create
+  description: 'Cards: transactions - create'
+  module: cards
+  action: create
+  grantable: true
+  sensitive: false
+- code: cards.transactions.edit
+  description: 'Cards: transactions - edit'
+  module: cards
+  action: edit
+  grantable: true
+  sensitive: false
+- code: cards.transactions.manage
+  description: 'Cards: transactions - manage'
+  module: cards
+  action: manage
+  grantable: true
+  sensitive: false
+- code: cards.number.view_masked
+  description: Card numbers - view masked
+  module: cards
+  action: view_masked
+  grantable: true
+  sensitive: true
+- code: cards.number.view_full
+  description: Card numbers - view full
+  module: cards
+  action: view_full
+  grantable: true
+  sensitive: true
+- code: reports.designer.view
+  description: 'Reports: designer - view'
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.designer.create
+  description: 'Reports: designer - create'
+  module: reports
+  action: create
+  grantable: true
+  sensitive: false
+- code: reports.designer.schedule
+  description: 'Reports: designer - schedule'
+  module: reports
+  action: schedule
+  grantable: true
+  sensitive: false
+- code: reports.schedule.view
+  description: 'Reports: schedule - view'
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.schedule.create
+  description: 'Reports: schedule - create'
+  module: reports
+  action: create
+  grantable: true
+  sensitive: false
+- code: reports.schedule.schedule
+  description: 'Reports: schedule - schedule'
+  module: reports
+  action: schedule
+  grantable: true
+  sensitive: false
+- code: reports.burst.view
+  description: 'Reports: burst - view'
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.burst.create
+  description: 'Reports: burst - create'
+  module: reports
+  action: create
+  grantable: true
+  sensitive: false
+- code: reports.burst.schedule
+  description: 'Reports: burst - schedule'
+  module: reports
+  action: schedule
+  grantable: true
+  sensitive: false
+- code: reports.export.view
+  description: 'Reports: export - view'
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.export.create
+  description: 'Reports: export - create'
+  module: reports
+  action: create
+  grantable: true
+  sensitive: false
+- code: reports.export.schedule
+  description: 'Reports: export - schedule'
+  module: reports
+  action: schedule
+  grantable: true
+  sensitive: false
+- code: reports.ai_analyst.view
+  description: 'Reports: ai_analyst - view'
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.ai_analyst.create
+  description: 'Reports: ai_analyst - create'
+  module: reports
+  action: create
+  grantable: true
+  sensitive: false
+- code: reports.ai_analyst.schedule
+  description: 'Reports: ai_analyst - schedule'
+  module: reports
+  action: schedule
+  grantable: true
+  sensitive: false
+- code: files.file_services.view
+  description: 'Files: file_services - view'
+  module: files
+  action: view
+  grantable: true
+  sensitive: false
+- code: files.file_services.create
+  description: 'Files: file_services - create'
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.file_services.manage
+  description: 'Files: file_services - manage'
+  module: files
+  action: manage
+  grantable: true
+  sensitive: false
+- code: files.download.view
+  description: 'Files: download - view'
+  module: files
+  action: view
+  grantable: true
+  sensitive: false
+- code: files.download.create
+  description: 'Files: download - create'
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.download.manage
+  description: 'Files: download - manage'
+  module: files
+  action: manage
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.manage.view
+  description: 'Files: import_profiles.manage - view'
+  module: files
+  action: view
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.manage.create
+  description: 'Files: import_profiles.manage - create'
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.manage.manage
+  description: 'Files: import_profiles.manage - manage'
+  module: files
+  action: manage
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.public.view
+  description: 'Files: import_profiles.public - view'
+  module: files
+  action: view
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.public.create
+  description: 'Files: import_profiles.public - create'
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.import_profiles.public.manage
+  description: 'Files: import_profiles.public - manage'
+  module: files
+  action: manage
+  grantable: true
+  sensitive: false
+- code: files.export_profiles.manage.view
+  description: 'Files: export_profiles.manage - view'
+  module: files
+  action: view
+  grantable: true
+  sensitive: false
+- code: files.export_profiles.manage.create
+  description: 'Files: export_profiles.manage - create'
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.export_profiles.manage.manage
+  description: 'Files: export_profiles.manage - manage'
+  module: files
+  action: manage
+  grantable: true
+  sensitive: false
+- code: files.upload.payments.create
+  description: Upload payments - create
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.upload.issues.create
+  description: Upload issues - create
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.upload.recipients.create
+  description: Upload recipients - create
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: files.upload.transfers.create
+  description: Upload transfers - create
+  module: files
+  action: create
+  grantable: true
+  sensitive: false
+- code: alerts.subscriptions.view
+  description: 'Alerts: subscriptions - view'
+  module: alerts
+  action: view
+  grantable: true
+  sensitive: false
+- code: alerts.subscriptions.create
+  description: 'Alerts: subscriptions - create'
+  module: alerts
+  action: create
+  grantable: true
+  sensitive: false
+- code: alerts.subscriptions.edit
+  description: 'Alerts: subscriptions - edit'
+  module: alerts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: alerts.subscriptions.delete
+  description: 'Alerts: subscriptions - delete'
+  module: alerts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: alerts.contact_points.view
+  description: 'Alerts: contact_points - view'
+  module: alerts
+  action: view
+  grantable: true
+  sensitive: false
+- code: alerts.contact_points.create
+  description: 'Alerts: contact_points - create'
+  module: alerts
+  action: create
+  grantable: true
+  sensitive: false
+- code: alerts.contact_points.edit
+  description: 'Alerts: contact_points - edit'
+  module: alerts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: alerts.contact_points.delete
+  description: 'Alerts: contact_points - delete'
+  module: alerts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: alerts.mandatory.manage.view
+  description: 'Alerts: mandatory.manage - view'
+  module: alerts
+  action: view
+  grantable: true
+  sensitive: false
+- code: alerts.mandatory.manage.create
+  description: 'Alerts: mandatory.manage - create'
+  module: alerts
+  action: create
+  grantable: true
+  sensitive: false
+- code: alerts.mandatory.manage.edit
+  description: 'Alerts: mandatory.manage - edit'
+  module: alerts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: alerts.mandatory.manage.delete
+  description: 'Alerts: mandatory.manage - delete'
+  module: alerts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: alerts.center.view
+  description: 'Alerts: center - view'
+  module: alerts
+  action: view
+  grantable: true
+  sensitive: false
+- code: alerts.center.create
+  description: 'Alerts: center - create'
+  module: alerts
+  action: create
+  grantable: true
+  sensitive: false
+- code: alerts.center.edit
+  description: 'Alerts: center - edit'
+  module: alerts
+  action: edit
+  grantable: true
+  sensitive: false
+- code: alerts.center.delete
+  description: 'Alerts: center - delete'
+  module: alerts
+  action: delete
+  grantable: true
+  sensitive: false
+- code: messages.threads.view
+  description: 'Messages: threads - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.threads.create
+  description: 'Messages: threads - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.threads.edit
+  description: 'Messages: threads - edit'
+  module: messages
+  action: edit
+  grantable: true
+  sensitive: false
+- code: messages.call_requests.view
+  description: 'Messages: call_requests - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.call_requests.create
+  description: 'Messages: call_requests - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.call_requests.edit
+  description: 'Messages: call_requests - edit'
+  module: messages
+  action: edit
+  grantable: true
+  sensitive: false
+- code: messages.bulletins.view
+  description: 'Messages: bulletins - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.bulletins.create
+  description: 'Messages: bulletins - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.bulletins.edit
+  description: 'Messages: bulletins - edit'
+  module: messages
+  action: edit
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.stop_request.view
+  description: 'Service request: stop_request - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.stop_request.create
+  description: 'Service request: stop_request - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.limit_increase.view
+  description: 'Service request: limit_increase - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.limit_increase.create
+  description: 'Service request: limit_increase - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.new_account.view
+  description: 'Service request: new_account - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.new_account.create
+  description: 'Service request: new_account - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.token.view
+  description: 'Service request: token - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.token.create
+  description: 'Service request: token - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.other.view
+  description: 'Service request: other - view'
+  module: messages
+  action: view
+  grantable: true
+  sensitive: false
+- code: messages.service_requests.other.create
+  description: 'Service request: other - create'
+  module: messages
+  action: create
+  grantable: true
+  sensitive: false
+- code: admin.users.view
+  description: 'Admin: users - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.users.edit
+  description: 'Admin: users - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.users.approve
+  description: 'Admin: users - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.users.grant
+  description: 'Admin: users - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.roles.view
+  description: 'Admin: roles - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.roles.edit
+  description: 'Admin: roles - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.roles.approve
+  description: 'Admin: roles - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.roles.grant
+  description: 'Admin: roles - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.entitlements.view
+  description: 'Admin: entitlements - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.entitlements.edit
+  description: 'Admin: entitlements - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.entitlements.approve
+  description: 'Admin: entitlements - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.entitlements.grant
+  description: 'Admin: entitlements - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.limits.view
+  description: 'Admin: limits - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.limits.edit
+  description: 'Admin: limits - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.limits.approve
+  description: 'Admin: limits - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.limits.grant
+  description: 'Admin: limits - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.approval_rules.view
+  description: 'Admin: approval_rules - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.approval_rules.edit
+  description: 'Admin: approval_rules - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.approval_rules.approve
+  description: 'Admin: approval_rules - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.approval_rules.grant
+  description: 'Admin: approval_rules - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.company_settings.view
+  description: 'Admin: company_settings - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.company_settings.edit
+  description: 'Admin: company_settings - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.company_settings.approve
+  description: 'Admin: company_settings - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.company_settings.grant
+  description: 'Admin: company_settings - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.pending_changes.view
+  description: 'Admin: pending_changes - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.pending_changes.edit
+  description: 'Admin: pending_changes - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.pending_changes.approve
+  description: 'Admin: pending_changes - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.pending_changes.grant
+  description: 'Admin: pending_changes - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.audit.view
+  description: 'Admin: audit - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.audit.edit
+  description: 'Admin: audit - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.audit.approve
+  description: 'Admin: audit - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.audit.grant
+  description: 'Admin: audit - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.api_clients.view
+  description: 'Admin: api_clients - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.api_clients.edit
+  description: 'Admin: api_clients - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.api_clients.approve
+  description: 'Admin: api_clients - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.api_clients.grant
+  description: 'Admin: api_clients - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.webhooks.view
+  description: 'Admin: webhooks - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.webhooks.edit
+  description: 'Admin: webhooks - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.webhooks.approve
+  description: 'Admin: webhooks - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.webhooks.grant
+  description: 'Admin: webhooks - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.recertification.view
+  description: 'Admin: recertification - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.recertification.edit
+  description: 'Admin: recertification - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.recertification.approve
+  description: 'Admin: recertification - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.recertification.grant
+  description: 'Admin: recertification - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: admin.transfer_controls.view
+  description: 'Admin: transfer_controls - view'
+  module: admin
+  action: view
+  grantable: true
+  sensitive: false
+- code: admin.transfer_controls.edit
+  description: 'Admin: transfer_controls - edit'
+  module: admin
+  action: edit
+  grantable: true
+  sensitive: false
+- code: admin.transfer_controls.approve
+  description: 'Admin: transfer_controls - approve'
+  module: admin
+  action: approve
+  grantable: true
+  sensitive: false
+- code: admin.transfer_controls.grant
+  description: 'Admin: transfer_controls - grant'
+  module: admin
+  action: grant
+  grantable: true
+  sensitive: false
+- code: ai.assistant.view
+  description: 'AI: assistant - view'
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.assistant.create
+  description: 'AI: assistant - create'
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.report_analyst.view
+  description: 'AI: report_analyst - view'
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.report_analyst.create
+  description: 'AI: report_analyst - create'
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.dashboard_designer.view
+  description: 'AI: dashboard_designer - view'
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.dashboard_designer.create
+  description: 'AI: dashboard_designer - create'
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.brief.view
+  description: 'AI: brief - view'
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.brief.create
+  description: 'AI: brief - create'
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-01.view
+  description: Agent AGT-01 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-01.create
+  description: Agent AGT-01 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-01.approve
+  description: Agent AGT-01 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-02.view
+  description: Agent AGT-02 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-02.create
+  description: Agent AGT-02 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-02.approve
+  description: Agent AGT-02 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-03.view
+  description: Agent AGT-03 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-03.create
+  description: Agent AGT-03 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-03.approve
+  description: Agent AGT-03 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-04.view
+  description: Agent AGT-04 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-04.create
+  description: Agent AGT-04 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-04.approve
+  description: Agent AGT-04 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-05.view
+  description: Agent AGT-05 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-05.create
+  description: Agent AGT-05 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-05.approve
+  description: Agent AGT-05 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-06.view
+  description: Agent AGT-06 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-06.create
+  description: Agent AGT-06 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-06.approve
+  description: Agent AGT-06 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-07.view
+  description: Agent AGT-07 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-07.create
+  description: Agent AGT-07 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-07.approve
+  description: Agent AGT-07 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-08.view
+  description: Agent AGT-08 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-08.create
+  description: Agent AGT-08 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-08.approve
+  description: Agent AGT-08 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-09.view
+  description: Agent AGT-09 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-09.create
+  description: Agent AGT-09 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-09.approve
+  description: Agent AGT-09 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-10.view
+  description: Agent AGT-10 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-10.create
+  description: Agent AGT-10 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-10.approve
+  description: Agent AGT-10 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-11.view
+  description: Agent AGT-11 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-11.create
+  description: Agent AGT-11 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-11.approve
+  description: Agent AGT-11 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-12.view
+  description: Agent AGT-12 - view
+  module: ai
+  action: view
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-12.create
+  description: Agent AGT-12 - create
+  module: ai
+  action: create
+  grantable: true
+  sensitive: false
+- code: ai.agents.AGT-12.approve
+  description: Agent AGT-12 - approve
+  module: ai
+  action: approve
+  grantable: true
+  sensitive: false
+- code: sam.home.view
+  description: 'Bank portal: home - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.home.edit
+  description: 'Bank portal: home - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.home.approve
+  description: 'Bank portal: home - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.activity.view
+  description: 'Bank portal: activity - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.activity.edit
+  description: 'Bank portal: activity - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.activity.approve
+  description: 'Bank portal: activity - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.holding_companies.view
+  description: 'Bank portal: holding_companies - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.holding_companies.edit
+  description: 'Bank portal: holding_companies - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.holding_companies.approve
+  description: 'Bank portal: holding_companies - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.companies.view
+  description: 'Bank portal: companies - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.companies.edit
+  description: 'Bank portal: companies - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.companies.approve
+  description: 'Bank portal: companies - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.users.view
+  description: 'Bank portal: users - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.users.edit
+  description: 'Bank portal: users - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.users.approve
+  description: 'Bank portal: users - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.account_research.view
+  description: 'Bank portal: account_research - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.account_research.edit
+  description: 'Bank portal: account_research - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.account_research.approve
+  description: 'Bank portal: account_research - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.account_research.cross_company.view
+  description: 'Bank portal: account_research.cross_company - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.account_research.cross_company.edit
+  description: 'Bank portal: account_research.cross_company - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.account_research.cross_company.approve
+  description: 'Bank portal: account_research.cross_company - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.account_research.unmask.view
+  description: 'Bank portal: account_research.unmask - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.account_research.unmask.edit
+  description: 'Bank portal: account_research.unmask - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.account_research.unmask.approve
+  description: 'Bank portal: account_research.unmask - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.products.view
+  description: 'Bank portal: products - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.products.edit
+  description: 'Bank portal: products - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.products.approve
+  description: 'Bank portal: products - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.class_of_service.view
+  description: 'Bank portal: class_of_service - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.class_of_service.edit
+  description: 'Bank portal: class_of_service - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.class_of_service.approve
+  description: 'Bank portal: class_of_service - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.types.view
+  description: 'Bank portal: transaction_codes.types - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.types.edit
+  description: 'Bank portal: transaction_codes.types - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.types.approve
+  description: 'Bank portal: transaction_codes.types - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.mappings.view
+  description: 'Bank portal: transaction_codes.mappings - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.mappings.edit
+  description: 'Bank portal: transaction_codes.mappings - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.mappings.approve
+  description: 'Bank portal: transaction_codes.mappings - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.groups.view
+  description: 'Bank portal: transaction_codes.groups - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.groups.edit
+  description: 'Bank portal: transaction_codes.groups - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.groups.approve
+  description: 'Bank portal: transaction_codes.groups - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.payment_types.view
+  description: 'Bank portal: transaction_codes.payment_types - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.payment_types.edit
+  description: 'Bank portal: transaction_codes.payment_types - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.transaction_codes.payment_types.approve
+  description: 'Bank portal: transaction_codes.payment_types - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.banks.view
+  description: 'Bank portal: banks - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.banks.edit
+  description: 'Bank portal: banks - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.banks.approve
+  description: 'Bank portal: banks - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.processing_day.view
+  description: 'Bank portal: operations.processing_day - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.processing_day.edit
+  description: 'Bank portal: operations.processing_day - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.processing_day.approve
+  description: 'Bank portal: operations.processing_day - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.cutoffs.view
+  description: 'Bank portal: operations.cutoffs - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.cutoffs.edit
+  description: 'Bank portal: operations.cutoffs - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.cutoffs.approve
+  description: 'Bank portal: operations.cutoffs - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.queues.view
+  description: 'Bank portal: operations.queues - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.queues.edit
+  description: 'Bank portal: operations.queues - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.queues.approve
+  description: 'Bank portal: operations.queues - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.exceptions.view
+  description: 'Bank portal: operations.exceptions - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.exceptions.edit
+  description: 'Bank portal: operations.exceptions - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.exceptions.approve
+  description: 'Bank portal: operations.exceptions - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.investigations.view
+  description: 'Bank portal: operations.investigations - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.investigations.edit
+  description: 'Bank portal: operations.investigations - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.investigations.approve
+  description: 'Bank portal: operations.investigations - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.eod_checklist.view
+  description: 'Bank portal: operations.eod_checklist - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.eod_checklist.edit
+  description: 'Bank portal: operations.eod_checklist - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.eod_checklist.approve
+  description: 'Bank portal: operations.eod_checklist - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.reconciliation.view
+  description: 'Bank portal: operations.reconciliation - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.reconciliation.edit
+  description: 'Bank portal: operations.reconciliation - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.reconciliation.approve
+  description: 'Bank portal: operations.reconciliation - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.incidents.view
+  description: 'Bank portal: operations.incidents - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.incidents.edit
+  description: 'Bank portal: operations.incidents - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.incidents.approve
+  description: 'Bank portal: operations.incidents - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.operations.adjustments.view
+  description: 'Bank portal: operations.adjustments - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.operations.adjustments.edit
+  description: 'Bank portal: operations.adjustments - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.operations.adjustments.approve
+  description: 'Bank portal: operations.adjustments - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.fraud_ops.view
+  description: 'Bank portal: fraud_ops - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.fraud_ops.edit
+  description: 'Bank portal: fraud_ops - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.fraud_ops.approve
+  description: 'Bank portal: fraud_ops - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.fraud_compliance.view
+  description: 'Bank portal: fraud_compliance - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.fraud_compliance.edit
+  description: 'Bank portal: fraud_compliance - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.fraud_compliance.approve
+  description: 'Bank portal: fraud_compliance - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.fileops.view
+  description: 'Bank portal: fileops - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.fileops.edit
+  description: 'Bank portal: fileops - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.fileops.approve
+  description: 'Bank portal: fileops - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.support.view
+  description: 'Bank portal: support - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.support.edit
+  description: 'Bank portal: support - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.support.approve
+  description: 'Bank portal: support - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.entitlements.view
+  description: 'Bank portal: entitlements - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.entitlements.edit
+  description: 'Bank portal: entitlements - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.entitlements.approve
+  description: 'Bank portal: entitlements - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.personnel.view
+  description: 'Bank portal: personnel - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.personnel.edit
+  description: 'Bank portal: personnel - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.personnel.approve
+  description: 'Bank portal: personnel - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.configuration.parameters.view
+  description: 'Bank portal: configuration.parameters - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.configuration.parameters.edit
+  description: 'Bank portal: configuration.parameters - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.configuration.parameters.approve
+  description: 'Bank portal: configuration.parameters - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.configuration.change_sets.view
+  description: 'Bank portal: configuration.change_sets - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.configuration.change_sets.edit
+  description: 'Bank portal: configuration.change_sets - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.configuration.change_sets.approve
+  description: 'Bank portal: configuration.change_sets - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.configuration.freeze.view
+  description: 'Bank portal: configuration.freeze - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.configuration.freeze.edit
+  description: 'Bank portal: configuration.freeze - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.configuration.freeze.approve
+  description: 'Bank portal: configuration.freeze - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.configuration.promotion.view
+  description: 'Bank portal: configuration.promotion - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.configuration.promotion.edit
+  description: 'Bank portal: configuration.promotion - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.configuration.promotion.approve
+  description: 'Bank portal: configuration.promotion - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.audit.view
+  description: 'Bank portal: audit - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.audit.edit
+  description: 'Bank portal: audit - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.audit.approve
+  description: 'Bank portal: audit - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.reports.view
+  description: 'Bank portal: reports - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.reports.edit
+  description: 'Bank portal: reports - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.reports.approve
+  description: 'Bank portal: reports - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.queries.view
+  description: 'Bank portal: queries - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.queries.edit
+  description: 'Bank portal: queries - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.queries.approve
+  description: 'Bank portal: queries - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.jobs.view
+  description: 'Bank portal: system.jobs - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.jobs.edit
+  description: 'Bank portal: system.jobs - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.jobs.approve
+  description: 'Bank portal: system.jobs - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.endpoints.view
+  description: 'Bank portal: system.endpoints - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.endpoints.edit
+  description: 'Bank portal: system.endpoints - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.endpoints.approve
+  description: 'Bank portal: system.endpoints - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.keys.view
+  description: 'Bank portal: system.keys - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.keys.edit
+  description: 'Bank portal: system.keys - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.keys.approve
+  description: 'Bank portal: system.keys - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.security_policy.view
+  description: 'Bank portal: system.security_policy - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.security_policy.edit
+  description: 'Bank portal: system.security_policy - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.security_policy.approve
+  description: 'Bank portal: system.security_policy - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.logs.view
+  description: 'Bank portal: system.logs - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.logs.edit
+  description: 'Bank portal: system.logs - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.logs.approve
+  description: 'Bank portal: system.logs - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.data.view
+  description: 'Bank portal: system.data - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.data.edit
+  description: 'Bank portal: system.data - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.data.approve
+  description: 'Bank portal: system.data - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.maintenance.view
+  description: 'Bank portal: system.maintenance - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.maintenance.edit
+  description: 'Bank portal: system.maintenance - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.maintenance.approve
+  description: 'Bank portal: system.maintenance - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.system.cache.view
+  description: 'Bank portal: system.cache - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.system.cache.edit
+  description: 'Bank portal: system.cache - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.system.cache.approve
+  description: 'Bank portal: system.cache - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.content.view
+  description: 'Bank portal: content - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.content.edit
+  description: 'Bank portal: content - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.content.approve
+  description: 'Bank portal: content - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.view
+  description: 'Bank portal: agents - view'
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.edit
+  description: 'Bank portal: agents - edit'
+  module: sam
+  action: edit
+  grantable: false
+  sensitive: false
+- code: sam.agents.approve
+  description: 'Bank portal: agents - approve'
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-13.view
+  description: Agent AGT-13 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-13.create
+  description: Agent AGT-13 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-13.approve
+  description: Agent AGT-13 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-14.view
+  description: Agent AGT-14 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-14.create
+  description: Agent AGT-14 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-14.approve
+  description: Agent AGT-14 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-15.view
+  description: Agent AGT-15 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-15.create
+  description: Agent AGT-15 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-15.approve
+  description: Agent AGT-15 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-16.view
+  description: Agent AGT-16 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-16.create
+  description: Agent AGT-16 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-16.approve
+  description: Agent AGT-16 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-17.view
+  description: Agent AGT-17 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-17.create
+  description: Agent AGT-17 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-17.approve
+  description: Agent AGT-17 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-18.view
+  description: Agent AGT-18 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-18.create
+  description: Agent AGT-18 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-18.approve
+  description: Agent AGT-18 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-19.view
+  description: Agent AGT-19 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-19.create
+  description: Agent AGT-19 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-19.approve
+  description: Agent AGT-19 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-20.view
+  description: Agent AGT-20 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-20.create
+  description: Agent AGT-20 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-20.approve
+  description: Agent AGT-20 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-21.view
+  description: Agent AGT-21 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-21.create
+  description: Agent AGT-21 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-21.approve
+  description: Agent AGT-21 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-22.view
+  description: Agent AGT-22 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-22.create
+  description: Agent AGT-22 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-22.approve
+  description: Agent AGT-22 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-23.view
+  description: Agent AGT-23 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-23.create
+  description: Agent AGT-23 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-23.approve
+  description: Agent AGT-23 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-24.view
+  description: Agent AGT-24 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-24.create
+  description: Agent AGT-24 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-24.approve
+  description: Agent AGT-24 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-25.view
+  description: Agent AGT-25 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-25.create
+  description: Agent AGT-25 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-25.approve
+  description: Agent AGT-25 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-26.view
+  description: Agent AGT-26 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-26.create
+  description: Agent AGT-26 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-26.approve
+  description: Agent AGT-26 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-27.view
+  description: Agent AGT-27 - view
+  module: sam
+  action: view
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-27.create
+  description: Agent AGT-27 - create
+  module: sam
+  action: create
+  grantable: false
+  sensitive: false
+- code: sam.agents.AGT-27.approve
+  description: Agent AGT-27 - approve
+  module: sam
+  action: approve
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-001.view
+  description: Interface FI-001 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-001.rerun
+  description: Interface FI-001 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-001.edit
+  description: Interface FI-001 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-002.view
+  description: Interface FI-002 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-002.rerun
+  description: Interface FI-002 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-002.edit
+  description: Interface FI-002 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-008.view
+  description: Interface FI-008 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-008.rerun
+  description: Interface FI-008 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-008.edit
+  description: Interface FI-008 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-032.view
+  description: Interface FI-032 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-032.rerun
+  description: Interface FI-032 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-032.edit
+  description: Interface FI-032 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-033.view
+  description: Interface FI-033 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-033.rerun
+  description: Interface FI-033 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-033.edit
+  description: Interface FI-033 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-034.view
+  description: Interface FI-034 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-034.rerun
+  description: Interface FI-034 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-034.edit
+  description: Interface FI-034 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-067.view
+  description: Interface FI-067 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-067.rerun
+  description: Interface FI-067 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-067.edit
+  description: Interface FI-067 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-068.view
+  description: Interface FI-068 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-068.rerun
+  description: Interface FI-068 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-068.edit
+  description: Interface FI-068 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-126.view
+  description: Interface FI-126 - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-126.rerun
+  description: Interface FI-126 - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.FI-126.edit
+  description: Interface FI-126 - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.view
+  description: All interfaces - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.rerun
+  description: All interfaces - rerun
+  module: fileops
+  action: rerun
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.pause
+  description: All interfaces - pause
+  module: fileops
+  action: pause
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.backfill
+  description: All interfaces - backfill
+  module: fileops
+  action: backfill
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.edit
+  description: All interfaces - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.interface.all.approve
+  description: All interfaces - approve
+  module: fileops
+  action: approve
+  grantable: false
+  sensitive: false
+- code: fileops.repair.view
+  description: Repair queue - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.repair.edit
+  description: Repair queue - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.repair.cancel
+  description: Repair queue - cancel
+  module: fileops
+  action: cancel
+  grantable: false
+  sensitive: false
+- code: fileops.layouts.view
+  description: Layouts - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.layouts.create
+  description: Layouts - create
+  module: fileops
+  action: create
+  grantable: false
+  sensitive: false
+- code: fileops.layouts.edit
+  description: Layouts - edit
+  module: fileops
+  action: edit
+  grantable: false
+  sensitive: false
+- code: fileops.layouts.delete
+  description: Layouts - delete
+  module: fileops
+  action: delete
+  grantable: false
+  sensitive: false
+- code: fileops.runs.view
+  description: Runs - view
+  module: fileops
+  action: view
+  grantable: false
+  sensitive: false
+- code: fileops.runs.cancel
+  description: Runs - cancel
+  module: fileops
+  action: cancel
+  grantable: false
+  sensitive: false
+- code: fileops.runs.reverse
+  description: Runs - reverse
+  module: fileops
+  action: reverse
+  grantable: false
+  sensitive: false
+- code: reports.special.view
+  description: Special reports - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.export
+  description: Special reports - download and print
+  module: reports
+  action: export
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_return_detail.view
+  description: Special report - ACH return detail - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_noc.view
+  description: Special report - ACH notification of change report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_settlement.view
+  description: Special report - ACH settlement report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_originator_summary.view
+  description: Special report - ACH originator activity summary - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_exposure.view
+  description: Special report - ACH exposure report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_prenote.view
+  description: Special report - ACH prenote report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.ach_rule_listing.view
+  description: Special report - ACH authorization rule listing - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.pep_file_ack.view
+  description: Special report - PEP+ file acknowledgement report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.pep_rejected_batch.view
+  description: Special report - PEP+ rejected batch report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.edi_820.view
+  description: Special report - EDI 820 remittance report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.edi_822.view
+  description: Special report - EDI 822 account analysis report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.edi_translation_errors.view
+  description: Special report - EDI translation error report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.aa_statement.view
+  description: Special report - Account analysis statement - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.aa_service_detail.view
+  description: Special report - Account analysis service detail - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.pp_final_disposition.view
+  description: Special report - Positive pay final disposition report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.arp_recon_paid.view
+  description: Special report - ARP paid items reconciliation - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.arp_recon_outstanding.view
+  description: Special report - ARP outstanding items report - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.loan_billing_notice.view
+  description: Special report - Loan billing notice - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.interest_statement.view
+  description: Special report - Interest statement - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false
+- code: reports.special.misc.view
+  description: Special report - Miscellaneous - view
+  module: reports
+  action: view
+  grantable: true
+  sensitive: false

@@ -1,0 +1,8 @@
+# Simulated feeds the bank admin spec names as interfaces (SAM-241, SAM-250). They are not FileOps files: calendar loads run from the calendar screen,
+# and flow hops are read from the payment events the portal already writes. Each id is used on screens and in audit text so the link to the spec stays visible.
+feeds:
+  FI-157: {name: Federal Reserve holidays and operating schedule, used_by: calendar_admin.load_holidays, calendars: [USD-FED, USD-ACH]}
+  FI-158: {name: Country holidays for international wires and FX, used_by: calendar_admin.load_holidays, calendars: [EUR-TARGET2, GBP, CAD, INR, JPY, AUD, CHF, SGD, CNY, MXN]}
+  FI-159: {name: Payment hub accept and status events, used_by: aiops.sync_flows, hops: [hub_accept]}
+  FI-160: {name: Core posting acknowledgements, used_by: aiops.sync_flows, hops: [core_posting]}
+  FI-161: {name: Network acknowledgements, settlement and returns, used_by: aiops.sync_flows, hops: [network_send, network_ack, settlement, returns]}

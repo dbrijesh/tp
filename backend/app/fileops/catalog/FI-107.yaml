@@ -1,0 +1,37 @@
+id: FI-107
+name: Payment status events
+partner: TIBCO
+direction: out
+format: JSON
+channel: tibco
+layout: json-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Event
+sla: {}
+loads_into:
+- payment_event
+file_pattern: FI-107_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

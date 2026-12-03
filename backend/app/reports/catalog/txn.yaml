@@ -1,0 +1,707 @@
+reports:
+- id: R-TXN-01
+  name: Current-day transaction report
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Current-day transaction report
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id002
+      - rail
+      - direction
+      measures: &id001
+      - count
+      - debits
+      - credits
+    detail:
+      fields: &id003
+      - posted_date
+      - account_name
+      - direction
+      - amount
+      - currency
+      - type_code
+      - rail
+      - description
+      - bank_ref
+  fixed_filters: {}
+  default_date: today
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-02
+  name: Prior-day transaction report
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Prior-day transaction report
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id002
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: yesterday
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-03
+  name: Transactions by BAI2 type code
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transactions by BAI2 type code
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id004
+      - type_code
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-04
+  name: Transactions by rail and SEC code
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transactions by rail and SEC code
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id005
+      - rail
+      - sec_code
+      measures: *id001
+    detail:
+      fields: *id003
+    trend:
+      group_by: &id008
+      - month
+      measures: &id009
+      - debits
+      - credits
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id005
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-05
+  name: Transactions by counterparty
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transactions by counterparty
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id007
+      - description
+      measures: &id006
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id006
+  default_grouping: *id007
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  note: Counterparty is taken from the description.
+- id: R-TXN-06
+  name: Large-value transactions (threshold parameter)
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Large-value transactions (threshold parameter)
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  - amount_range
+  variants:
+    detail:
+      fields: *id003
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    amount:
+      gte: '{amount_min}'
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  amount_default: '100000'
+- id: R-TXN-07
+  name: Debits and credits summary (inflow vs outflow)
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Debits and credits summary (inflow vs outflow)
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id011
+      - direction
+      measures: &id010
+      - count
+      - amount
+    trend:
+      group_by: *id008
+      measures: *id009
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id010
+  default_grouping: *id011
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-08
+  name: Pending vs posted
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Pending vs posted
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id012
+      - status
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters:
+    status:
+    - pending
+    - posted
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id012
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-09
+  name: Returned items (deposits returned, ACH returns received)
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Returned items (deposits returned, ACH returns received)
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id014
+      - rail
+      measures: &id013
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters:
+    status: returned
+  default_date: last_30
+  totals: *id013
+  default_grouping: *id014
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-10
+  name: Deposit detail
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Deposit detail
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id016
+      - rail
+      measures: &id015
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters:
+    direction: C
+  default_date: last_30
+  totals: *id015
+  default_grouping: *id016
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  note: Deposits are credits to the account.
+- id: R-TXN-11
+  name: Controlled disbursement presentment (first, second, total)
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Controlled disbursement presentment (first, second, total)
+  status: ok
+  data_source: presented
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id018
+      - presentment
+      measures: &id017
+      - count
+      - amount
+    detail:
+      fields:
+      - check_number
+      - presented_date
+      - account_name
+      - payee
+      - amount
+      - match
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id017
+  default_grouping: *id018
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-12
+  name: ZBA transfer activity
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ZBA transfer activity
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id020
+      - account_name
+      measures: &id019
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters:
+    description:
+      like: ZBA
+  default_date: last_30
+  totals: *id019
+  default_grouping: *id020
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-13
+  name: Intraday activity by hour
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Intraday activity by hour
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id022
+      - day
+      measures: &id021
+      - count
+      - amount
+    trend:
+      group_by: *id008
+      measures: *id009
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id021
+  default_grouping: *id022
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  note: Hourly grain is not kept; activity is shown by day.
+- id: R-TXN-14
+  name: Unreconciled transactions
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Unreconciled transactions
+  status: no_source
+  data_source: null
+  note: Transactions are not marked as reconciled in this demo.
+  variants:
+    summary: &id023 {}
+    detail: *id023
+  parameters:
+  - date_range
+- id: R-TXN-15
+  name: Tagged and annotated transactions
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Tagged and annotated transactions
+  status: no_source
+  data_source: null
+  note: Tags and notes are not part of the reporting data yet.
+  variants:
+    summary: &id024 {}
+    detail: *id024
+  parameters:
+  - date_range
+- id: R-TXN-16
+  name: Check-paid transactions with serial numbers
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Check-paid transactions with serial numbers
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id026
+      - account_name
+      measures: &id025
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters:
+    rail: check_paid
+  default_date: last_30
+  totals: *id025
+  default_grouping: *id026
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-17
+  name: Fees and service charges posted
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Fees and service charges posted
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id028
+      - account_name
+      measures: &id027
+      - count
+      - amount
+    detail:
+      fields: *id003
+  fixed_filters:
+    description:
+      like: fee
+  default_date: last_30
+  totals: *id027
+  default_grouping: *id028
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-TXN-18
+  name: Statement-style account activity (opening, lines, closing)
+  category: Transactions
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Statement-style account activity (opening, lines, closing)
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields: *id003
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

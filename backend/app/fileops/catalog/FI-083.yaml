@@ -1,0 +1,36 @@
+id: FI-083
+name: Deposited item image index
+partner: TITAN
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-083-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 07:00
+frequency_text: Daily 07:00
+sla:
+  latest: 07:30
+loads_into:
+- image_index
+file_pattern: FI-083_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Image archive team
+  role: primary
+  email: titan@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

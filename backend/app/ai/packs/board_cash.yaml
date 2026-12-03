@@ -1,0 +1,11 @@
+id: PK-BOARD-CASH
+name: Board cash summary
+description: One-page view of cash, what moved it and where it sits.
+default_period: last_quarter
+sections:
+- heading: Where cash stands
+  question: What is our cash position by entity?
+- heading: What moved it
+  question: Why did outflows change in the period?
+- heading: Currency exposure
+  question: Show FX exposure by currency

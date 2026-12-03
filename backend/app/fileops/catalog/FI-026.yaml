@@ -1,0 +1,36 @@
+id: FI-026
+name: Multi-currency account balances
+partner: MF_FX_ACCOUNTS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-026-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 05:30
+frequency_text: Daily 05:30
+sla:
+  latest: 06:00
+loads_into:
+- balance_snapshot
+file_pattern: FI-026_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_fx_accounts@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

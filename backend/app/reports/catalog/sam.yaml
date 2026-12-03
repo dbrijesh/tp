@@ -1,0 +1,2481 @@
+reports:
+- id: R-SAM-01
+  name: Client portfolio and enrollment
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Client portfolio and enrollment
+  status: ok
+  data_source: companies
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id002
+      - segment
+      - status
+      measures: &id001
+      - count
+    detail:
+      fields: &id003
+      - name
+      - short_code
+      - segment
+      - tier
+      - status
+      - created_at
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-02
+  name: Service enrollment by client and segment
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Service enrollment by client and segment
+  status: ok
+  data_source: companies
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id004
+      - segment
+      - tier
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-03
+  name: Active users and logins by client
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Active users and logins by client
+  status: ok
+  data_source: logins
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id006
+      - outcome
+      measures: &id005
+      - count
+      - failed
+      - new_devices
+    trend:
+      group_by:
+      - day
+      measures:
+      - count
+      - failed
+    detail:
+      fields:
+      - at
+      - user
+      - outcome
+      - ip
+      - new_device
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id005
+  default_grouping: *id006
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-04
+  name: Payment volume and value by rail, client, day
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payment volume and value by rail, client, day
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id008
+      - rail
+      - day
+      measures: &id007
+      - count
+      - amount
+    detail:
+      fields: &id015
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - account_name
+    trend:
+      group_by: &id013
+      - month
+      measures: &id014
+      - count
+      - amount
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id007
+  default_grouping: *id008
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-05
+  name: ACH origination exposure vs limit
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH origination exposure vs limit
+  status: no_source
+  data_source: null
+  note: Origination exposure against limit is not stored in reportable form.
+  variants:
+    summary: &id009 {}
+    detail: *id009
+  parameters:
+  - date_range
+- id: R-SAM-06
+  name: ACH return rates by originator (unauthorised 0.5%, administrative 3%, overall 15% thresholds)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH return rates by originator (unauthorised 0.5%, administrative 3%, overall 15% thresholds)
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id012
+      - sec_code
+      measures: &id011
+      - count
+      - returned
+      - return_rate
+    exception:
+      fields: &id010
+      - posted_date
+      - account_name
+      - direction
+      - amount
+      - currency
+      - type_code
+      - rail
+      - description
+      - bank_ref
+      filters:
+        status: returned
+    trend:
+      group_by:
+      - month
+      measures:
+      - debits
+      - credits
+    detail:
+      fields: *id010
+  fixed_filters:
+    rail: ach
+  default_date: last_30
+  totals: *id011
+  default_grouping: *id012
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-07
+  name: Wire volume, repairs and STP rate
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Wire volume, repairs and STP rate
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id017
+      - rail
+      - status
+      measures: &id016
+      - count
+      - amount
+      - failure_rate
+    trend:
+      group_by: *id013
+      measures: *id014
+    detail:
+      fields: *id015
+  fixed_filters:
+    rail:
+    - wire_domestic
+    - wire_intl
+  default_date: last_30
+  totals: *id016
+  default_grouping: *id017
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-08
+  name: Positive pay decision rates and default decisions by client
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Positive pay decision rates and default decisions by client
+  status: ok
+  data_source: positive_pay
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id020
+      - kind
+      measures: &id019
+      - count
+      - return_rate
+      - default_rate
+    exception:
+      fields: &id018
+      - day
+      - account_name
+      - kind
+      - check_number
+      - amount
+      - payee
+      - status
+      - return_reason
+      filters:
+        status:
+        - default_returned
+        - default_paid
+    detail:
+      fields: *id018
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id019
+  default_grouping: *id020
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-09
+  name: ARPS processing summary (issues, paids, exceptions, recon)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ARPS processing summary (issues, paids, exceptions, recon)
+  status: ok
+  data_source: positive_pay
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id022
+      - status
+      measures: &id021
+      - count
+      - amount
+    detail:
+      fields: *id018
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id021
+  default_grouping: *id022
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-10
+  name: ACH authorization rule sync differences (portal vs PEP+)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH authorization rule sync differences (portal vs PEP+)
+  status: ok
+  data_source: ach_rules
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: &id023
+      - originator
+      - originator_id
+      - rule_type
+      - approval
+      - sync
+      - expires
+      - max_amount
+    exception:
+      fields: *id023
+      filters:
+        sync:
+        - Rejected by PEP+
+        - Pending sync
+    summary:
+      group_by: &id025
+      - rule_type
+      - approval
+      measures: &id024
+      - count
+  fixed_filters: {}
+  default_date: none
+  totals: *id024
+  default_grouping: *id025
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-11
+  name: File processing SLA (on time, late, missing, failed) by interface
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: File processing SLA (on time, late, missing, failed) by interface
+  status: ok
+  data_source: files
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id028
+      - interface
+      measures: &id027
+      - count
+      - rejected
+      - reject_rate
+    detail:
+      fields: &id026
+      - name
+      - interface
+      - direction
+      - status
+      - received_at
+      - size
+    exception:
+      fields: *id026
+      filters:
+        status:
+        - rejected
+        - duplicate
+    trend:
+      group_by: &id057
+      - day
+      measures: &id058
+      - count
+      - rejected
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id027
+  default_grouping: *id028
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-12
+  name: Batch job runtimes and failures
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Batch job runtimes and failures
+  status: ok
+  data_source: jobs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id030
+      - job
+      - status
+      measures: &id029
+      - count
+      - failed
+      - success_rate
+    detail:
+      fields:
+      - job
+      - status
+      - started_at
+      - ended_at
+      - error
+    trend:
+      group_by:
+      - day
+      measures:
+      - count
+      - failed
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id029
+  default_grouping: *id030
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-13
+  name: Reject and repair queue ageing
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Reject and repair queue ageing
+  status: no_source
+  data_source: null
+  note: Reject and repair queue ageing is not stored in reportable form.
+  variants:
+    summary: &id031 {}
+    detail: *id031
+  parameters:
+  - date_range
+- id: R-SAM-14
+  name: Fraud holds and outcomes by client
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Fraud holds and outcomes by client
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id033
+      - risk_band
+      measures: &id032
+      - count
+      - amount
+    detail:
+      fields: *id015
+  fixed_filters:
+    status: ON_HOLD
+  default_date: last_30
+  totals: *id032
+  default_grouping: *id033
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-15
+  name: Sanctions screening hits and dispositions
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Sanctions screening hits and dispositions
+  status: no_source
+  data_source: null
+  note: Sanctions screening hits are not part of the reporting data yet.
+  variants:
+    summary: &id034 {}
+    detail: *id034
+  parameters:
+  - date_range
+- id: R-SAM-16
+  name: KYC refresh due
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: KYC refresh due
+  status: no_source
+  data_source: null
+  note: KYC refresh dates are not stored in this demo.
+  variants:
+    summary: &id035 {}
+    detail: *id035
+  parameters:
+  - date_range
+- id: R-SAM-17
+  name: Client admin entitlement activity
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Client admin entitlement activity
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: &id038
+      - occurred_at
+      - action
+      - object_type
+      - object_id
+      - actor
+      - outcome
+    summary:
+      group_by: &id037
+      - action
+      - outcome
+      measures: &id036
+      - count
+  fixed_filters:
+    action:
+      like: grant
+    actor_type: client
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-18
+  name: Bank staff activity
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Bank staff activity
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id038
+    summary:
+      group_by: *id037
+      measures: *id036
+  fixed_filters:
+    actor_type: bank
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-19
+  name: Impersonation and data unmask log
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Impersonation and data unmask log
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id038
+    summary:
+      group_by: *id037
+      measures: *id036
+  fixed_filters:
+    action:
+      like: impersonat
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-20
+  name: Fee revenue by service and client
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Fee revenue by service and client
+  status: no_source
+  data_source: null
+  note: Fee revenue is not part of this demo.
+  variants:
+    summary: &id039 {}
+    detail: *id039
+  parameters:
+  - date_range
+- id: R-SAM-21
+  name: Dormant clients and dormant users
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Dormant clients and dormant users
+  status: ok
+  data_source: users
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: &id040
+      - login_id
+      - name
+      - email
+      - status
+      - last_login_at
+      - failed_attempts
+    exception:
+      fields: *id040
+      filters:
+        last_login_at:
+          lte: '{today-90}'
+    summary:
+      group_by: &id042
+      - type
+      - status
+      measures: &id041
+      - count
+  fixed_filters:
+    last_login_at:
+      lte: '{today-90}'
+  default_date: none
+  totals: *id041
+  default_grouping: *id042
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-22
+  name: Limit breaches and overrides
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Limit breaches and overrides
+  status: no_source
+  data_source: null
+  note: Limit breaches are not stored in reportable form.
+  variants:
+    summary: &id043 {}
+    detail: *id043
+  parameters:
+  - date_range
+- id: R-SAM-23
+  name: Cut-off performance (items released after cut-off, extensions granted)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Cut-off performance (items released after cut-off, extensions granted)
+  status: no_source
+  data_source: null
+  note: Cut-off performance is not stored in reportable form.
+  variants:
+    summary: &id044 {}
+    detail: *id044
+  parameters:
+  - date_range
+- id: R-SAM-24
+  name: CRM case SLA
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: CRM case SLA
+  status: ok
+  data_source: crm_cases
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id046
+      - queue
+      - status
+      measures: &id045
+      - count
+      - open
+    detail:
+      fields: &id056
+      - case_number
+      - subject
+      - queue
+      - status
+      - priority
+  fixed_filters: {}
+  default_date: none
+  totals: *id045
+  default_grouping: *id046
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-25
+  name: Help article feedback and academy completion
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Help article feedback and academy completion
+  status: no_source
+  data_source: null
+  note: Help feedback and academy completion are not part of the reporting data yet.
+  variants:
+    summary: &id047 {}
+    detail: *id047
+  parameters:
+  - date_range
+- id: R-SAM-26
+  name: AI agent usage, cost and proposal acceptance
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: AI agent usage, cost and proposal acceptance
+  status: no_source
+  data_source: null
+  note: AI agent usage is reported once the agent platform is built.
+  variants:
+    summary: &id048 {}
+    detail: *id048
+  parameters:
+  - date_range
+- id: R-SAM-27
+  name: Configuration change log (maker-checker)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Configuration change log (maker-checker)
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id038
+    summary:
+      group_by: *id037
+      measures: *id036
+  fixed_filters:
+    action:
+      like: config
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-28
+  name: Bank directory changes (added/blocked banks)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Bank directory changes (added/blocked banks)
+  status: no_source
+  data_source: null
+  note: Bank directory change history is not stored in reportable form.
+  variants:
+    summary: &id049 {}
+    detail: *id049
+  parameters:
+  - date_range
+- id: R-SAM-29
+  name: Large wire log
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Large wire log
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  - amount_range
+  variants:
+    detail:
+      fields: *id015
+    summary:
+      group_by: &id050
+      - rail
+      - status
+      measures: *id007
+  fixed_filters:
+    rail:
+    - wire_domestic
+    - wire_intl
+    amount:
+      gte: '{amount_min}'
+  default_date: last_30
+  totals: *id007
+  default_grouping: *id050
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  amount_default: '1000000'
+- id: R-SAM-30
+  name: System health and availability
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: System health and availability
+  status: no_source
+  data_source: null
+  note: System health samples are not stored in this demo.
+  variants:
+    summary: &id051 {}
+    detail: *id051
+  parameters:
+  - date_range
+- id: R-SAM-31
+  name: Stop payment volumes and hits
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Stop payment volumes and hits
+  status: ok
+  data_source: stops
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id053
+      - kind
+      - status
+      measures: &id052
+      - count
+      - amount
+      - hits
+    detail:
+      fields:
+      - check_from
+      - check_to
+      - amount
+      - status
+      - host_status
+      - expires
+      - hits
+  fixed_filters: {}
+  default_date: none
+  totals: *id052
+  default_grouping: *id053
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-32
+  name: Recipient bank-detail changes across clients (BEC watch)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recipient bank-detail changes across clients (BEC watch)
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id038
+    exception:
+      fields: *id038
+      filters:
+        outcome:
+        - denied
+        - failure
+    summary:
+      group_by: *id037
+      measures: *id036
+  fixed_filters:
+    action:
+      like: payee
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-33
+  name: Same-day ACH window usage
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Same-day ACH window usage
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id055
+      - day
+      measures: &id054
+      - count
+      - amount
+    trend:
+      group_by: *id013
+      measures: *id014
+    detail:
+      fields: *id015
+  fixed_filters:
+    same_day_ach: true
+  default_date: last_30
+  totals: *id054
+  default_grouping: *id055
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-34
+  name: Account research cases
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Account research cases
+  status: ok
+  data_source: crm_cases
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: *id046
+      measures: *id045
+    detail:
+      fields: *id056
+  fixed_filters:
+    queue:
+      like: research
+  default_date: none
+  totals: *id045
+  default_grouping: *id046
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-35
+  name: Interface partner scorecard (PEP+, PayPlus, ARPS, Titan, mainframe, TIBCO, XAA)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Interface partner scorecard (PEP+, PayPlus, ARPS, Titan, mainframe, TIBCO, XAA)
+  status: ok
+  data_source: files
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id060
+      - interface
+      measures: &id059
+      - count
+      - rejected
+      - reject_rate
+    trend:
+      group_by: *id057
+      measures: *id058
+    detail:
+      fields: *id026
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id059
+  default_grouping: *id060
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-36
+  name: Product enrollment and usage by product
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Product enrollment and usage by product
+  status: no_source
+  data_source: null
+  note: Product enrollment is not part of the reporting data yet.
+  variants:
+    summary: &id061 {}
+    detail: *id061
+  parameters:
+  - date_range
+- id: R-SAM-37
+  name: Class of Service assignment and company overrides vs CoS
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Class of Service assignment and company overrides vs CoS
+  status: no_source
+  data_source: null
+  note: Class of Service is not part of the reporting data yet.
+  variants:
+    summary: &id062 {}
+    detail: *id062
+  parameters:
+  - date_range
+- id: R-SAM-38
+  name: Holding company consolidated view (members, balances, limits, fees)
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Holding company consolidated view (members, balances, limits, fees)
+  status: no_source
+  data_source: null
+  note: Holding company views are not part of the reporting data yet.
+  variants:
+    summary: &id063 {}
+    detail: *id063
+  parameters:
+  - date_range
+- id: R-SAM-39
+  name: Transaction type mappings and unmapped host codes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transaction type mappings and unmapped host codes
+  status: no_source
+  data_source: null
+  note: Transaction type mappings are not part of the reporting data yet.
+  variants:
+    summary: &id064 {}
+    detail: *id064
+  parameters:
+  - date_range
+- id: R-SAM-40
+  name: Personnel roles, scopes, approval limits and certifications
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Personnel roles, scopes, approval limits and certifications
+  status: ok
+  data_source: users
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id040
+    exception:
+      fields: *id040
+      filters: {}
+    summary:
+      group_by: *id042
+      measures: *id041
+  fixed_filters:
+    type: bank
+  default_date: none
+  totals: *id041
+  default_grouping: *id042
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-41
+  name: End-of-day checklist history
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: End-of-day checklist history
+  status: no_source
+  data_source: null
+  note: End-of-day checklist history is not stored in this demo.
+  variants:
+    summary: &id065 {}
+    detail: *id065
+  parameters:
+  - date_range
+- id: R-SAM-42
+  name: Incidents and post-incident reports
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Incidents and post-incident reports
+  status: no_source
+  data_source: null
+  note: Incidents are not stored in this demo.
+  variants:
+    summary: &id066 {}
+    detail: *id066
+  parameters:
+  - date_range
+- id: R-SAM-43
+  name: Configuration change sets, freeze exceptions and rollbacks
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Configuration change sets, freeze exceptions and rollbacks
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id038
+    summary:
+      group_by: *id037
+      measures: *id036
+  fixed_filters:
+    action:
+      like: config_change
+  default_date: last_30
+  totals: *id036
+  default_grouping: *id037
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-44
+  name: Keys and certificates expiring
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Keys and certificates expiring
+  status: no_source
+  data_source: null
+  note: Key and certificate expiry is not stored in this demo.
+  variants:
+    summary: &id067 {}
+    detail: *id067
+  parameters:
+  - date_range
+- id: R-SAM-45
+  name: Staff approval limit usage and overrides
+  category: Bank operations
+  audience: bank
+  entitlement: bo.ops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Staff approval limit usage and overrides
+  status: no_source
+  data_source: null
+  note: Staff approval limit usage is not stored in reportable form.
+  variants:
+    summary: &id068 {}
+    detail: *id068
+  parameters:
+  - date_range
+- id: R-SAM-46
+  name: Client health portfolio
+  category: Bank operations
+  audience: bank
+  entitlement: bo.health.score
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: How healthy each client is, by segment or company.
+  status: ok
+  data_source: client_health
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: [segment]
+      measures: [count, overall, attrition]
+    detail:
+      fields: [company_name, as_of, overall, adoption, usage, fraud_risk, attrition_risk]
+  fixed_filters: {}
+  default_date: none
+  totals: [count, overall, attrition]
+  default_grouping: [segment]
+  default_sort: overall
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-47
+  name: Next best product suggestions and outcomes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.health.score
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Which products were suggested and what happened to each suggestion.
+  status: ok
+  data_source: nbp_suggestions
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: [product]
+      measures: [count, accepted, dismissed]
+    detail:
+      fields: [company_name, product_code, status, reason, outcome]
+  fixed_filters: {}
+  default_date: none
+  totals: [count, accepted, dismissed]
+  default_grouping: [product]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-49
+  name: Hierarchy changes and cleanup certificates
+  category: Bank operations
+  audience: bank
+  entitlement: bo.hierarchy.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Moves, acquisitions, divestitures and closures, with their status.
+  status: ok
+  data_source: hierarchy_changes
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: [kind]
+      measures: [count, done]
+    detail:
+      fields: [kind, status, effective_on, reason, created_at]
+  fixed_filters: {}
+  default_date: none
+  totals: [count, done]
+  default_grouping: [kind]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-48
+  name: Session risk events and actions taken
+  category: Bank operations
+  audience: bank
+  entitlement: bo.sessions.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: What was done to client sessions, and what caused it.
+  status: ok
+  data_source: session_actions
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [action, trigger]
+      measures: [count]
+    detail:
+      fields: [at, action, trigger, notice]
+  fixed_filters: {}
+  default_date: last_30
+  totals: [count]
+  default_grouping: [action, trigger]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-50
+  name: Authenticator adoption and token sunset
+  category: Bank operations
+  audience: bank
+  entitlement: bo.identity.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Authenticator adoption and token sunset.
+  status: ok
+  data_source: authenticators
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [kind, platform]
+      measures: [count]
+    detail:
+      fields: [created_at, kind, platform, label, last_used_at, revoked_at]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [kind, platform]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-51
+  name: Self-service recovery attempts and outcomes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.identity.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Self-service recovery attempts and outcomes.
+  status: ok
+  data_source: recovery_attempts
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [status]
+      measures: [count]
+    detail:
+      fields: [created_at, status, failure, completed_at]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-52
+  name: Staff access certification results
+  category: Bank operations
+  audience: bank
+  entitlement: bo.access.review
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Staff access certification results.
+  status: ok
+  data_source: access_flags
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [kind, status]
+      measures: [count]
+    detail:
+      fields: [opened_at, kind, status, decided_at]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [kind, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-53
+  name: Just-in-time elevations
+  category: Bank operations
+  audience: bank
+  entitlement: bo.access.review
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Just-in-time elevations.
+  status: ok
+  data_source: elevations
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [role, status]
+      measures: [count]
+    detail:
+      fields: [created_at, role, case_no, minutes, status, reason]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [role, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-69
+  name: Copilot usage, plan approvals and recommendation outcomes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.copilot.govern
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Copilot usage, plan approvals and recommendation outcomes.
+  status: ok
+  data_source: copilot_recommendations
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [agent, kind, decision]
+      measures: [count]
+    detail:
+      fields: [created_at, agent, kind, request, decision, outcome]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [agent, kind, decision]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-58
+  name: Calendar and cut-off change history with impact
+  category: Bank operations
+  audience: bank
+  entitlement: bo.calendar.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Calendar and cut-off change history with impact.
+  status: ok
+  data_source: calendar_change_log
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [type, state]
+      measures: [count, payments, clients]
+    detail:
+      fields: [created_at, key, type, title, state, approved_by, effective_at, payments_moved, recurring_moved, jobs_moved, clients_affected, notice_status]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, payments, clients]
+  default_grouping: [type, state]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-59
+  name: Flow SLA and latency by rail and hop
+  category: Bank operations
+  audience: bank
+  entitlement: bo.aiops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Flow SLA and latency by rail and hop.
+  status: ok
+  data_source: flow_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [rail, hop]
+      measures: [count, avg_latency, max_latency, rejected, returned]
+    detail:
+      fields: [entered_at, left_at, rail, hop, partner, outcome, latency_s]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, rejected, returned]
+  default_grouping: [rail, hop]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-60
+  name: Anomalies, runbook runs and outcomes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.aiops.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Anomalies, runbook runs and outcomes.
+  status: ok
+  data_source: aiops_alerts
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [kind, severity, status]
+      measures: [count, resolved]
+    detail:
+      fields: [created_at, kind, rail, hop, partner, measure, observed, expected_high, severity, status, message]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, resolved]
+  default_grouping: [kind, severity, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-66
+  name: Alert volumes, delivery success and opt-outs
+  category: Bank operations
+  audience: bank
+  entitlement: bo.alerts.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Alert volumes, delivery success and opt-outs.
+  status: ok
+  data_source: alert_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [alert, severity]
+      measures: [count, repeats, opt_outs, held, digested]
+    detail:
+      fields: [first_at, last_at, alert, category, severity, title, count, status]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, repeats, opt_outs]
+  default_grouping: [alert, severity]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-61
+  name: Product usage and metered volumes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.pricing.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Product usage and metered volumes by month.
+  status: ok
+  data_source: usage_counters
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [period, metric]
+      measures: [count, units]
+    detail:
+      fields: [period, metric, qty]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [units]
+  default_grouping: [period, metric]
+  default_sort: units
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-62
+  name: Plan changes and downgrades
+  category: Bank operations
+  audience: bank
+  entitlement: bo.pricing.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Plan changes, upgrades and scheduled downgrades.
+  status: ok
+  data_source: plan_changes
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [from_plan, to_plan]
+      measures: [count, applied, scheduled, cancelled]
+    detail:
+      fields: [created_at, from_plan, to_plan, effective_date, status]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [from_plan, to_plan]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-63
+  name: Approval policy decisions and overrides
+  category: Bank operations
+  audience: bank
+  entitlement: bo.policy.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Approval policy decisions and overrides.
+  status: ok
+  data_source: approval_decisions
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [decision, rule]
+      measures: [count, approvals_asked, denied, allowed]
+    detail:
+      fields: [at, subject, subject_id, policy_version, decision, rule]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, approvals_asked]
+  default_grouping: [decision, rule]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-55
+  name: Campaign performance
+  category: Bank operations
+  audience: bank
+  entitlement: bo.engage.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Campaign performance by channel and segment.
+  status: ok
+  data_source: campaign_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [channel, segment]
+      measures: [count, impressions, clicks, dismissals, acknowledgements, conversions]
+    detail:
+      fields: [created_at, campaign_id, kind, channel, segment, screen_id]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [impressions, clicks, conversions]
+  default_grouping: [channel, segment]
+  default_sort: impressions
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-56
+  name: Regulatory notice acknowledgement
+  category: Bank operations
+  audience: bank
+  entitlement: bo.engage.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Who acknowledged each regulatory notice.
+  status: ok
+  data_source: campaign_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [channel, segment]
+      measures: [count, acknowledgements]
+    detail:
+      fields: [created_at, campaign_id, kind, channel, segment]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [acknowledgements]
+  default_grouping: [channel, segment]
+  default_sort: acknowledgements
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-57
+  name: Sandbox query audit
+  category: Bank operations
+  audience: bank
+  entitlement: bo.audit.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Every sandbox query with its user, text, hash, rows, duration, reason and export flag.
+  status: ok
+  data_source: sandbox_queries
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [status, export]
+      measures: [count, rows, exports, denied, sensitive]
+    detail:
+      fields: [created_at, user_id, sql_text, sql_hash, row_count, duration_ms, export, reason, status]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, rows]
+  default_grouping: [status, export]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-64
+  name: Flag rollouts and kill switch use
+  category: Bank operations
+  audience: bank
+  entitlement: bo.flags.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Every kill, restore, stage move and pause of a feature flag, with the reason.
+  status: ok
+  data_source: flag_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [flag, action]
+      measures: [count, kills, auto_pauses]
+    detail:
+      fields: [at, key, action, reason, actor_id]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [flag, action]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-65
+  name: Rollbacks and promotion history
+  category: Bank operations
+  audience: bank
+  entitlement: bo.govern.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Rollbacks and change sets exported or imported between environments.
+  status: ok
+  data_source: config_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [action, kind]
+      measures: [count, rollbacks, imports]
+    detail:
+      fields: [at, action, kind, key, env, items, summary, reason, actor_id]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [action, kind]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-67
+  name: Retention runs and destruction certificates
+  category: Bank operations
+  audience: bank
+  entitlement: bo.retention.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Every retention run with counts, the hash of the removed keys list and its signature.
+  status: ok
+  data_source: retention_runs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [mode, status]
+      measures: [count, removed]
+    detail:
+      fields: [created_at, finished_at, mode, status, total, keys_hash, signature, requested_by, approved_by]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, removed]
+  default_grouping: [mode, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-68
+  name: Privacy requests and SLA
+  category: Bank operations
+  audience: bank
+  entitlement: bo.privacy.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Privacy requests by type and jurisdiction, with the due date and when each was closed.
+  status: ok
+  data_source: privacy_requests
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [kind, jurisdiction, status]
+      measures: [count, closed]
+    detail:
+      fields: [created_at, kind, subject_ref, jurisdiction, status, due_at, closed_at]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, closed]
+  default_grouping: [kind, jurisdiction, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-70
+  name: Admin change risk holds and outcomes
+  category: Bank operations
+  audience: bank
+  entitlement: bo.fraud.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Scored admin changes with the band, the rule that matched and what happened after the callback.
+  status: ok
+  data_source: change_risk_events
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [band, status]
+      measures: [count, held, released, reversed]
+    detail:
+      fields: [occurred_at, change_type, summary, score, band, rule_key, status]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, held, released, reversed]
+  default_grouping: [band, status]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-71
+  name: Fraud signals received and actions
+  category: Bank operations
+  audience: bank
+  entitlement: bo.fraud.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Signals sent to and received from the fraud module, and what we did about each.
+  status: ok
+  data_source: fraud_signals
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [direction, kind]
+      measures: [count]
+    detail:
+      fields: [at, direction, kind, action_taken]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count]
+  default_grouping: [direction, kind]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-72
+  name: Audit chain verification and seals
+  category: Bank operations
+  audience: bank
+  entitlement: bo.evidence.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Seals made over the audit chain, with the entries each one covers.
+  status: ok
+  data_source: audit_seals
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [sealed_by]
+      measures: [count, entries]
+    detail:
+      fields: [sealed_at, from_seq, to_seq, entries, root_hash]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, entries]
+  default_grouping: [sealed_by]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-73
+  name: Evidence packs produced
+  category: Bank operations
+  audience: bank
+  entitlement: bo.evidence.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Evidence packs built, for which framework and period, and whether the audit chain was valid at the time.
+  status: ok
+  data_source: evidence_packs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [framework]
+      measures: [count, files]
+    detail:
+      fields: [created_at, framework, period_from, period_to, files, chain_valid, manifest_hash]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, files]
+  default_grouping: [framework]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-SAM-74
+  name: Control test results and exceptions
+  category: Bank operations
+  audience: bank
+  entitlement: bo.evidence.view
+  schedulable: true
+  burstable_by: []
+  retention_days: 365
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: How often each control check ran and passed, and what it found when it failed.
+  status: ok
+  data_source: control_results
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: [test]
+      measures: [count, passed]
+    detail:
+      fields: [ran_at, test_key, passed, detail]
+  fixed_filters: {}
+  default_date: last_90
+  totals: [count, passed]
+  default_grouping: [test]
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

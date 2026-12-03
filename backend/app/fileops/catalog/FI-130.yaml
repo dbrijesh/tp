@@ -1,0 +1,38 @@
+id: FI-130
+name: ACH authorization exception decisions
+partner: PEP_PLUS
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-130-fixed
+handler: ach_auth_decisions_out
+host_file_name: ACHAUTHDEC
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - '14:05'
+frequency_text: 14:05 batch + intraday trickle
+sla: {}
+loads_into:
+- pp_exception (kind = ach_auth)
+file_pattern: ACHAUTHDEC_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: false
+contacts:
+- name: Positive Pay Ops
+  role: primary
+  email: pep_plus@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

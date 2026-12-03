@@ -1,0 +1,10 @@
+id: RB-02
+name: Partner is down
+trigger: {kind: partner}
+steps:
+  - {type: notify,        risk: low,    auto: true,  text: "Tell the payments operations team.", params: {to: ops_team}}
+  - {type: hold,          risk: high,   auto: false, text: "Pause the outgoing queue for this partner.", params: {scope: partner}}
+  - {type: reroute,       risk: high,   auto: false, text: "Send through the alternate channel where the rail allows it.", params: {to: alternate_channel}}
+  - {type: notify,        risk: medium, auto: false, text: "Tell affected clients that payments may be late.", params: {to: clients}}
+  - {type: open_incident, risk: medium, auto: false, text: "Open an incident."}
+  - {type: release,       risk: medium, auto: false, text: "Release the queue when the partner is back.", params: {scope: partner}}

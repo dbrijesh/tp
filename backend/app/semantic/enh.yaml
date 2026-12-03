@@ -1,0 +1,55 @@
+models:
+  - id: import_runs
+    label: Import runs
+    table: ImportRun
+    scope: {company: company_id}
+    date: created_at
+    dimensions:
+      profile_type: {column: profile_type, label: Import type}
+      profile: {column: profile_name, label: Profile}
+      status: {column: status, label: Status}
+      user: {column: uploaded_by, label: Uploaded by}
+      day: {column: created_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Files, definition: Number of imported files.}
+      records: {agg: sum, column: records_total, label: Records, definition: Records in the files.}
+      accepted: {agg: sum, column: accepted, label: Accepted, definition: Records accepted.}
+      rejected: {agg: sum, column: rejected, label: Rejected, definition: Records rejected.}
+      amount: {agg: sum, column: total_amount, money: true, label: Amount, definition: Total amount in the files.}
+    fields:
+      file_name: {column: file_name, label: File}
+      created_at: {column: created_at, label: Uploaded}
+      records_total: {column: records_total, label: Records}
+      accepted: {column: accepted, label: Accepted}
+      rejected: {column: rejected, label: Rejected}
+      total_amount: {column: total_amount, label: Amount, money: true}
+  - id: approved_banks
+    label: Approved banks
+    table: ApprovedBank
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      status: {column: status, label: Status}
+      type: {column: identifier_type, label: Identifier type}
+    measures:
+      count: {agg: count, label: Banks, definition: Number of banks.}
+    fields:
+      identifier: {column: bank_identifier, label: Identifier}
+      name: {column: bank_name, label: Bank}
+  - id: templates
+    label: Payment templates
+    table: PaymentTemplate
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      type: {column: template_type, label: Template type}
+      rail: {column: rail, label: Rail}
+      status: {column: status, label: Status}
+      mode: {column: mode, label: Mode}
+      kind: {column: kind, label: Payment or transfer}
+    measures:
+      count: {agg: count, label: Templates, definition: Number of templates.}
+      suspended: {agg: count_where, column: status, in: [suspended], label: Suspended, definition: Templates that are suspended.}
+    fields:
+      name: {column: name, label: Template}
+      last_used: {column: last_used_at, label: Last used}

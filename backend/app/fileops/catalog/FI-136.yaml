@@ -1,0 +1,40 @@
+id: FI-136
+name: Positive pay final disposition
+partner: SMS_ARP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-136-fixed
+handler: pp_final_in
+host_file_name: PPFINDISP
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - '15:00'
+frequency_text: Business days 15:00
+sla:
+  latest: 09:00
+loads_into:
+- pp_exception (final status)
+- check status
+file_pattern: PPFINDISP_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: true
+contacts:
+- name: Positive Pay Ops
+  role: primary
+  email: sms_arp@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

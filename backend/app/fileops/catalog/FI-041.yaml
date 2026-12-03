@@ -1,0 +1,36 @@
+id: FI-041
+name: ACH originator (company ID) master
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-041-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+frequency_text: Daily 02:00
+sla:
+  latest: 02:30
+loads_into:
+- ach_company
+file_pattern: FI-041_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

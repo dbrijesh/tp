@@ -1,0 +1,36 @@
+id: FI-020
+name: Account-to-customer relationships
+partner: MF_CIF
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-020-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 01:45
+frequency_text: Daily 01:45
+sla:
+  latest: 02:15
+loads_into:
+- account (ownership)
+file_pattern: FI-020_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_cif@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

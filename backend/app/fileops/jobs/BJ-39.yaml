@@ -1,0 +1,13 @@
+id: BJ-39
+name: Campaign activation, expiry and delivery
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 5
+  window:
+  - 00:00
+  - '23:59'
+schedule_text: Every 5 minutes
+depends_on: []
+handler: bankadmin.bj_39
+calendar: bank

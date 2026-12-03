@@ -1,0 +1,4 @@
+code: severe_30d
+name: Severe 30-day liquidity stress
+description: Receipts fall 30% for 30 days, facilities are frozen and outflows are unchanged.
+levers: [{type: receipts_haircut, pct: 30, weeks: 5}, {type: volume_shock, category: card_receipts, pct: -30, weeks: 5}, {type: facility_freeze}]

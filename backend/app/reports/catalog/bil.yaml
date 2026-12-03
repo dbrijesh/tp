@@ -1,0 +1,120 @@
+reports:
+- id: R-BIL-01
+  name: Account analysis statement
+  category: Billing
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Account analysis statement
+  status: no_source
+  data_source: null
+  note: Account analysis is not part of this demo.
+  variants:
+    summary: &id001 {}
+    detail: *id001
+  parameters:
+  - date_range
+- id: R-BIL-02
+  name: Fee detail by service
+  category: Billing
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Fee detail by service
+  status: no_source
+  data_source: null
+  note: Fee detail by service is not part of this demo.
+  variants:
+    summary: &id002 {}
+    detail: *id002
+  parameters:
+  - date_range
+- id: R-BIL-03
+  name: Service usage counts
+  category: Billing
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Service usage counts
+  status: ok
+  data_source: payments
+  fixed_filters:
+    status:
+    - AWAITING_TRANSMISSION
+    - TRANSMITTED
+    - ACKNOWLEDGED
+    - COMPLETED
+    - RETURNED
+    - REVERSED
+  variants:
+    summary:
+      group_by:
+      - rail
+      measures:
+      - count
+    detail:
+      fields:
+      - reference
+      - value_date
+      - rail
+      - status
+      - amount
+      - currency
+      - account_name
+  parameters:
+  - date_range
+- id: R-BIL-04
+  name: Earnings credit (ECR)
+  category: Billing
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Earnings credit (ECR)
+  status: no_source
+  data_source: null
+  note: Earnings credit is not part of this demo.
+  variants:
+    summary: &id004 {}
+    detail: *id004
+  parameters:
+  - date_range

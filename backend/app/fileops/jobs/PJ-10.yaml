@@ -1,0 +1,14 @@
+id: PJ-10
+name: 'Purge: FileOps staging records and resolved reject records'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:45
+  business_days_only: false
+schedule_text: Weekly Sun 03:45
+depends_on: []
+handler: job.pj_10
+calendar: bank
+notes: ''

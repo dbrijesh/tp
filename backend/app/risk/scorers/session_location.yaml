@@ -1,0 +1,9 @@
+scorer: session_location
+version: 1
+purpose: Scores where a session comes from, using the IP reference data (SAM-166, 170).
+bands: {medium: 25, high: 50, critical: 75}
+features:
+  - {id: impossible_travel, label: "Farther from the last sign-in than could be travelled in the time", when: {fact: impossible_travel, op: eq, value: true}, weight: 70}
+  - {id: bad_reputation, label: "The IP address has a bad reputation", when: {fact: bad_reputation, op: eq, value: true}, weight: 40}
+  - {id: new_country, label: "A country this user has not signed in from", when: {fact: new_country, op: eq, value: true}, weight: 20}
+  - {id: vpn, label: "The session comes through a VPN or proxy", when: {fact: vpn_proxy, op: eq, value: true}, weight: 10}

@@ -1,0 +1,44 @@
+id: FI-001
+name: DDA prior-day BAI2
+partner: MF_DDA
+direction: in
+format: BAI2
+channel: tibco
+layout: bai2
+handler: bai2_balances
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - 05:00
+frequency_text: Business days 05:00, SLA 05:30
+sla:
+  latest: 05:30
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-001_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: true
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+account_type_routing: true
+account_types:
+- category: demand_deposit
+- category: structured
+- category: consumer
+  subtypes:
+  - personal_checking

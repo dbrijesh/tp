@@ -1,0 +1,4 @@
+# Golden set for AGT-17 Account Researcher.
+cases:
+- {id: known-client, input: "Tell me about Northwind", tools: [research_company], must_contain: ["Northwind"]}
+- {id: unknown-client, input: "Tell me about Zzyzx Holdings", tools: [research_company], must_contain: ["could not find"]}

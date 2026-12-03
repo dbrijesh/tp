@@ -1,0 +1,14 @@
+id: PJ-07
+name: 'Purge: Export job files'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:30
+  business_days_only: false
+schedule_text: Weekly Sun 03:30
+depends_on: []
+handler: job.pj_07
+calendar: bank
+notes: ''

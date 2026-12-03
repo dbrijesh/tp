@@ -1,0 +1,28 @@
+# Seed flags (SAM-279). Active config-core versions of kind `flag` are laid over these. Every flag has an owner and an expiry date.
+flags:
+  - key: new_cash_studio_layout
+    description: Show the new layout on the Cash Flow Studio.
+    owner: Product, Treasury
+    type: boolean
+    default: false
+    expires_on: "2027-06-30"
+    rules: []
+    stages:
+      - {name: Pilot group, when: {pilot: [early_access]}, hold_hours: 24}
+      - {name: 10% of mid-market, when: {segment: [mid_market]}, percent: 10, hold_hours: 48}
+      - {name: 50% of everyone, percent: 50, hold_hours: 48}
+    health: {measure: failed_signins_1h, threshold: 25}
+  - key: instant_payments_banner
+    description: Show the instant payments banner in the payment screens.
+    owner: Product, Payments
+    type: boolean
+    default: true
+    expires_on: "2027-03-31"
+    rules: []
+  - key: legacy_report_builder
+    description: Keep the old report builder reachable while clients move across.
+    owner: Product, Reporting
+    type: boolean
+    default: true
+    expires_on: "2026-11-15"
+    rules: []

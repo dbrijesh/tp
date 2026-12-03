@@ -1,0 +1,10 @@
+# SAM-142: the onboarding pipeline. `owner` says who works the stage; `applicant_text` is what the applicant sees (SAM-151). Internal notes and risk reasons are never shown to the applicant.
+stages:
+  - {id: application,  label: Application,             owner: applicant, applicant_text: "We are reviewing your application.", waivable: false}
+  - {id: identity_kyb, label: Identity and KYB,        owner: compliance, applicant_text: "We are checking your business details. We may contact you if we need more information.", waivable: false}
+  - {id: documents,    label: Documents,               owner: applicant, applicant_text: "We need your documents. Upload each item on the checklist.", waivable: true}
+  - {id: products,     label: Products and class of service, owner: rm, applicant_text: "We are setting up the products you asked for.", waivable: true}
+  - {id: approval,     label: Credit and risk approval, owner: compliance, applicant_text: "Your application is with our approvals team.", waivable: false}
+  - {id: agreements,   label: Agreements and e-sign,   owner: applicant, applicant_text: "Please sign your agreements. We sent a link to each signer.", waivable: false}
+  - {id: setup,        label: Setup tasks,             owner: ops, applicant_text: "We are setting up your accounts and access.", waivable: true}
+  - {id: activation,   label: Activation,              owner: checker, applicant_text: "Almost there. A second person at the bank is giving final approval.", waivable: false}

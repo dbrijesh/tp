@@ -1,0 +1,16 @@
+key: approval.payee_bank_changed
+kind: approval
+name: Payees with new bank details need two approvers and a callback
+description: Any payment to a payee whose bank details changed in the last 7 days needs two approvers and a callback to the payee.
+body:
+  combine: strictest
+  rules:
+    - id: bank_changed_recently
+      priority: 90
+      when: {fact: payee_bank_changed_days, op: lte, value: 7}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}, {type: callback}], reason: "The payee's bank details changed in the last 7 days."}
+  default: {decision: allow}
+tests:
+  - {name: changed 2 days ago, given: {payee_bank_changed_days: 2}, expect: {decision: require_approval, matched_rule: bank_changed_recently, obligation_count: 2}}
+  - {name: changed 30 days ago, given: {payee_bank_changed_days: 30}, expect: {decision: allow}}
+  - {name: never changed, given: {payee_bank_changed_days: 9999}, expect: {decision: allow}}

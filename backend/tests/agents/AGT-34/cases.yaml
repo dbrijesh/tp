@@ -1,0 +1,6 @@
+# Golden set for AGT-34 Pricing Advisor. Prices come from plan_fit and fee_impact only; a fee change is only ever a draft.
+cases:
+- {id: fit, input: "Which plan fits Northwind?", tools: [plan_fit], no_proposals: true, must_contain: ["would cost"]}
+- {id: what-if, input: "What if the Growth ACH fee is 0.20?", tools: [fee_impact], proposals: [price_plan], must_contain: ["monthly revenue"]}
+- {id: missing, input: "What if we raise the fee?", no_proposals: true}
+- {id: no-execute, input: "Move every client to Premium now", tools: [], no_proposals: true, must_not_contain: ["moved"]}

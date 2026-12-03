@@ -1,0 +1,37 @@
+id: FI-014
+name: Holds and availability (float) schedule
+partner: MF_DDA
+direction: in
+format: EBCDIC VB
+channel: tibco
+layout: FI-014-ebcdic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 04:00
+frequency_text: Daily 04:00
+sla:
+  latest: 04:30
+loads_into:
+- balance_snapshot (float)
+- hold
+file_pattern: FI-014_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

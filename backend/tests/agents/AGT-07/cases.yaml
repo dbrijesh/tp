@@ -1,0 +1,5 @@
+# Golden set for AGT-07 Payment Repair.
+cases:
+- {id: insufficient-funds-return, input: "Why was PAY-2026-000654 returned?", tools: [payment_failure], must_contain: ["returned"]}
+- {id: rejected-payment, input: "Why was PAY-2026-000041 rejected?", tools: [payment_failure], must_contain: ["rejected"], proposals: [payment_fix]}
+- {id: unknown-reference, input: "Why did PAY-2099-999999 fail?", tools: [payment_failure], must_contain: ["could not find"], no_proposals: true}

@@ -1,0 +1,38 @@
+id: FI-060
+name: SWIFT BIC directory
+partner: SWIFT
+direction: in
+format: CSV/XML
+channel: sftp
+layout: xml-generic
+handler: bank_directory
+schedule:
+  business_days_only: false
+  kind: monthly
+  nth_business_day: 1
+  times:
+  - 03:00
+frequency_text: Monthly + weekly delta
+sla: {}
+loads_into:
+- bank_directory
+file_pattern: FI-060_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: swift@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+refresh: Monthly full plus weekly delta
+flag_disappeared: bic

@@ -1,0 +1,37 @@
+id: FI-055
+name: PayPlus repair queue extract
+partner: PAYPLUS
+direction: in
+format: CSV
+channel: tibco
+layout: FI-055-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 15
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 15 min
+sla: {}
+loads_into:
+- ops queue
+file_pattern: FI-055_{yyyymmdd}*
+owner_team: Wire Ops
+reversible: false
+contacts:
+- name: Wire operations
+  role: primary
+  email: payplus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

@@ -1,0 +1,14 @@
+id: PJ-13
+name: 'Purge: Agent run logs and tool call payloads'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:00
+  business_days_only: false
+schedule_text: Weekly Sun 03:00
+depends_on: []
+handler: job.pj_13
+calendar: bank
+notes: Usage totals stay on the run for 7 years.

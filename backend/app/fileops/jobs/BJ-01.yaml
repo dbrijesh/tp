@@ -1,0 +1,14 @@
+id: BJ-01
+name: End-of-day close (roll business date, prior-day snapshot)
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - '20:00'
+schedule_text: Business days 20:00
+depends_on:
+- FI-002
+- FI-004
+- FI-006
+handler: job.bj_01
+calendar: bank

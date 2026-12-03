@@ -1,0 +1,111 @@
+# Cash projection models (SPEC_CASH_PROJECTION section 9). Reports read the latest refresh only (is_current); amounts come from the cash engine.
+models:
+  - id: cash_projection
+    label: Cash projection (latest refresh)
+    table: CashProjection
+    scope: {company: company_id}
+    date: period_start
+    fixed: {is_current: true, grain: week}
+    dimensions:
+      week: {column: period_start, label: Week starting}
+      scope_type: {column: scope_type, label: Level}
+      scope: {column: scope_id, label: Entity or currency}
+      currency: {column: currency, label: Currency}
+    measures:
+      expected: {agg: sum, column: expected, money: true, label: Expected balance, definition: Expected week-end balance from the cash engine.}
+      p10: {agg: sum, column: p10, money: true, label: Bad case (P10), definition: Week-end balance that nine in ten simulated futures stay above.}
+      p90: {agg: sum, column: p90, money: true, label: Good case (P90), definition: Week-end balance that one in ten simulated futures beat.}
+      lowest: {agg: min, column: expected, money: true, label: Lowest expected balance, definition: The lowest expected week-end balance in the window.}
+      breach_bps: {agg: max, column: breach_bps, label: Breach chance (basis points), definition: Chance of going below the buffer at some point in the week, in hundredths of a percent.}
+      shortfall: {agg: max, column: expected_shortfall, money: true, label: Expected shortfall, definition: Average shortfall below the buffer in the paths that breach.}
+      inflow: {agg: sum, column: inflow, money: true, label: Expected inflows, definition: Expected cash in during the week.}
+      outflow: {agg: sum, column: outflow, money: true, label: Expected outflows, definition: Expected cash out during the week.}
+    fields:
+      week: {column: period_start, label: Week starting}
+      scope_type: {column: scope_type, label: Level}
+      currency: {column: currency, label: Currency}
+      expected: {column: expected, label: Expected, money: true}
+      p10: {column: p10, label: P10, money: true}
+      p90: {column: p90, label: P90, money: true}
+      breach_bps: {column: breach_bps, label: Breach chance (bps)}
+  - id: cash_flows
+    label: Projected cash flows (latest refresh)
+    table: CashFlow
+    scope: {company: company_id}
+    date: date
+    fixed: {is_current: true}
+    dimensions:
+      category: {column: category, label: Category}
+      layer: {column: layer, label: Layer}
+      certainty: {column: certainty, label: Certainty}
+      entity: {column: entity_id, label: Entity}
+      currency: {column: currency, label: Currency}
+      source: {column: source_type, label: Source}
+      day: {column: date, label: Day}
+      week: {column: date, grain: week, label: Week starting}
+      month: {column: date, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Flows, definition: Number of projected flows.}
+      amount: {agg: sum, column: amount, money: true, label: Amount, definition: Sum of projected amounts in each flow's own currency (inflows positive).}
+      deferrable: {agg: count_where, column: deferrable, in: [true], label: Deferrable flows, definition: Flows marked as possible to defer.}
+    fields:
+      date: {column: date, label: Expected date}
+      label: {column: label, label: Item}
+      category: {column: category, label: Category}
+      layer: {column: layer, label: Layer}
+      certainty: {column: certainty, label: Certainty}
+      currency: {column: currency, label: Currency}
+      amount: {column: amount, label: Amount, money: true}
+      probability_bps: {column: probability_bps, label: Chance (bps)}
+  - id: cash_scenarios
+    label: Cash scenarios
+    table: CashScenario
+    scope: {company: company_id}
+    date: null
+    dimensions:
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Scenarios, definition: Number of scenarios.}
+    fields:
+      name: {column: name, label: Scenario}
+      status: {column: status, label: Status}
+      version: {column: version, label: Version}
+      description: {column: description, label: Description}
+  - id: cash_opt_runs
+    label: Optimiser proposals and decisions
+    table: CashOptRun
+    scope: {company: company_id}
+    date: created_at
+    dimensions:
+      status: {column: status, label: Decision}
+      method: {column: method, label: Method}
+      verified: {column: verified, label: Verified by simulation}
+      day: {column: created_at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Runs, definition: Number of optimiser runs.}
+      cost: {agg: sum, column: cost, money: true, label: Cost of actions, definition: Total estimated cost of the proposed actions.}
+    fields:
+      created_at: {column: created_at, label: When}
+      status: {column: status, label: Decision}
+      cost: {column: cost, label: Cost, money: true}
+      verified: {column: verified, label: Verified}
+      method: {column: method, label: Method}
+  - id: cash_accuracy
+    label: Forecast accuracy (backtests)
+    table: CashAccuracy
+    scope: {company: company_id}
+    date: as_of
+    dimensions:
+      horizon: {column: horizon, label: Horizon}
+      month: {column: as_of, grain: month, label: Month}
+    measures:
+      count: {agg: count, label: Scored forecasts, definition: Number of matured forecasts scored.}
+      wape_bps: {agg: avg, column: wape_bps, label: Average error (bps), definition: Weighted absolute percentage error on net flow, in hundredths of a percent.}
+      coverage_bps: {agg: avg, column: coverage_bps, label: Inside the range (bps), definition: Share of actual week-end balances inside the P10–P90 range, in hundredths of a percent.}
+      bias: {agg: avg, column: bias, money: true, label: Average bias, definition: Forecast minus actual at the end of the horizon (positive means too high).}
+    fields:
+      as_of: {column: as_of, label: Forecast date}
+      horizon: {column: horizon, label: Horizon}
+      wape_bps: {column: wape_bps, label: Error (bps)}
+      coverage_bps: {column: coverage_bps, label: Inside range (bps)}
+      bias: {column: bias, label: Bias, money: true}

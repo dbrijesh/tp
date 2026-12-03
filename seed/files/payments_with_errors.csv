@@ -1,0 +1,11 @@
+name,amount,currency,account_number,routing_number,bank_name,remittance,type
+Delta Freight Services,3292.00,USD,1299666672,052804416,Summit Bank & Trust of Dayton,Invoice 3648,business
+Evergreen Energy Co,3763.00,USD,3523374773,099704359,Meridian National Bank of Salem,Invoice 4334,business
+Granite Peak Construction,2822.00,USD,8102579959,079563413,Liberty Federal Credit Union of Dayton,Invoice 2352,business
+Ironclad Security Services,4292.00,USD,150136151,047466791,Union Trust Company of Dayton,Invoice 2000,business
+Keystone Chemicals,7375.00,USD,332943847,100054639,Prairie National Bank of Newport,Invoice 8232,business
+Nimbus Cloud Hosting,8729.00,USD,1783385154,032913916,Harbor Federal Credit Union of Georgetown,Invoice 6889,business
+Bad Amount LLC,12x.00,USD,123456789,021000021,Demo,test,business
+Missing Routing Inc,500.00,USD,99887766,,Some Bank,test,business
+Bad Check Digit Co,700.00,USD,5544332211,021000022,Some Bank,test,business
+,300.00,USD,111,021000021,,no name,business

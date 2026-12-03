@@ -1,0 +1,14 @@
+id: PJ-04
+name: 'Purge: Notification delivery log and dev outbox'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:15
+  business_days_only: false
+schedule_text: Weekly Sun 03:15
+depends_on: []
+handler: job.pj_04
+calendar: bank
+notes: The dev outbox is kept 30 days (retention.pj_04_outbox_days).

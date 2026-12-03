@@ -1,0 +1,37 @@
+id: FI-023
+name: CDA second presentment
+partner: MF_DDA
+direction: in
+format: BAI2
+channel: tibco
+layout: bai2
+handler: bai2_balances
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - '10:30'
+frequency_text: Business days 10:30
+sla:
+  latest: '11:00'
+loads_into:
+- balance_snapshot (CDA)
+- transaction
+file_pattern: FI-023_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: true
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

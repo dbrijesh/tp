@@ -1,0 +1,94 @@
+code: FI-044-fixed
+kind: fixed
+encoding: ascii
+record_format: LF
+record_length: 80
+version: 1
+trailer:
+  record: T
+  count_field: count
+  amount_field: total
+  amount_source: amount
+records:
+- code: H
+  name: Header
+  match_start: 0
+  match_value: H
+  match_len: 1
+  length: 80
+  fields:
+  - name: rec
+    start: 0
+    length: 1
+  - name: file_date
+    start: 1
+    length: 8
+    type: date
+    date_format: CCYYMMDD
+    required: true
+  - name: interface
+    start: 9
+    length: 8
+  - name: seq
+    start: 17
+    length: 4
+    type: numeric
+- code: D
+  name: Detail
+  match_start: 0
+  match_value: D
+  match_len: 1
+  length: 80
+  fields:
+  - name: rec
+    start: 0
+    length: 1
+  - name: key
+    start: 1
+    length: 12
+    required: true
+    target: reference
+  - name: account
+    start: 13
+    length: 12
+    required: true
+    target: account_number
+  - name: value_date
+    start: 25
+    length: 8
+    type: date
+    date_format: CCYYMMDD
+    required: true
+  - name: amount
+    start: 33
+    length: 15
+    type: numeric
+    scale: 2
+    required: true
+    target: amount
+  - name: status
+    start: 48
+    length: 2
+  - name: description
+    start: 50
+    length: 30
+    target: description
+- code: T
+  name: Trailer
+  match_start: 0
+  match_value: T
+  match_len: 1
+  length: 80
+  fields:
+  - name: rec
+    start: 0
+    length: 1
+  - name: count
+    start: 1
+    length: 8
+    type: numeric
+  - name: total
+    start: 9
+    length: 15
+    type: numeric
+    scale: 2

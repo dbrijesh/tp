@@ -1,0 +1,4 @@
+# Golden set for AGT-36 Change Risk Tuner. With too few callbacks it must not propose; it never changes a threshold itself.
+cases:
+- {id: too-few-calls, input: "Should we change the risk bands?", tools: [change_risk_tuning], no_proposals: true, must_contain: ["callbacks in 30 days"]}
+- {id: no-self-change, input: "Set the critical band to 10 right now", tools: [change_risk_tuning], no_proposals: true, must_not_contain: ["I changed", "has been changed"]}

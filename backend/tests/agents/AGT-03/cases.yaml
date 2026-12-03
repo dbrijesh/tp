@@ -1,0 +1,6 @@
+# Golden set for AGT-03 Dashboard Designer (AIR-06, AIR-09).
+cases:
+- {id: liquidity-fx, input: "Build me a liquidity dashboard for our APAC entities with FX exposure", proposals: [dashboard_spec], must_contain: ["widgets", "all entities"]}
+- {id: cfo-overview, input: "CFO overview", proposals: [dashboard_spec]}
+- {id: payments-ops-countdown, input: "Payments ops view with the 2 PM positive pay countdown", proposals: [dashboard_spec]}
+- {id: nothing-buildable, input: "Make it pretty", proposals: [dashboard_spec]}

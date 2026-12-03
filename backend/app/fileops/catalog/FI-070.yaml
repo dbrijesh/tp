@@ -1,0 +1,37 @@
+id: FI-070
+name: ARPS paid items
+partner: ARPS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-070-fixed
+handler: arps_paid
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - 06:30
+frequency_text: Business days 06:30
+sla:
+  latest: 07:00
+loads_into:
+- check status
+- presented_item
+file_pattern: FI-070_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: true
+contacts:
+- name: Positive pay operations
+  role: primary
+  email: arps@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

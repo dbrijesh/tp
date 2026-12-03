@@ -1,0 +1,42 @@
+id: FI-140
+name: State of user extract (full snapshot)
+partner: IAM_SECURITY
+direction: out
+format: CSV or fixed width
+channel: tibco
+layout: FI-140-fixed
+handler: user_state_out
+host_file_name: USERSTATE
+host_file_configurable: true
+schedule:
+  kind: daily
+  times:
+  - 02:00
+  business_days_only: false
+frequency_text: Daily 02:00
+sla: {}
+loads_into:
+- user
+- grant
+- mfa_factor
+- session
+- login_event
+file_pattern: USERSTATE_{yyyymmdd}*
+owner_team: Security Ops
+reversible: false
+contacts:
+- name: Security Ops
+  role: primary
+  email: iam_security@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

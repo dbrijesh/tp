@@ -1,0 +1,29 @@
+key: session.risk_actions
+kind: session
+name: What a risky session may do
+description: The action taken when a session signal or its risk score crosses a line.
+body:
+  combine: strictest
+  rules:
+    - id: impossible_travel
+      priority: 100
+      when: {fact: signal, op: eq, value: impossible_travel}
+      then: {decision: deny, obligations: [{type: terminate_session}, {type: lock_user}, {type: notify_security}], reason: "Two sign-ins too far apart to be the same person."}
+    - id: remote_access_during_approval
+      priority: 90
+      when: {all: [{fact: signal, op: eq, value: remote_access_tool}, {fact: action, op: in, value: [approve_payment, release_payment]}]}
+      then: {decision: step_up, obligations: [{type: step_up, method: passkey}, {type: block_release_until_step_up}], reason: "A remote access tool is running during an approval."}
+    - id: critical_risk
+      priority: 80
+      when: {fact: session_risk, op: gte, value: 85}
+      then: {decision: hold, obligations: [{type: restrict_session}], reason: "Session risk is critical."}
+    - id: high_risk_sensitive
+      priority: 70
+      when: {all: [{fact: session_risk, op: gte, value: 60}, {fact: sensitive, op: eq, value: true}]}
+      then: {decision: step_up, obligations: [{type: step_up, method: any}], reason: "High session risk on a sensitive action."}
+  default: {decision: allow}
+tests:
+  - {name: impossible travel ends the session, given: {signal: impossible_travel, session_risk: 20}, expect: {decision: deny, matched_rule: impossible_travel, obligation_count: 3}}
+  - {name: remote tool while approving needs step up, given: {signal: remote_access_tool, action: approve_payment}, expect: {decision: step_up, matched_rule: remote_access_during_approval}}
+  - {name: remote tool while browsing is fine, given: {signal: remote_access_tool, action: view_balance, session_risk: 10}, expect: {decision: allow}}
+  - {name: critical risk holds the session, given: {session_risk: 90, sensitive: false}, expect: {decision: hold, matched_rule: critical_risk}}

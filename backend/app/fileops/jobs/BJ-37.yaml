@@ -1,0 +1,11 @@
+id: BJ-37
+name: Hierarchy dormancy sweep
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "02:30"
+schedule_text: Daily 02:30
+depends_on: []
+handler: bankadmin.bj_37
+calendar: bank

@@ -1,0 +1,37 @@
+# Seed price lists (SAM-266..270). A plan is a bundle of products plus a monthly fee and usage fees. Editing one is a config-core version (maker, checker, effective date).
+# Models: per_unit (rate x units after `included`), tiered (each band charged at its own rate), volume (the band the total falls in sets one rate for every unit).
+# Amounts are decimal strings. Metrics: payments_ach, payments_wire, payments_book, payments_instant, payments_check, active_users.
+plans:
+  - key: essentials
+    name: Essentials
+    rank: 1
+    monthly_fee: "150.00"
+    currency: USD
+    products: [IR, XFER, ALERT, STOP, CHKPP]
+    fees:
+      - {metric: payments_ach, model: per_unit, rate: "0.35", included: 50}
+      - {metric: payments_wire, model: per_unit, rate: "18.00", included: 0}
+      - {metric: payments_book, model: per_unit, rate: "0.00", included: 0}
+      - {metric: active_users, model: per_unit, rate: "12.00", included: 5}
+  - key: growth
+    name: Growth
+    rank: 2
+    monthly_fee: "600.00"
+    currency: USD
+    products: [IR, XFER, ALERT, STOP, CHKPP, ACHO, ACHPP, WIRED, RPT]
+    fees:
+      - {metric: payments_ach, model: tiered, bands: [{up_to: 500, rate: "0.25"}, {up_to: 5000, rate: "0.18"}, {up_to: null, rate: "0.12"}], included: 100}
+      - {metric: payments_wire, model: per_unit, rate: "14.00", included: 10}
+      - {metric: payments_instant, model: per_unit, rate: "0.60", included: 0}
+      - {metric: active_users, model: per_unit, rate: "9.00", included: 15}
+  - key: premium
+    name: Premium
+    rank: 3
+    monthly_fee: "1800.00"
+    currency: USD
+    products: [IR, XFER, ALERT, STOP, CHKPP, ACHO, ACHPP, WIRED, WIREI, INST, SWP, RPT, SPECRPT, H2H, API]
+    fees:
+      - {metric: payments_ach, model: volume, bands: [{up_to: 2000, rate: "0.10"}, {up_to: 20000, rate: "0.07"}, {up_to: null, rate: "0.05"}], included: 500}
+      - {metric: payments_wire, model: per_unit, rate: "9.00", included: 50}
+      - {metric: payments_instant, model: per_unit, rate: "0.35", included: 200}
+      - {metric: active_users, model: per_unit, rate: "0.00", included: 100000}

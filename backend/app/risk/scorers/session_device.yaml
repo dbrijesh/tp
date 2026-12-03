@@ -1,0 +1,12 @@
+scorer: session_device
+version: 1
+purpose: Scores the device a session runs on, from the device intelligence provider and our own detection (SAM-166, 169).
+bands: {medium: 25, high: 50, critical: 75}
+features:
+  - {id: emulator, label: "The device is an emulator", when: {fact: emulator, op: eq, value: true}, weight: 40}
+  - {id: rooted, label: "The device is rooted or jailbroken", when: {fact: rooted_jailbroken, op: eq, value: true}, weight: 30}
+  - {id: automation, label: "An automation framework is driving the browser", when: {fact: automation_framework, op: eq, value: true}, weight: 40}
+  - {id: remote_tool, label: "A remote access tool is active", when: {fact: remote_access_tool, op: eq, value: true}, weight: 25}
+  - {id: vpn, label: "The session comes through a VPN or proxy", when: {fact: vpn_proxy, op: eq, value: true}, weight: 10}
+  - {id: new_device, label: "A device this user has not used before", when: {fact: new_device, op: eq, value: true}, weight: 15}
+  - {id: hijack, label: "The session moved to another device", when: {fact: hijack, op: eq, value: true}, weight: 50}

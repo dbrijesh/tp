@@ -1,0 +1,6 @@
+# ENT-31: which company countries belong to which staff region. Data, not code.
+regions:
+  NA: [US, CA, MX]
+  EMEA: [GB, DE, FR, NL, IE, ES, IT, CH, AE, ZA]
+  APAC: [IN, JP, AU, SG, HK, CN, KR]
+  LATAM: [BR, AR, CL, CO]

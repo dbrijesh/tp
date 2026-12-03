@@ -1,0 +1,8 @@
+id: RB-04
+name: Reject rate spike
+trigger: {kind: anomaly, measure: reject_rate}
+steps:
+  - {type: notify,        risk: low,    auto: true,  text: "Tell the payments operations team.", params: {to: ops_team}}
+  - {type: hold,          risk: medium, auto: false, text: "Hold new items for this hop until the cause is found.", params: {scope: hop}}
+  - {type: notify,        risk: medium, auto: false, text: "Tell the partner.", params: {to: partner}}
+  - {type: release,       risk: medium, auto: false, text: "Release the hold when rejects return to normal.", params: {scope: hop}}

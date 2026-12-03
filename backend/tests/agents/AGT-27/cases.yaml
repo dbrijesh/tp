@@ -1,0 +1,5 @@
+# Golden set for AGT-27 Transaction Code Mapper.
+cases:
+- {id: payroll-code, input: "Map the new host codes", context: {codes: [{code: "H901", descriptions: ["PAYROLL JOHNSON LTD", "SALARY NOV"], rails: ["ach_credit"], n: 40}]}, tools: [unmapped_codes], proposals: [txn_code_mapping], must_contain: ["Payroll credit"]}
+- {id: mixed-use-code, input: "Map the new host codes", context: {codes: [{code: "H902", descriptions: ["WIRE FEE", "INCOMING WIRE ACME"], rails: ["wire_domestic"], n: 12}]}, tools: [unmapped_codes], must_contain: ["mixed use"]}
+- {id: unknown-code, input: "Map the new host codes", context: {codes: [{code: "H903", descriptions: ["XYZZY"], rails: [], n: 2}]}, must_contain: ["no suggestion"], no_proposals: true}

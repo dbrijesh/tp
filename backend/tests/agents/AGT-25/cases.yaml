@@ -1,0 +1,3 @@
+# Golden set for AGT-25 Exam Evidence Pack.
+cases:
+- {id: last-90-days, input: "Build the evidence pack for the last 90 days", tools: [evidence_pack], must_contain: ["Evidence for"]}

@@ -1,0 +1,12 @@
+id: BJ-04
+name: Sweep execution
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '19:00'
+schedule_text: EOD 19:00
+depends_on:
+- FI-021
+handler: job.bj_04
+calendar: bank

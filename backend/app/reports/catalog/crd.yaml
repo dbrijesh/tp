@@ -1,0 +1,112 @@
+reports:
+- id: R-CRD-01
+  name: Card spend by employee / merchant category
+  category: Cards
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Card spend by employee / merchant category
+  status: ok
+  data_source: card_transactions
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id002
+      - mcc
+      measures: &id001
+      - count
+      - amount
+      - declined
+    detail:
+      fields: &id003
+      - at
+      - merchant
+      - mcc
+      - amount
+      - status
+      - flagged
+    trend:
+      group_by:
+      - month
+      measures:
+      - amount
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-CRD-02
+  name: Card declines
+  category: Cards
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Card declines
+  status: ok
+  data_source: card_transactions
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id003
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    status: declined
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-CRD-03
+  name: Virtual card usage
+  category: Cards
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Virtual card usage
+  status: no_source
+  data_source: null
+  note: Virtual card usage is not separated in this demo.
+  variants:
+    summary: &id004 {}
+    detail: *id004
+  parameters:
+  - date_range

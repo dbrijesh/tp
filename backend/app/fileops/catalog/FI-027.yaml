@@ -1,0 +1,37 @@
+id: FI-027
+name: Correspondent prior-day statements
+partner: EXTERNAL_BANKS
+direction: in
+format: MT940
+channel: sftp
+layout: swift-mt
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 06:00
+frequency_text: Daily 06:00
+sla:
+  latest: 06:30
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-027_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: external_banks@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

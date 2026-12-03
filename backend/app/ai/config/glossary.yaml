@@ -1,0 +1,83 @@
+# Business terms the agents see matches for (SQ-03). Each term points at a model and a measure or dimension, with optional filters.
+# Every measure and dimension label in the semantic layer is added automatically on top of these.
+terms:
+  - {term: cash, aliases: [cash position, liquidity, how much cash, money we have], model: balances, measure: available}
+  - {term: available balance, aliases: [available cash, usable cash], model: balances, measure: available}
+  - {term: ledger balance, aliases: [book balance], model: balances, measure: ledger}
+  - {term: target balance, aliases: [target, targets, min balance], model: balances, measure: target}
+  - {term: below target, aliases: [under target, short of target, shortfall, under-funded], model: balances, measure: available, note: "compare with target using the target_check analysis, by account"}
+  - {term: overdrawn, aliases: [negative balance, below zero], model: balances, measure: negative_accounts}
+  - {term: float, aliases: [uncollected funds], model: balances, measure: total_float}
+  - {term: holds, aliases: [held funds], model: balances, measure: holds}
+  - {term: cash trend, aliases: [balance trend, cash over time, balance history], model: balance_history, measure: balance}
+  - {term: lowest balance, aliases: [minimum balance, low point], model: balance_history, measure: lowest}
+  - {term: outflows, aliases: [money out, spend, debits out], model: transactions, measure: debits}
+  - {term: inflows, aliases: [money in, receipts, collections, credits in], model: transactions, measure: credits}
+  - {term: transactions, aliases: [activity, postings], model: transactions, measure: count}
+  - {term: returns, aliases: [returned items, returned transactions], model: transactions, measure: returned}
+  - {term: return rate, aliases: [ach return rate, returns percent], model: transactions, measure: return_rate}
+  - {term: wires out, aliases: [wire payments, outgoing wires, wires], model: payments, measure: amount, filters: [{dimension: rail, op: in, values: [wire_domestic, wire_intl]}]}
+  - {term: international wires, aliases: [cross-border wires, intl wires, foreign wires], model: payments, measure: amount, filters: [{dimension: rail, op: in, values: [wire_intl]}]}
+  - {term: domestic wires, aliases: [us wires], model: payments, measure: amount, filters: [{dimension: rail, op: in, values: [wire_domestic]}]}
+  - {term: ach payments, aliases: [ach, ach credits, ach debits, direct debits], model: payments, measure: amount, filters: [{dimension: rail, op: in, values: [ach_credit, ach_debit]}]}
+  - {term: payroll, aliases: [salary payments], model: payments, measure: amount, filters: [{dimension: payment_type, op: contains, values: [payroll]}]}
+  - {term: instant payments, aliases: [rtp, fednow, real time payments], model: payments, measure: amount, filters: [{dimension: rail, op: in, values: [instant]}]}
+  - {term: payments, aliases: [payment volume, payments made], model: payments, measure: amount}
+  - {term: payment count, aliases: [number of payments, how many payments], model: payments, measure: count}
+  - {term: failed payments, aliases: [payment failures, rejected payments], model: payments, measure: failed}
+  - {term: failure rate, aliases: [payment failure rate, stp failure], model: payments, measure: failure_rate}
+  - {term: pending payments, aliases: [payments waiting, in flight, payments in flight], model: payments, measure: pending}
+  - {term: payees, aliases: [vendors, suppliers, beneficiaries, counterparties, recipients], model: payments, dimension: recipient}
+  - {term: top payees, aliases: [biggest vendors, largest recipients, top counterparties], model: payments, measure: amount, dimension: recipient}
+  - {term: transfers, aliases: [internal transfers, book transfers], model: transfers, measure: amount}
+  - {term: exceptions, aliases: [positive pay exceptions, check exceptions, open exceptions], model: positive_pay, measure: open}
+  - {term: exceptions due today, aliases: [exceptions today, decisions due, pospay due], model: positive_pay, measure: open, filters: [{dimension: status, op: eq, values: [open]}], note: "time range: today"}
+  - {term: default decisions, aliases: [defaulted exceptions], model: positive_pay, measure: defaulted}
+  - {term: exception rate, aliases: [pospay return rate], model: positive_pay, measure: return_rate}
+  - {term: ach rules, aliases: [ach filters, ach blocks, authorization rules], model: ach_rules, measure: count}
+  - {term: issued checks, aliases: [check issues, checks issued], model: check_issues, measure: amount}
+  - {term: outstanding checks, aliases: [uncleared checks], model: check_issues, measure: outstanding}
+  - {term: stale checks, aliases: [old checks], model: check_issues, measure: count, filters: [{dimension: stale, op: eq, values: [true]}]}
+  - {term: presented checks, aliases: [checks presented, cda presentment], model: presented, measure: amount}
+  - {term: stop payments, aliases: [stops], model: stops, measure: count}
+  - {term: forecast, aliases: [cash forecast, projected cash, expected cash], model: forecast, measure: amount}
+  - {term: sweeps, aliases: [concentration sweeps, zba sweeps], model: sweeps, measure: amount}
+  - {term: lockbox, aliases: [receivables, remittances], model: lockbox, measure: amount}
+  - {term: virtual accounts, aliases: [va balances], model: virtual_accounts, measure: balance}
+  - {term: loans, aliases: [credit, debt, borrowings], model: loans, measure: principal}
+  - {term: available credit, aliases: [headroom, undrawn credit], model: loans, measure: available_credit}
+  - {term: card spend, aliases: [corporate cards, purchasing cards], model: card_transactions, measure: amount}
+  - {term: declined cards, aliases: [card declines], model: card_transactions, measure: declined}
+  - {term: approvals, aliases: [pending approvals, items waiting for approval], model: approvals, measure: pending}
+  - {term: files, aliases: [file transfers, bank files], model: files, measure: count}
+  - {term: file rejects, aliases: [rejected files, reject rate], model: files, measure: reject_rate}
+  - {term: logins, aliases: [sign-ins, sign ins], model: logins, measure: count}
+  - {term: failed logins, aliases: [failed sign-ins], model: logins, measure: failed}
+  - {term: users, aliases: [people, staff], model: users, measure: count}
+  - {term: audit events, aliases: [audit log, activity log], model: audit, measure: count}
+  - {term: apac, aliases: [asia pacific, asia], model: balances, dimension: region, filters: [{dimension: region, op: in, values: [APAC]}]}
+  - {term: emea, aliases: [europe, europe middle east africa], model: balances, dimension: region, filters: [{dimension: region, op: in, values: [EMEA]}]}
+  - {term: americas, aliases: [north america, latin america, us and canada], model: balances, dimension: region, filters: [{dimension: region, op: in, values: [Americas]}]}
+  - {term: region, aliases: [by region, geography], model: balances, dimension: region}
+  - {term: entity, aliases: [legal entity, entities, subsidiaries, company codes], model: balances, dimension: entity}
+  - {term: rail, aliases: [payment type, payment method, channel], model: payments, dimension: rail}
+  - {term: currency, aliases: [currencies, fx exposure, foreign exchange exposure, exposure], model: balances, dimension: currency}
+  - {term: bank, aliases: [banks, bank relationships], model: balances, dimension: bank}
+  - {term: sec code, aliases: [nacha code, ach type], model: transactions, dimension: sec_code}
+  - {term: status, aliases: [state, stage], model: payments, dimension: status}
+  - {term: daily, aliases: [per day, by day, each day], dimension: day}
+  - {term: weekly, aliases: [per week, by week, each week], dimension: week}
+  - {term: monthly, aliases: [per month, by month, each month], dimension: month}
+  - {term: quarterly, aliases: [per quarter, by quarter], dimension: quarter}
+presets:
+  today: [today, right now, this morning]
+  yesterday: [yesterday]
+  last_7_days: [last 7 days, past week, last week, this week]
+  last_30_days: [last 30 days, past month, last thirty days]
+  last_90_days: [last 90 days, last quarter, past three months]
+  this_month: [this month, month to date, mtd]
+  last_month: [last month, previous month]
+  this_quarter: [this quarter, quarter to date]
+  last_quarter: [last quarter, previous quarter]
+  ytd: [this year, year to date, ytd]
+  last_year: [last year, previous year]

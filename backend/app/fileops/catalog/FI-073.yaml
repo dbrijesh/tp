@@ -1,0 +1,40 @@
+id: FI-073
+name: Issue corrections and voids
+partner: ARPS
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-073-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 30
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 30 min
+sla: {}
+loads_into:
+- check_issue
+file_pattern: FI-073_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: false
+contacts:
+- name: Positive pay operations
+  role: primary
+  email: arps@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

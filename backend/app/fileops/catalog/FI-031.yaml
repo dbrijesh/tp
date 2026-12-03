@@ -1,0 +1,37 @@
+id: FI-031
+name: External bank BAI2
+partner: EXTERNAL_BANKS
+direction: in
+format: BAI2
+channel: sftp
+layout: bai2
+handler: bai2_balances
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 06:30
+frequency_text: Daily 06:30
+sla:
+  latest: 07:00
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-031_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: external_banks@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: true
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

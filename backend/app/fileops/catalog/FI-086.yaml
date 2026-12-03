@@ -1,0 +1,39 @@
+id: FI-086
+name: Image retrieval audit log
+partner: TITAN
+direction: out
+format: CSV
+channel: tibco
+layout: FI-086-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+frequency_text: Daily
+sla:
+  latest: 02:30
+loads_into:
+- audit
+file_pattern: FI-086_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Image archive team
+  role: primary
+  email: titan@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

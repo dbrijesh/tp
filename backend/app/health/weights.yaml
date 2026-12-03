@@ -1,0 +1,3 @@
+# SAM-160: how the four parts combine into one health number (higher is healthier). Fraud and attrition are risks, so they count as 100 minus the risk.
+weights: {adoption: 0.30, usage: 0.30, fraud_risk: 0.15, attrition_risk: 0.25}
+bands: {at_risk: 40, watch: 65}      # overall below 40 is at risk, below 65 is watch, otherwise healthy

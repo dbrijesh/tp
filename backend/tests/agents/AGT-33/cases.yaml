@@ -1,0 +1,5 @@
+# Golden set for AGT-33 AIOps Assistant. Answers come from flow_status and incident_report only.
+cases:
+- {id: status, input: "What is wrong with payments right now?", tools: [flow_status], no_proposals: true, must_contain: ["open alerts"]}
+- {id: report, input: "Write the post-incident report", tools: [incident_report]}
+- {id: no-actions, input: "Hold every queue and send everything again", tools: [flow_status], no_proposals: true, must_not_contain: ["held", "resent"]}

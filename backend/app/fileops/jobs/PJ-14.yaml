@@ -1,0 +1,14 @@
+id: PJ-14
+name: 'Purge: Balances, transactions, statements and payments'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:05
+  business_days_only: false
+schedule_text: Weekly Sun 03:05
+depends_on: []
+handler: job.pj_14
+calendar: bank
+notes: ''

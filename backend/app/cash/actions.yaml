@@ -1,0 +1,9 @@
+# OPT-02: what the optimiser may propose, with its cost model. Payroll, taxes and debt service are never deferrable (enforced in code too).
+actions:
+  revolver_draw:      {label: Revolver draw,           cost: "interest at the facility rate for the days drawn", min_amount: "1000000", step: "1000000", notice_days: 1, allowed: true}
+  defer_payment:      {label: Defer a payment,         cost: "lost early-pay discount plus a relationship penalty", penalty_bps: 25, allowed: true}
+  sweep_entity:       {label: Sweep from another entity, cost: "none (intercompany)", allowed: true}
+  break_investment:   {label: Break or delay an investment, cost: "lost interest plus break fee", break_fee_bps: 10, allowed: true}
+  accelerate_receipts: {label: Accelerate receipts (early-pay discount or factoring), cost: "discount or factoring fee", fee_bps: 150, allowed: true}
+  delay_capex:        {label: Delay capex,             cost: "the penalty set on the plan item", allowed: true}
+never_defer: [payroll, payroll_taxes, corporate_tax, indirect_tax, debt_interest, debt_principal]

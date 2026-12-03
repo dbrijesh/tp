@@ -1,0 +1,707 @@
+# Semantic models for the bank admin reports (SPEC_BANK_ADMIN 3.2 and 3.4). All are bank-only: staff reports, scoped by staff_scope in the runner.
+models:
+  - id: client_health
+    label: Client health
+    table: ClientHealth
+    joins: {company: {table: Company, local: company_id}}
+    scope: {}
+    date: null
+    bank_only: true
+    dimensions:
+      company: {column: company_id, label: Company ID}
+      company_name: {column: company.name, label: Company}
+      segment: {column: company.segment, label: Segment}
+      as_of: {column: as_of, label: Day}
+    measures:
+      count: {agg: count, label: Scores, definition: Number of stored scores.}
+      overall: {agg: avg, column: overall, label: Average health, definition: Average overall health score, 0 to 100.}
+      attrition: {agg: avg, column: attrition_risk, label: Average attrition risk, definition: Average attrition risk, 0 to 100 (higher is worse).}
+    fields:
+      company_name: {column: company.name, label: Company}
+      as_of: {column: as_of, label: Day}
+      overall: {column: overall, label: Health}
+      adoption: {column: adoption, label: Adoption}
+      usage: {column: usage, label: Product use}
+      fraud_risk: {column: fraud_risk, label: Fraud risk}
+      attrition_risk: {column: attrition_risk, label: Attrition risk}
+  - id: nbp_suggestions
+    label: Next best product suggestions
+    table: NbpSuggestion
+    joins: {company: {table: Company, local: company_id}}
+    scope: {}
+    date: null
+    bank_only: true
+    dimensions:
+      product: {column: product_code, label: Product}
+      status: {column: status, label: Outcome}
+      segment: {column: company.segment, label: Segment}
+    measures:
+      count: {agg: count, label: Suggestions, definition: Number of suggestions made.}
+      accepted: {agg: count_where, column: status, in: [accepted, enrolled], label: Accepted, definition: Suggestions accepted or enrolled.}
+      dismissed: {agg: count_where, column: status, in: [dismissed], label: Dismissed, definition: Suggestions dismissed.}
+    fields:
+      company_name: {column: company.name, label: Company}
+      product_code: {column: product_code, label: Product}
+      status: {column: status, label: Outcome}
+      reason: {column: reason, label: Why suggested}
+      outcome: {column: outcome, label: Note}
+  - id: hierarchy_changes
+    label: Hierarchy changes
+    table: HierarchyChange
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Change}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Changes, definition: Number of hierarchy changes.}
+      done: {agg: count_where, column: status, in: [done], label: Completed, definition: Changes that ran and have a certificate.}
+    fields:
+      kind: {column: kind, label: Change}
+      status: {column: status, label: Status}
+      effective_on: {column: effective_on, label: Effective}
+      reason: {column: reason, label: Reason}
+      created_at: {column: created_at, label: Created}
+  - id: session_actions
+    label: Session actions
+    table: SessionAction
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      action: {column: action, label: Action}
+      trigger: {column: trigger, label: Cause}
+    measures:
+      count: {agg: count, label: Actions, definition: Number of actions taken on sessions.}
+    fields:
+      at: {column: at, label: When}
+      action: {column: action, label: Action}
+      trigger: {column: trigger, label: Cause}
+      notice: {column: notice, label: Told to the user}
+  - id: authenticators
+    label: Authenticators
+    table: Authenticator
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Kind}
+      platform: {column: platform, label: Platform}
+    measures:
+      count: {agg: count, label: Authenticators, definition: Passkeys and paired phones registered.}
+    fields:
+      created_at: {column: created_at, label: Registered}
+      kind: {column: kind, label: Kind}
+      platform: {column: platform, label: Platform}
+      label: {column: label, label: Name}
+      last_used_at: {column: last_used_at, label: Last used}
+      revoked_at: {column: revoked_at, label: Removed}
+  - id: recovery_attempts
+    label: Recovery attempts
+    table: RecoveryAttempt
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      status: {column: status, label: Outcome}
+    measures:
+      count: {agg: count, label: Attempts, definition: Self-service unlock and reset attempts.}
+    fields:
+      created_at: {column: created_at, label: Started}
+      status: {column: status, label: Outcome}
+      failure: {column: failure, label: Why it failed}
+      completed_at: {column: completed_at, label: Completed}
+  - id: access_flags
+    label: Access certification
+    table: AccessFlag
+    scope: {}
+    date: opened_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Finding}
+      status: {column: status, label: Decision}
+    measures:
+      count: {agg: count, label: Lines, definition: Access certification lines opened by the nightly scan.}
+    fields:
+      opened_at: {column: opened_at, label: Opened}
+      kind: {column: kind, label: Finding}
+      status: {column: status, label: Decision}
+      decided_at: {column: decided_at, label: Decided}
+  - id: elevations
+    label: Elevations
+    table: ElevationRequest
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      role: {column: role, label: Role}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Elevations, definition: Time-boxed elevated staff roles requested.}
+      minutes: {agg: sum, column: minutes, label: Minutes granted, definition: Total minutes of elevated access requested.}
+    fields:
+      created_at: {column: created_at, label: Requested}
+      role: {column: role, label: Role}
+      case_no: {column: case_no, label: Case}
+      minutes: {column: minutes, label: Minutes}
+      status: {column: status, label: Status}
+      reason: {column: reason, label: Reason}
+  - id: copilot_recommendations
+    label: Copilot recommendations
+    table: CopilotRecommendation
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      agent: {column: agent_code, label: Agent}
+      kind: {column: kind, label: Kind}
+      decision: {column: decision, label: Decision}
+    measures:
+      count: {agg: count, label: Recommendations, definition: Answers and plans the copilot gave.}
+    fields:
+      created_at: {column: created_at, label: When}
+      agent: {column: agent_code, label: Agent}
+      kind: {column: kind, label: Kind}
+      request: {column: request, label: Request}
+      decision: {column: decision, label: Decision}
+      outcome: {column: outcome, label: Outcome}
+  - id: calendar_change_log
+    label: Calendar and cut-off changes
+    table: CalendarChangeLog
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      type: {column: change_type, label: Type}
+      state: {column: state, label: State}
+    measures:
+      count: {agg: count, label: Changes, definition: Calendar and cut-off change versions.}
+      payments: {agg: sum, column: payments_moved, label: Payments moved, definition: Open payments whose date or cut-off the change moved.}
+      clients: {agg: sum, column: clients_affected, label: Clients affected, definition: Clients with at least one item the change moved.}
+    fields:
+      created_at: {column: created_at, label: Proposed}
+      key: {column: key, label: Change}
+      type: {column: change_type, label: Type}
+      title: {column: title, label: Title}
+      state: {column: state, label: State}
+      approved_by: {column: approved_by, label: Approved by}
+      effective_at: {column: effective_at, label: Effective}
+      payments_moved: {column: payments_moved, label: Payments moved}
+      recurring_moved: {column: recurring_moved, label: Recurring moved}
+      jobs_moved: {column: jobs_moved, label: Batch jobs moved}
+      clients_affected: {column: clients_affected, label: Clients affected}
+      notice_status: {column: notice_status, label: Notice}
+  - id: flow_events
+    label: Payment flow hops
+    table: FlowEvent
+    scope: {}
+    date: entered_at
+    bank_only: true
+    dimensions:
+      rail: {column: rail, label: Rail}
+      hop: {column: hop, label: Hop}
+      partner: {column: partner, label: Partner}
+      outcome: {column: outcome, label: Outcome}
+    measures:
+      count: {agg: count, label: Items, definition: Items that reached the hop.}
+      avg_latency: {agg: avg, column: latency_s, label: Average seconds at the hop, definition: Average time items spent at the hop before moving on.}
+      max_latency: {agg: max, column: latency_s, label: Longest seconds at the hop, definition: Longest time an item spent at the hop.}
+      rejected: {agg: count_where, column: outcome, in: [rejected], label: Rejected, definition: Items rejected at the hop.}
+      returned: {agg: count_where, column: outcome, in: [returned], label: Returned, definition: Items returned or recalled.}
+      in_flight: {agg: count_where, column: outcome, in: [in_flight], label: In flight, definition: Items still waiting at the hop.}
+    fields:
+      entered_at: {column: entered_at, label: Entered}
+      left_at: {column: left_at, label: Left}
+      rail: {column: rail, label: Rail}
+      hop: {column: hop, label: Hop}
+      partner: {column: partner, label: Partner}
+      outcome: {column: outcome, label: Outcome}
+      latency_s: {column: latency_s, label: Seconds at hop}
+  - id: aiops_alerts
+    label: Flow alerts and runbook outcomes
+    table: AiopsAlert
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Kind}
+      severity: {column: severity, label: Severity}
+      status: {column: status, label: Status}
+      rail: {column: rail, label: Rail}
+    measures:
+      count: {agg: count, label: Alerts, definition: Alerts the flow monitor raised.}
+      resolved: {agg: count_where, column: status, in: [resolved], label: Resolved, definition: Alerts that cleared.}
+    fields:
+      created_at: {column: created_at, label: Raised}
+      kind: {column: kind, label: Kind}
+      rail: {column: rail, label: Rail}
+      hop: {column: hop, label: Hop}
+      partner: {column: partner, label: Partner}
+      measure: {column: measure, label: Measure}
+      observed: {column: observed, label: Observed}
+      expected_high: {column: expected_high, label: Expected up to}
+      severity: {column: severity, label: Severity}
+      status: {column: status, label: Status}
+      message: {column: message, label: What happened}
+  - id: alert_events
+    label: Alerts sent
+    table: AlertEvent
+    scope: {}
+    date: first_at
+    bank_only: true
+    dimensions:
+      alert: {column: definition_key, label: Alert}
+      category: {column: category, label: Category}
+      severity: {column: severity, label: Severity}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Alerts, definition: Alerts created, after merging repeats.}
+      repeats: {agg: sum, column: count, label: Events behind them, definition: Events behind the alerts, including repeats merged into one.}
+      opt_outs: {agg: count_where, column: status, in: [opted_out], label: Opted out, definition: Alerts a user chose not to receive.}
+      held: {agg: count_where, column: status, in: [held], label: Held for quiet hours, definition: Alerts held until quiet hours end.}
+      digested: {agg: count_where, column: status, in: [digest, digested], label: In digests, definition: Alerts sent in a digest.}
+      mandatory: {agg: count_where, column: mandatory, in: [true], label: Mandatory, definition: Alerts the bank requires.}
+    fields:
+      first_at: {column: first_at, label: First seen}
+      last_at: {column: last_at, label: Last seen}
+      alert: {column: definition_key, label: Alert}
+      category: {column: category, label: Category}
+      severity: {column: severity, label: Severity}
+      title: {column: title, label: Message}
+      count: {column: count, label: Times}
+      status: {column: status, label: Status}
+  - id: alert_attempts
+    label: Alert delivery attempts
+    table: AlertAttempt
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      alert: {column: definition_key, label: Alert}
+      channel: {column: channel, label: Channel}
+      status: {column: status, label: Result}
+    measures:
+      count: {agg: count, label: Attempts, definition: Every try on every channel.}
+      delivered: {agg: count_where, column: status, in: [delivered], label: Delivered, definition: Tries that reached the user.}
+      failed: {agg: count_where, column: status, in: [failed], label: Failed, definition: Tries that failed for good.}
+      retries: {agg: count_where, column: status, in: [retry], label: Retried, definition: Tries scheduled to run again.}
+    fields:
+      at: {column: at, label: When}
+      alert: {column: definition_key, label: Alert}
+      channel: {column: channel, label: Channel}
+      attempt: {column: attempt, label: Try}
+      status: {column: status, label: Result}
+      error: {column: error, label: Why it failed}
+      fallback_of: {column: fallback_of, label: Instead of}
+  - id: usage_counters
+    label: Product usage
+    table: UsageCounter
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      metric: {column: metric, label: Metric}
+      period: {column: period, label: Month}
+    measures:
+      count: {agg: count, label: Counters, definition: Company and metric pairs counted.}
+      units: {agg: sum, column: qty, label: Units used, definition: Units used in the month.}
+    fields:
+      period: {column: period, label: Month}
+      metric: {column: metric, label: Metric}
+      qty: {column: qty, label: Units used}
+  - id: plan_changes
+    label: Plan changes
+    table: PlanChange
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      from_plan: {column: from_plan, label: From}
+      to_plan: {column: to_plan, label: To}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Changes, definition: Plan changes asked for.}
+      applied: {agg: count_where, column: status, in: [applied], label: Applied, definition: Changes that have started.}
+      scheduled: {agg: count_where, column: status, in: [scheduled], label: Scheduled, definition: Downgrades waiting for next month.}
+      cancelled: {agg: count_where, column: status, in: [cancelled], label: Cancelled, definition: Changes the company cancelled.}
+    fields:
+      created_at: {column: created_at, label: Asked on}
+      from_plan: {column: from_plan, label: From}
+      to_plan: {column: to_plan, label: To}
+      effective_date: {column: effective_date, label: Starts}
+      status: {column: status, label: Status}
+  - id: approval_decisions
+    label: Approval policy decisions
+    table: PolicyDecision
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      decision: {column: decision, label: Decision}
+      rule: {column: matched_rule, label: Rule}
+      subject: {column: subject_type, label: Subject}
+    measures:
+      count: {agg: count, label: Decisions, definition: Policy evaluations logged with their facts.}
+      approvals_asked: {agg: count_where, column: decision, in: [require_approval, step_up, hold], label: Asked for more, definition: Decisions that added approvers, a step-up or a hold.}
+      denied: {agg: count_where, column: decision, in: [deny], label: Denied, definition: Decisions that refused the action.}
+      allowed: {agg: count_where, column: decision, in: [allow], label: No extra requirement, definition: Decisions that added nothing.}
+    fields:
+      at: {column: at, label: When}
+      subject: {column: subject_type, label: Subject}
+      subject_id: {column: subject_id, label: Request}
+      policy_version: {column: policy_version, label: Version}
+      decision: {column: decision, label: Decision}
+      rule: {column: matched_rule, label: Rule}
+  - id: campaign_deliveries
+    label: Campaign touches
+    table: CampaignDelivery
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      channel: {column: channel, label: Channel}
+      purpose: {column: purpose, label: Purpose}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Touches, definition: Messages and impressions shown to users.}
+      sent: {agg: count_where, column: status, in: [sent], label: Delivered, definition: Touches that reached the user.}
+      skipped: {agg: count_where, column: status, in: [skipped], label: Skipped, definition: Touches skipped, for example no verified contact.}
+    fields:
+      created_at: {column: created_at, label: When}
+      channel: {column: channel, label: Channel}
+      purpose: {column: purpose, label: Purpose}
+      status: {column: status, label: Status}
+      note: {column: note, label: Note}
+  - id: campaign_events
+    label: Campaign responses
+    table: CampaignEvent
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Response}
+      channel: {column: channel, label: Channel}
+      segment: {column: segment, label: Segment}
+      screen: {column: screen_id, label: Screen}
+    measures:
+      count: {agg: count, label: Responses, definition: What users did with a campaign.}
+      impressions: {agg: count_where, column: kind, in: [impression], label: Impressions, definition: Times a banner or interstitial was shown.}
+      clicks: {agg: count_where, column: kind, in: [click], label: Clicks, definition: Times a user followed the call to action.}
+      dismissals: {agg: count_where, column: kind, in: [dismiss], label: Dismissals, definition: Times a user dismissed a banner.}
+      acknowledgements: {agg: count_where, column: kind, in: [ack], label: Acknowledgements, definition: Times a user acknowledged a notice.}
+      conversions: {agg: count_where, column: kind, in: [conversion], label: Conversions, definition: Users who reached the campaign goal inside its window.}
+    fields:
+      created_at: {column: created_at, label: When}
+      campaign_id: {column: campaign_id, label: Campaign}
+      kind: {column: kind, label: Response}
+      channel: {column: channel, label: Channel}
+      segment: {column: segment, label: Segment}
+      screen_id: {column: screen_id, label: Screen}
+  - id: sandbox_queries
+    label: Sandbox queries
+    table: SandboxQuery
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      status: {column: status, label: Result}
+      user: {column: user_id, label: User}
+      export: {column: export, label: Export}
+    measures:
+      count: {agg: count, label: Queries, definition: Queries run in the SQL sandbox, including refused ones.}
+      rows: {agg: sum, column: row_count, label: Rows returned, definition: Rows returned to the screen or an export.}
+      exports: {agg: count_where, column: export, in: [true], label: Exports, definition: Queries exported to a file.}
+      denied: {agg: count_where, column: status, in: [denied], label: Refused, definition: Queries refused because they read something not allowed.}
+      sensitive: {agg: count_where, column: sensitive, in: [true], label: Sensitive, definition: Queries that read accounts, payments or users.}
+    fields:
+      created_at: {column: created_at, label: When}
+      user_id: {column: user_id, label: User}
+      sql_text: {column: sql_text, label: Query}
+      sql_hash: {column: sql_hash, label: Hash}
+      row_count: {column: row_count, label: Rows}
+      duration_ms: {column: duration_ms, label: Milliseconds}
+      export: {column: export, label: Export}
+      reason: {column: reason, label: Reason}
+      status: {column: status, label: Result}
+  - id: payment_volumes
+    label: Payment volumes (bank)
+    table: Payment
+    scope: {}
+    bank_scope: company_id
+    joins: {company: {table: Company, local: company_id}}
+    date: value_date
+    bank_only: true
+    dimensions:
+      rail: {column: rail, label: Rail}
+      status: {column: status, label: Status}
+      currency: {column: currency, label: Currency}
+      entry_mode: {column: entry_mode, label: Entry mode}
+      day: {column: value_date, label: Value date}
+      month: {column: value_date, grain: month, label: Month}
+      company: {column: company.name, label: Client}
+      segment: {column: company.segment, label: Segment}
+    measures:
+      count: {agg: count, label: Payments, definition: Number of payments across the clients in your portfolio.}
+      base_amount: {agg: sum, column: base_amount, money: true, label: Value (USD), definition: Sum of payment amounts converted to the base currency.}
+      same_day: {agg: count_where, column: same_day_ach, in: [true], label: Same-day ACH, definition: ACH payments sent same day.}
+      same_day_share: {agg: ratio, numerator: same_day, denominator: count, label: Same-day share, definition: Same-day ACH payments divided by all payments.}
+      instant: {agg: count_where, column: rail, in: [instant], label: Instant, definition: Payments on instant rails.}
+      instant_share: {agg: ratio, numerator: instant, denominator: count, label: Instant share, definition: Instant payments divided by all payments.}
+    fields:
+      value_date: {column: value_date, label: Value date}
+      reference: {column: reference, label: Reference}
+      rail: {column: rail, label: Rail}
+      status: {column: status, label: Status}
+      currency: {column: currency, label: Currency}
+      amount: {column: amount, label: Amount, money: true}
+  - id: exceptions
+    label: Positive pay and ACH exceptions (bank)
+    table: PPException
+    scope: {}
+    bank_scope: company_id
+    joins: {company: {table: Company, local: company_id}}
+    date: exception_date
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Check or ACH}
+      status: {column: status, label: Status}
+      day: {column: exception_date, label: Day}
+      month: {column: exception_date, grain: month, label: Month}
+      company: {column: company.name, label: Client}
+    measures:
+      count: {agg: count, label: Exceptions, definition: Number of exceptions across your portfolio.}
+      open: {agg: count_where, column: status, in: [open], label: Open, definition: Exceptions waiting for a decision.}
+      returned: {agg: count_where, column: status, in: [returned], label: Returned, definition: Exceptions decided as return.}
+      paid: {agg: count_where, column: status, in: [paid], label: Paid, definition: Exceptions decided as pay.}
+      defaulted: {agg: count_where, column: status, in: [default_returned, default_paid], label: Decided by default, definition: Exceptions decided by the default decision at cut-off.}
+      default_rate: {agg: ratio, numerator: defaulted, denominator: count, label: Default rate, definition: Exceptions decided by default divided by all exceptions.}
+      return_rate: {agg: ratio, numerator: returned, denominator: count, label: Return rate, definition: Returned exceptions divided by all exceptions.}
+  - id: returns
+    label: Returns and failures (bank)
+    table: Payment
+    scope: {}
+    bank_scope: company_id
+    joins: {company: {table: Company, local: company_id}}
+    date: value_date
+    bank_only: true
+    dimensions:
+      rail: {column: rail, label: Rail}
+      status: {column: status, label: Status}
+      sec_code: {column: sec_code, label: SEC code}
+      reason: {column: status_reason, label: Reason}
+      company: {column: company.name, label: Client}
+      day: {column: value_date, label: Value date}
+    measures:
+      count: {agg: count, label: Payments, definition: Number of payments.}
+      failed: {agg: count_where, column: status, in: [REJECTED_BY_BANK, FORMAT_REJECTED, EXPIRED, REJECTED_BY_APPROVER, REVERSED], label: Failed or returned, definition: Payments the bank rejected, expired, rejected by an approver, or that came back.}
+      returned: {agg: count_where, column: status, in: [REVERSED], label: Returned, definition: Payments that were reversed after they were sent.}
+      failure_rate: {agg: ratio, numerator: failed, denominator: count, label: Failure rate, definition: Failed payments divided by all payments.}
+      return_rate: {agg: ratio, numerator: returned, denominator: count, label: Return rate, definition: Returned payments divided by all payments.}
+  - id: adoption
+    label: Portal adoption (bank)
+    table: User
+    scope: {}
+    bank_scope: company_id
+    fixed: {user_type: client}
+    joins: {company: {table: Company, local: company_id}}
+    date: last_login_at
+    bank_only: true
+    dimensions:
+      status: {column: status, label: Status}
+      company: {column: company.name, label: Client}
+      segment: {column: company.segment, label: Segment}
+      last_login: {column: last_login_at, grain: day, label: Last sign-in day}
+    measures:
+      count: {agg: count, label: Users, definition: Client users in your portfolio.}
+      never_logged_in: {agg: count_where, column: first_login_done, in: [false], label: Never signed in, definition: Users who have not completed a first sign-in.}
+  - id: sessions
+    label: Sign-ins (bank)
+    table: LoginEvent
+    scope: {}
+    bank_scope: company_id
+    date: at
+    bank_only: true
+    dimensions:
+      outcome: {column: outcome, label: Outcome}
+      new_device: {column: new_device, label: New device}
+      day: {column: at, grain: day, label: Day}
+    measures:
+      count: {agg: count, label: Sign-ins, definition: Number of sign-in attempts in your portfolio.}
+      failed: {agg: count_where, column: outcome, in: [failed, locked, bad_password, bad_mfa], label: Failed, definition: Sign-in attempts that did not succeed.}
+      new_devices: {agg: count_where, column: new_device, in: [true], label: New devices, definition: Sign-ins from a device not seen before.}
+  - id: flag_events
+    label: Flag changes
+    table: FlagEvent
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      flag: {column: key, label: Flag}
+      action: {column: action, label: Action}
+    measures:
+      count: {agg: count, label: Changes, definition: Kills, restores, stage moves and pauses of feature flags.}
+      kills: {agg: count_where, column: action, in: [kill], label: Kill switch uses, definition: Times a flag was turned off everywhere.}
+      auto_pauses: {agg: count_where, column: action, in: [auto_pause], label: Automatic pauses, definition: Rollouts paused because a health measure crossed its threshold.}
+    fields:
+      at: {column: at, label: When}
+      key: {column: key, label: Flag}
+      action: {column: action, label: Action}
+      reason: {column: reason, label: Reason}
+      actor_id: {column: actor_id, label: By}
+  - id: config_events
+    label: Rollbacks and promotions
+    table: ConfigEvent
+    scope: {}
+    date: at
+    bank_only: true
+    dimensions:
+      action: {column: action, label: Action}
+      kind: {column: kind, label: Kind}
+    measures:
+      count: {agg: count, label: Events, definition: Rollbacks, rollback requests, exports and imports.}
+      rollbacks: {agg: count_where, column: action, in: [rollback], label: Rollbacks, definition: Settings put back to an earlier version.}
+      imports: {agg: count_where, column: action, in: [import], label: Imports, definition: Change sets imported from another environment.}
+    fields:
+      at: {column: at, label: When}
+      action: {column: action, label: Action}
+      kind: {column: kind, label: Kind}
+      key: {column: key, label: Object}
+      env: {column: env, label: Environment}
+      items: {column: items, label: Items}
+      summary: {column: summary, label: Summary}
+      reason: {column: reason, label: Reason}
+      actor_id: {column: actor_id, label: By}
+  - id: retention_runs
+    label: Retention runs
+    table: RetentionRun
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      mode: {column: mode, label: Mode}
+      status: {column: status, label: Status}
+    measures:
+      count: {agg: count, label: Runs, definition: Retention runs, dry and real.}
+      removed: {agg: sum, column: total, label: Records removed, definition: Records removed or counted by the runs.}
+    fields:
+      created_at: {column: created_at, label: Started}
+      finished_at: {column: finished_at, label: Finished}
+      mode: {column: mode, label: Mode}
+      status: {column: status, label: Status}
+      total: {column: total, label: Records}
+      keys_hash: {column: keys_hash, label: Hash of keys}
+      signature: {column: signature, label: Signature}
+      requested_by: {column: requested_by, label: Requested by}
+      approved_by: {column: approved_by, label: Approved by}
+  - id: privacy_requests
+    label: Privacy requests
+    table: PrivacyRequest
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      kind: {column: kind, label: Request}
+      status: {column: status, label: Status}
+      jurisdiction: {column: jurisdiction, label: Jurisdiction}
+    measures:
+      count: {agg: count, label: Requests, definition: Privacy requests received.}
+      closed: {agg: count_where, column: status, in: [closed], label: Closed, definition: Requests answered and closed.}
+    fields:
+      created_at: {column: created_at, label: Received}
+      kind: {column: kind, label: Request}
+      subject_ref: {column: subject_ref, label: About}
+      jurisdiction: {column: jurisdiction, label: Jurisdiction}
+      status: {column: status, label: Status}
+      due_at: {column: due_at, label: Due}
+      closed_at: {column: closed_at, label: Closed}
+  - id: change_risk_events
+    label: Admin change risk
+    table: ChangeRisk
+    scope: {company: company_id}
+    date: occurred_at
+    dimensions:
+      change_type: {column: change_type, label: Change}
+      band: {column: band, label: Band}
+      status: {column: status, label: Status}
+      rule: {column: rule_key, label: Rule}
+    measures:
+      count: {agg: count, label: Changes, definition: Admin changes that were scored.}
+      held: {agg: count_where, column: status, in: [held, released, reversed, escalated], label: Held, definition: Changes that were held for a callback.}
+      released: {agg: count_where, column: status, in: [released], label: Released, definition: Held changes the client confirmed.}
+      reversed: {agg: count_where, column: status, in: [reversed], label: Reversed, definition: Held changes the client denied.}
+    fields:
+      occurred_at: {column: occurred_at, label: When}
+      change_type: {column: change_type, label: Change}
+      summary: {column: summary, label: What happened}
+      score: {column: score, label: Score}
+      band: {column: band, label: Band}
+      rule_key: {column: rule_key, label: Rule}
+      status: {column: status, label: Status}
+  - id: fraud_signals
+    label: Fraud module signals
+    table: FraudSignal
+    scope: {company: company_id}
+    date: at
+    dimensions:
+      direction: {column: direction, label: Direction}
+      kind: {column: kind, label: Kind}
+    measures:
+      count: {agg: count, label: Signals, definition: Events exchanged with the fraud module.}
+    fields:
+      at: {column: at, label: When}
+      direction: {column: direction, label: Direction}
+      kind: {column: kind, label: Kind}
+      action_taken: {column: action_taken, label: What we did}
+  - id: evidence_packs
+    label: Evidence packs
+    table: EvidencePack
+    scope: {}
+    date: created_at
+    bank_only: true
+    dimensions:
+      framework: {column: framework, label: Framework}
+    measures:
+      count: {agg: count, label: Packs, definition: Evidence packs built.}
+      files: {agg: sum, column: files, label: Files, definition: Files in the packs.}
+    fields:
+      created_at: {column: created_at, label: Built}
+      framework: {column: framework, label: Framework}
+      period_from: {column: period_from, label: From}
+      period_to: {column: period_to, label: To}
+      files: {column: files, label: Files}
+      chain_valid: {column: chain_valid, label: Chain valid}
+      manifest_hash: {column: manifest_hash, label: Manifest hash}
+  - id: control_results
+    label: Control test results
+    table: ControlTestResult
+    scope: {}
+    date: ran_at
+    bank_only: true
+    dimensions:
+      test: {column: test_key, label: Check}
+    measures:
+      count: {agg: count, label: Runs, definition: Times a check ran.}
+      passed: {agg: count_where, column: passed, in: [true], label: Passed, definition: Runs that passed.}
+    fields:
+      ran_at: {column: ran_at, label: Ran}
+      test_key: {column: test_key, label: Check}
+      passed: {column: passed, label: Passed}
+      detail: {column: detail, label: Detail}
+  - id: audit_seals
+    label: Audit seals
+    table: AuditSeal
+    scope: {}
+    date: sealed_at
+    bank_only: true
+    dimensions:
+      sealed_by: {column: sealed_by, label: Sealed by}
+    measures:
+      count: {agg: count, label: Seals, definition: Seals made over the audit chain.}
+      entries: {agg: sum, column: entries, label: Entries sealed, definition: Audit entries covered by seals.}
+    fields:
+      sealed_at: {column: sealed_at, label: Sealed}
+      from_seq: {column: from_seq, label: From entry}
+      to_seq: {column: to_seq, label: To entry}
+      entries: {column: entries, label: Entries}
+      root_hash: {column: root_hash, label: Root hash}

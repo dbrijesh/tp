@@ -1,0 +1,9 @@
+scorer: session_bot
+version: 1
+purpose: Scores how likely the session is a script, from automation signals and inhuman timing (SAM-166, 169).
+bands: {medium: 25, high: 50, critical: 75}
+features:
+  - {id: automation, label: "An automation framework is driving the browser", when: {fact: automation_framework, op: eq, value: true}, weight: 60}
+  - {id: fast_navigation, label: "Moves between screens faster than a person can", when: {fact: nav_speed_ms, op: lt, value: 150}, weight: 30}
+  - {id: flat_pointer, label: "The pointer barely moves", when: {fact: pointer_entropy, op: lt, value: 0.1}, weight: 25}
+  - {id: metronome_typing, label: "Typing is too regular to be a person", when: {fact: typing_cv, op: lt, value: 0.05}, weight: 25}

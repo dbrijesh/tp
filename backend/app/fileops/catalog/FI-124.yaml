@@ -1,0 +1,37 @@
+id: FI-124
+name: Payment status reports to clients
+partner: CLIENTS
+direction: out
+format: pain.002, CSV
+channel: sftp
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Event or hourly
+sla: {}
+loads_into:
+- payment
+file_pattern: FI-124_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: clients@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: true
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

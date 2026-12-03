@@ -1,0 +1,40 @@
+id: FI-137
+name: Billing service file to Account Analysis
+partner: AA
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-137-fixed
+handler: billing_service_out
+host_file_name: BOFCBILLSVC2
+host_file_configurable: true
+schedule:
+  kind: daily
+  times:
+  - '22:00'
+  business_days_only: false
+frequency_text: Daily 22:00 + month-end
+sla: {}
+loads_into:
+- product_enrollment
+- cos_assignment
+- fee_code
+file_pattern: BOFCBILLSVC2_{yyyymmdd}*
+owner_team: Billing Ops
+reversible: false
+contacts:
+- name: Billing Ops
+  role: primary
+  email: aa@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

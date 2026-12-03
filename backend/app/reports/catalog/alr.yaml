@@ -1,0 +1,68 @@
+reports:
+- id: R-ALR-01
+  name: Alert delivery log
+  category: Alerts and service
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Alert delivery log
+  status: no_source
+  data_source: null
+  note: Alert delivery is bank-wide data; see the bank report R-SAM-30 family.
+  variants:
+    summary: &id001 {}
+    detail: *id001
+  parameters:
+  - date_range
+- id: R-ALR-02
+  name: Message and service request SLA
+  category: Alerts and service
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Message and service request SLA
+  status: ok
+  data_source: service_requests
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id003
+      - type
+      - status
+      measures: &id002
+      - count
+    detail:
+      fields:
+      - reference
+      - type
+      - status
+      - sla_due_at
+  fixed_filters: {}
+  default_date: none
+  totals: *id002
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

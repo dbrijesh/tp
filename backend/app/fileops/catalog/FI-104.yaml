@@ -1,0 +1,36 @@
+id: FI-104
+name: Branch and routing reference
+partner: MF
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-104-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: weekly
+  weekday: mon
+  times:
+  - 03:00
+frequency_text: Weekly
+sla: {}
+loads_into:
+- reference_code
+file_pattern: FI-104_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

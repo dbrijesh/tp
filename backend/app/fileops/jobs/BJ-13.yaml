@@ -1,0 +1,11 @@
+id: BJ-13
+name: Entitlement recertification reminders and time-bound grant expiry
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 06:00
+schedule_text: Daily 06:00
+depends_on: []
+handler: job.bj_13
+calendar: bank

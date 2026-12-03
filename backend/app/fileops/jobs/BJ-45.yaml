@@ -1,0 +1,11 @@
+id: BJ-45
+name: Control tests
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "03:00"
+schedule_text: Daily 03:00
+depends_on: [BJ-44]
+handler: bankadmin.bj_45
+calendar: bank

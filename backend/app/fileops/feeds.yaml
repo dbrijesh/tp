@@ -1,0 +1,16 @@
+# FOPS-36: reusable feeds for partners whose formats are not fixed yet. A workflow with the extract 'feed' builds the file; the schedule, destination and approval live on the workflow.
+feeds:
+- code: FEED-XAA-ACCOUNTS
+  name: XAA account list
+  partner: XAA
+  source: accounts
+  layout: XAA-SAMPLE-fixed
+  file_name: XAA_ACCOUNTS_{yyyymmdd}.dat
+  note: Sample. Replace the layout with the one XAA sends once the format is agreed.
+- code: FEED-DIAMOND-PAYMENTS
+  name: Diamond payments today
+  partner: DIAMOND
+  source: payments_today
+  layout: DIAMOND-SAMPLE-csv
+  file_name: DIAMOND_PAYMENTS_{yyyymmdd}.csv
+  note: Sample. Change the source or layout in SAM under maker-checker.

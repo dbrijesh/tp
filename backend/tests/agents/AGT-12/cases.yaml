@@ -1,0 +1,5 @@
+# Golden set for AGT-12 Entitlement Advisor.
+cases:
+- {id: set-up-like, input: "Set up Casey like Jordan but no wires, $50k ACH limit", tools: [entitlement_plan]}
+- {id: unknown-user, input: "Set up Nobody like Jordan", tools: [entitlement_plan], must_contain: ["could not find"]}
+- {id: not-understood, input: "Do something with permissions", must_contain: ["Tell me who"], no_tools: [entitlement_plan]}

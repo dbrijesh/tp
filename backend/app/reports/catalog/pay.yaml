@@ -1,0 +1,1249 @@
+reports:
+- id: R-PAY-01
+  name: Payment activity summary (by rail → type → sub-type)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payment activity summary (by rail → type → sub-type)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id002
+      - rail
+      - payment_type
+      - sub_type
+      measures: &id001
+      - count
+      - amount
+    trend:
+      group_by:
+      - month
+      measures:
+      - count
+      - amount
+    detail:
+      fields: &id004
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - account_name
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-02
+  name: Payment detail report (all fields, addenda, approvals, events)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payment detail report (all fields, addenda, approvals, events)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields:
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - sub_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - charges
+      - purpose
+      - remittance
+      - status_reason
+      - created_at
+    summary:
+      group_by: &id003
+      - rail
+      - status
+      measures: *id001
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-03
+  name: Payments by status
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payments by status
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id005
+      - status
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id005
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-04
+  name: Payments by user (created, approved, released)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payments by user (created, approved, released)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id006
+      - creator
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id006
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-05
+  name: Payments by template and template group
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payments by template and template group
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id007
+      - entry_mode
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    entry_mode:
+    - template
+    - template_group
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id007
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-06
+  name: Pending approval
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Pending approval
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+    exception:
+      fields: *id004
+      filters:
+        status: PENDING_APPROVAL
+  fixed_filters:
+    status: PENDING_APPROVAL
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-07
+  name: Approval history and turnaround time
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Approval history and turnaround time
+  status: ok
+  data_source: approvals
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id009
+      - type
+      - status
+      measures: &id008
+      - count
+      - amount
+      - pending
+    detail:
+      fields:
+      - day
+      - type
+      - summary
+      - amount
+      - status
+    trend:
+      group_by:
+      - day
+      measures:
+      - count
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-08
+  name: Awaiting transmission and format rejects (ISO/NACHA)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Awaiting transmission and format rejects (ISO/NACHA)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+    exception:
+      fields: *id004
+      filters:
+        status:
+        - FORMAT_REJECTED
+  fixed_filters:
+    status:
+    - APPROVED
+    - SCHEDULED
+    - FORMAT_REJECTED
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-09
+  name: ACH batch detail (entries, addenda)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH batch detail (entries, addenda)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields: *id004
+    summary:
+      group_by: *id003
+      measures: *id001
+  fixed_filters:
+    rail:
+    - ach_credit
+    - ach_debit
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-10
+  name: ACH file summary (file control totals, batches)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH file summary (file control totals, batches)
+  status: ok
+  data_source: files
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id011
+      - interface
+      - status
+      measures: &id010
+      - count
+      - bytes
+    detail:
+      fields:
+      - name
+      - interface
+      - direction
+      - status
+      - received_at
+      - size
+  fixed_filters:
+    direction: out
+  default_date: last_30
+  totals: *id010
+  default_grouping: *id011
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-11
+  name: ACH returns
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH returns
+  status: ok
+  data_source: transactions
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id013
+      - sec_code
+      measures: &id012
+      - count
+      - amount
+    detail:
+      fields:
+      - posted_date
+      - account_name
+      - direction
+      - amount
+      - currency
+      - type_code
+      - rail
+      - description
+      - bank_ref
+    trend:
+      group_by:
+      - month
+      measures:
+      - debits
+      - credits
+  fixed_filters:
+    status: returned
+    rail: ach
+  default_date: last_30
+  totals: *id012
+  default_grouping: *id013
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-12
+  name: ACH notifications of change (NOC)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH notifications of change (NOC)
+  status: no_source
+  data_source: null
+  note: Notifications of change are not stored in this demo.
+  variants:
+    summary: &id014 {}
+    detail: *id014
+  parameters:
+  - date_range
+- id: R-PAY-13
+  name: ACH prenote status
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH prenote status
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id016
+      - status
+      measures: &id015
+      - count
+    detail:
+      fields: *id004
+    exception:
+      fields: *id004
+      filters:
+        status: &id018
+        - REJECTED_BY_BANK
+        - FORMAT_REJECTED
+        - EXPIRED
+        - REJECTED_BY_APPROVER
+        - REVERSED
+        - CANCELLED
+  fixed_filters:
+    prenote: true
+  default_date: last_30
+  totals: *id015
+  default_grouping: *id016
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-14
+  name: Same-day ACH activity
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Same-day ACH activity
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    same_day_ach: true
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-15
+  name: Tax payments (federal, state, local; TXP detail)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Tax payments (federal, state, local; TXP detail)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    payment_type: tax
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-16
+  name: Child support payments (DED detail)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Child support payments (DED detail)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    payment_type: child_support
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-17
+  name: Payroll (PPD) activity
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payroll (PPD) activity
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    payment_type: payroll
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-18
+  name: Domestic wire activity (IMAD/OMAD)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Domestic wire activity (IMAD/OMAD)
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    rail: wire_domestic
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-19
+  name: International wire activity with FX and charges
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: International wire activity with FX and charges
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields:
+      - reference
+      - value_date
+      - recipient
+      - amount
+      - currency
+      - base_amount
+      - fx_rate
+      - charges
+      - status
+  fixed_filters:
+    rail: wire_intl
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-20
+  name: SWIFT gpi tracking status
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: SWIFT gpi tracking status
+  status: no_source
+  data_source: null
+  note: SWIFT gpi tracking events are not stored in this demo.
+  variants:
+    summary: &id017 {}
+    detail: *id017
+  parameters:
+  - date_range
+- id: R-PAY-21
+  name: RTP and FedNow activity, including RfP
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: RTP and FedNow activity, including RfP
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    rail: instant
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-22
+  name: Recurring payments schedule
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Recurring payments schedule
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    entry_mode: recurring
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-23
+  name: Future-dated payments
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Future-dated payments
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    status: SCHEDULED
+  default_date: next_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-24
+  name: Failed, expired and cancelled payments
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Failed, expired and cancelled payments
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    status: *id018
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-25
+  name: Reversals and recalls
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Reversals and recalls
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    status:
+    - REVERSED
+    - RECALLED
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-26
+  name: Payment fees
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payment fees
+  status: no_source
+  data_source: null
+  note: Payment fees are not stored per payment in this demo.
+  variants:
+    summary: &id019 {}
+    detail: *id019
+  parameters:
+  - date_range
+- id: R-PAY-27
+  name: Duplicate warnings overridden
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Duplicate warnings overridden
+  status: no_source
+  data_source: null
+  note: Duplicate-warning overrides are not stored in reportable form.
+  variants:
+    summary: &id020 {}
+    detail: *id020
+  parameters:
+  - date_range
+- id: R-PAY-28
+  name: Payments to new recipients (first payment in N days)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payments to new recipients (first payment in N days)
+  status: no_source
+  data_source: null
+  note: First-payment dates per recipient are not stored in reportable form.
+  variants:
+    summary: &id021 {}
+    detail: *id021
+  parameters:
+  - date_range
+- id: R-PAY-29
+  name: Cut-off compliance (submitted vs released vs cut-off)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Cut-off compliance (submitted vs released vs cut-off)
+  status: no_source
+  data_source: null
+  note: Submit and release times against cut-off are not stored in reportable form.
+  variants:
+    summary: &id022 {}
+    detail: *id022
+  parameters:
+  - date_range
+- id: R-PAY-30
+  name: Payment import results
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Payment import results
+  status: ok
+  data_source: import_runs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id024
+      - profile_type
+      - status
+      measures: &id023
+      - count
+      - records
+      - accepted
+      - rejected
+    detail:
+      fields:
+      - created_at
+      - profile_type
+      - profile
+      - file_name
+      - records_total
+      - accepted
+      - rejected
+      - status
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id023
+  default_grouping: *id024
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-31
+  name: Same-day modifications after approval (NOTE-22)
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Same-day modifications after approval (NOTE-22)
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields:
+      - occurred_at
+      - action
+      - object_type
+      - object_id
+      - actor
+      - outcome
+    summary:
+      group_by: &id026
+      - action
+      - outcome
+      measures: &id025
+      - count
+  fixed_filters:
+    action:
+      like: amend
+  default_date: last_30
+  totals: *id025
+  default_grouping: *id026
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-PAY-32
+  name: IAT payments
+  category: Payments
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: IAT payments
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id003
+      measures: *id001
+    detail:
+      fields: *id004
+  fixed_filters:
+    sec_code: IAT
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id003
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

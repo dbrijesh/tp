@@ -1,0 +1,711 @@
+reports:
+- id: R-FRD-01
+  name: Issued items register
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Issued items register
+  status: ok
+  data_source: check_issues
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id002
+      - account_name
+      - status
+      measures: &id001
+      - count
+      - amount
+    detail:
+      fields: &id003
+      - check_number
+      - issue_date
+      - account_name
+      - payee
+      - amount
+      - status
+      - paid_date
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-02
+  name: Outstanding checks
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Outstanding checks
+  status: ok
+  data_source: check_issues
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id002
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters:
+    status: outstanding
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-03
+  name: Paid checks
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Paid checks
+  status: ok
+  data_source: check_issues
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id002
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters:
+    status: paid
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-04
+  name: Stale-dated checks
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Stale-dated checks
+  status: ok
+  data_source: check_issues
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields: *id003
+    exception:
+      fields: *id003
+      filters:
+        stale: true
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    stale: true
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-05
+  name: Voided checks
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Voided checks
+  status: ok
+  data_source: check_issues
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields: *id003
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    status: void
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-06
+  name: Check exceptions and decisions
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Check exceptions and decisions
+  status: ok
+  data_source: positive_pay
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id006
+      - kind
+      - status
+      measures: &id005
+      - count
+      - amount
+    detail:
+      fields: &id004
+      - day
+      - account_name
+      - kind
+      - check_number
+      - amount
+      - payee
+      - status
+      - return_reason
+    exception:
+      fields: *id004
+      filters:
+        status: open
+  fixed_filters:
+    kind: check
+  default_date: last_30
+  totals: *id005
+  default_grouping: *id006
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-07
+  name: Default decisions applied at cut-off
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Default decisions applied at cut-off
+  status: ok
+  data_source: positive_pay
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    detail:
+      fields: *id004
+    summary:
+      group_by: *id006
+      measures: *id005
+  fixed_filters:
+    status:
+    - default_returned
+    - default_paid
+  default_date: last_30
+  totals: *id005
+  default_grouping: *id006
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-08
+  name: ARPS full reconciliation
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ARPS full reconciliation
+  status: ok
+  data_source: presented
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id008
+      - match
+      measures: &id007
+      - count
+      - amount
+    detail:
+      fields: &id009
+      - check_number
+      - presented_date
+      - account_name
+      - payee
+      - amount
+      - match
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id007
+  default_grouping: *id008
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-09
+  name: ARPS partial reconciliation
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ARPS partial reconciliation
+  status: ok
+  data_source: presented
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id011
+      - account_name
+      measures: &id010
+      - count
+      - amount
+    detail:
+      fields: *id009
+  fixed_filters:
+    match: unmatched
+  default_date: last_30
+  totals: *id010
+  default_grouping: *id011
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-10
+  name: ARPS deposit reconciliation
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ARPS deposit reconciliation
+  status: no_source
+  data_source: null
+  note: Deposit reconciliation data is not stored in this demo.
+  variants:
+    summary: &id012 {}
+    detail: *id012
+  parameters:
+  - date_range
+- id: R-FRD-11
+  name: ACH exceptions and decisions
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH exceptions and decisions
+  status: ok
+  data_source: positive_pay
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: *id006
+      measures: *id005
+    detail:
+      fields: *id004
+    exception:
+      fields: *id004
+      filters:
+        status: open
+  fixed_filters:
+    kind: ach
+  default_date: last_30
+  totals: *id005
+  default_grouping: *id006
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-12
+  name: ACH authorization rules (with sync status)
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH authorization rules (with sync status)
+  status: ok
+  data_source: ach_rules
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: &id015
+      - originator
+      - originator_id
+      - rule_type
+      - approval
+      - sync
+      - expires
+      - max_amount
+    summary:
+      group_by: &id014
+      - rule_type
+      - approval
+      measures: &id013
+      - count
+  fixed_filters: {}
+  default_date: none
+  totals: *id013
+  default_grouping: *id014
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-13
+  name: ACH rules expiring in N days
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: ACH rules expiring in N days
+  status: ok
+  data_source: ach_rules
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id015
+    exception:
+      fields: *id015
+      filters:
+        expires:
+          lte: '{today+days}'
+    summary:
+      group_by: *id014
+      measures: *id013
+  fixed_filters: {}
+  default_date: none
+  totals: *id013
+  default_grouping: *id014
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+  days_default: 14
+- id: R-FRD-14
+  name: Stop payments active, expired, hit
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Stop payments active, expired, hit
+  status: ok
+  data_source: stops
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id017
+      - kind
+      - status
+      measures: &id016
+      - count
+      - amount
+      - hits
+    detail:
+      fields:
+      - check_from
+      - check_to
+      - amount
+      - status
+      - host_status
+      - expires
+      - hits
+  fixed_filters: {}
+  default_date: none
+  totals: *id016
+  default_grouping: *id017
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-15
+  name: Fraud holds and outcomes
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Fraud holds and outcomes
+  status: ok
+  data_source: payments
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id019
+      - risk_band
+      measures: &id018
+      - count
+      - amount
+    detail:
+      fields:
+      - reference
+      - value_date
+      - rail
+      - payment_type
+      - status
+      - recipient
+      - amount
+      - currency
+      - account_name
+  fixed_filters:
+    status: ON_HOLD
+  default_date: last_30
+  totals: *id018
+  default_grouping: *id019
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-16
+  name: Security events (new devices, failed logins, recipient bank changes)
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Security events (new devices, failed logins, recipient bank changes)
+  status: ok
+  data_source: logins
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields:
+      - at
+      - user
+      - outcome
+      - ip
+      - new_device
+    summary:
+      group_by: &id021
+      - outcome
+      measures: &id020
+      - count
+      - failed
+      - new_devices
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id020
+  default_grouping: *id021
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FRD-17
+  name: Teller positive pay verifications
+  category: Fraud Center and positive pay
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Teller positive pay verifications
+  status: ok
+  data_source: presented
+  parameters:
+  - date_range
+  - accounts
+  variants:
+    summary:
+      group_by: &id023
+      - account_name
+      - match
+      measures: &id022
+      - count
+      - amount
+    detail:
+      fields: *id009
+  fixed_filters:
+    channel: teller
+  default_date: last_30
+  totals: *id022
+  default_grouping: *id023
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

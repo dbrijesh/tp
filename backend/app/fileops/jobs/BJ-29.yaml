@@ -1,0 +1,13 @@
+id: BJ-29
+name: Cash projection intraday refresh
+schedule:
+  business_days_only: true
+  kind: event
+  times: []
+  after:
+  - FI-002
+schedule_text: After each FI-002 load
+depends_on:
+- FI-002
+handler: job.bj_29
+calendar: bank

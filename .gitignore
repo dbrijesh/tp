@@ -1,0 +1,19 @@
+# secrets and local state
+.env
+*.db
+*.db-shm
+*.db-wal
+*.db.bak*
+*.log
+*.err
+backend/data/
+# build and tooling
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vitest-cache/
+test-results/
+playwright-report/

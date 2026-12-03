@@ -1,0 +1,11 @@
+scorer: client_health
+version: 1
+purpose: Scores how likely a company is to reduce use of the bank (attrition) or be targeted by fraud. Shown to relationship managers only.
+bands: {medium: 30, high: 55, critical: 80}
+features:
+  - {id: volume_drop, label: "Payment volume fell more than 30% against the prior 90 days", when: {fact: volume_change_pct, op: lt, value: -30}, weight: 35}
+  - {id: login_drop, label: "Active users fell more than 40%", when: {fact: active_user_change_pct, op: lt, value: -40}, weight: 25}
+  - {id: low_adoption, label: "Uses fewer than 3 of the products they pay for", when: {fact: products_used, op: lt, value: 3}, weight: 15}
+  - {id: open_complaints, label: "Open complaints or service requests", when: {fact: open_service_requests, op: gte, value: 3}, weight: 15}
+  - {id: fraud_cases, label: "Fraud case in the last 90 days", when: {fact: fraud_cases_90d, op: gte, value: 1}, weight: 30}
+  - {id: token_holders, label: "Still relies on hardware tokens", when: {fact: hardware_tokens, op: gte, value: 1}, weight: 5}

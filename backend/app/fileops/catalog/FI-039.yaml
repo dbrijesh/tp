@@ -1,0 +1,39 @@
+id: FI-039
+name: ACH authorization exceptions (unauthorised debits blocked by filter rules)
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-039-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 07:30
+frequency_text: 07:30
+sla:
+  latest: 08:00
+loads_into:
+- pp_exception (ACH)
+file_pattern: FI-039_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream:
+- BJ-11
+notes: Decisions now go on FI-130

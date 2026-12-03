@@ -1,0 +1,22 @@
+id: BJ-24
+name: Scheduled alert evaluation
+schedule:
+  kind: daily
+  times:
+  - 06:00
+  business_days_only: false
+  after:
+  - FI-001
+  - FI-002
+  - FI-003
+  - FI-004
+  - FI-005
+  - FI-006
+  - FI-007
+  - FI-141
+  - FI-142
+schedule_text: After balance loads; daily 06:00
+depends_on:
+- FI-001
+handler: job.bj_24
+calendar: bank

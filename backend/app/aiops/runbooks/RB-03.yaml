@@ -1,0 +1,7 @@
+id: RB-03
+name: Cut-off at risk
+trigger: {kind: sla}
+steps:
+  - {type: notify,        risk: low,    auto: true,  text: "Tell the payments operations team the cut-off is at risk.", params: {to: ops_team}}
+  - {type: retry,         risk: low,    auto: false, text: "Rerun the slowest stage for items still waiting."}
+  - {type: open_incident, risk: medium, auto: false, text: "Open an incident if the projection does not recover."}

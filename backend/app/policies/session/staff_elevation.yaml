@@ -1,0 +1,33 @@
+key: session.staff_elevation
+kind: session
+name: Who may get a temporary elevated staff role
+description: SAM-206. A request needs a reason and a case number. Short, narrow requests start at once; others wait for a second person.
+body:
+  combine: strictest
+  rules:
+    - id: too_long
+      priority: 100
+      when: {fact: minutes, op: gt, value: 480}
+      then: {decision: deny, reason: "An elevation cannot be longer than 8 hours."}
+    - id: not_employed
+      priority: 95
+      when: {fact: employment_status, op: ne, value: active}
+      then: {decision: deny, reason: "Only active staff can be elevated."}
+    - id: no_company_scope
+      priority: 90
+      when: {fact: has_company_scope, op: eq, value: false}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "An elevation for every company needs a second person."}
+    - id: long_or_powerful
+      priority: 80
+      when:
+        any:
+          - {fact: minutes, op: gt, value: 120}
+          - {fact: role_power, op: eq, value: high}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "A long or powerful elevation needs a second person."}
+  default: {decision: allow, reason: "Short elevation on one company starts now."}
+tests:
+  - {name: nine hours is refused, given: {minutes: 540, employment_status: active, has_company_scope: true, role_power: low}, expect: {decision: deny, matched_rule: too_long}}
+  - {name: one hour on one company starts at once, given: {minutes: 60, employment_status: active, has_company_scope: true, role_power: low}, expect: {decision: allow}}
+  - {name: a high power role needs a second person, given: {minutes: 60, employment_status: active, has_company_scope: true, role_power: high}, expect: {decision: require_approval, matched_rule: long_or_powerful}}
+  - {name: every company needs a second person, given: {minutes: 30, employment_status: active, has_company_scope: false, role_power: low}, expect: {decision: require_approval, matched_rule: no_company_scope}}
+  - {name: a leaver is refused, given: {minutes: 30, employment_status: terminated, has_company_scope: true, role_power: low}, expect: {decision: deny, matched_rule: not_employed}}

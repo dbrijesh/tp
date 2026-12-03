@@ -1,0 +1,3 @@
+# Golden set for AGT-13 FileOps Diagnoser.
+cases:
+- {id: latest-failed-run, input: "Diagnose the latest failed run", tools: [run_diagnosis], no_proposals: false}

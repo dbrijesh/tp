@@ -1,0 +1,25 @@
+key: approval.wire_triple
+kind: approval
+name: Very large or risky wires need three approvers
+description: A wire over $1,000,000, a wire in a high-risk session, or a file over $5,000,000 needs three approvers, one of them a treasurer, and a passkey step-up.
+body:
+  combine: strictest
+  rules:
+    - id: huge_wire
+      priority: 80
+      when: {all: [{fact: iso_family, op: eq, value: wire}, {fact: amount_base, op: gt, value: 1000000}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 3}, {type: role, role: treasurer}, {type: step_up, method: passkey}], reason: "Wire over $1,000,000."}
+    - id: risky_session_wire
+      priority: 80
+      when: {all: [{fact: iso_family, op: eq, value: wire}, {fact: session_risk, op: gte, value: 70}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 3}, {type: role, role: treasurer}, {type: step_up, method: passkey}], reason: "Wire from a high-risk session."}
+    - id: huge_file
+      priority: 80
+      when: {all: [{fact: channel, op: eq, value: file}, {fact: amount_base, op: gt, value: 5000000}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 3}, {type: role, role: treasurer}, {type: step_up, method: passkey}], reason: "File payment over $5,000,000."}
+  default: {decision: allow}
+tests:
+  - {name: huge wire, given: {iso_family: wire, amount_base: 2000000, session_risk: 0, channel: portal}, expect: {decision: require_approval, matched_rule: huge_wire, obligation_count: 3}}
+  - {name: risky session, given: {iso_family: wire, amount_base: 1000, session_risk: 85, channel: portal}, expect: {decision: require_approval, matched_rule: risky_session_wire, obligation_count: 3}}
+  - {name: big file, given: {iso_family: ach, amount_base: 6000000, channel: file, session_risk: 0}, expect: {decision: require_approval, matched_rule: huge_file, obligation_count: 3}}
+  - {name: normal wire is not covered, given: {iso_family: wire, amount_base: 900000, session_risk: 10, channel: portal}, expect: {decision: allow}}

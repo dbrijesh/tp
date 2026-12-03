@@ -1,0 +1,165 @@
+reports:
+- id: R-FIL-01
+  name: File transmission history (sent and received)
+  category: Files and imports
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: File transmission history (sent and received)
+  status: ok
+  data_source: files
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id002
+      - interface
+      - direction
+      - status
+      measures: &id001
+      - count
+      - bytes
+    detail:
+      fields: &id005
+      - name
+      - interface
+      - direction
+      - status
+      - received_at
+      - size
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FIL-02
+  name: Import history across all import types
+  category: Files and imports
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Import history across all import types
+  status: ok
+  data_source: import_runs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id004
+      - profile_type
+      - status
+      measures: &id003
+      - count
+      - records
+      - accepted
+      - rejected
+    detail:
+      fields:
+      - created_at
+      - profile_type
+      - profile
+      - file_name
+      - records_total
+      - accepted
+      - rejected
+      - status
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id003
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FIL-03
+  name: Rejected files and records
+  category: Files and imports
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Rejected files and records
+  status: ok
+  data_source: files
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id005
+    exception:
+      fields: *id005
+      filters:
+        status:
+        - rejected
+        - duplicate
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    status:
+    - rejected
+    - duplicate
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-FIL-04
+  name: Export and scheduled delivery history
+  category: Files and imports
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Export and scheduled delivery history
+  status: no_source
+  data_source: null
+  note: Export delivery history is not stored in reportable form yet.
+  variants:
+    summary: &id006 {}
+    detail: *id006
+  parameters:
+  - date_range

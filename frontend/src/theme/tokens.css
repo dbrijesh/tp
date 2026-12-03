@@ -1,0 +1,117 @@
+/* Design tokens: white surfaces with the #54B848 brand green. Text and button greens are darkened to meet WCAG AA contrast on white. */
+:root {
+  --brand-50: #f1faf0;
+  --brand-100: #ddf4db;
+  --brand-200: #bde8b8;
+  --brand-300: #94d98d;
+  --brand-400: #6fca66;
+  --brand-500: #54b848; /* brand colour */
+  --brand-600: #2f7d27; /* buttons and links: 5.1:1 on white, 4.8:1 on the palest tints */
+  --brand-700: #2d7326;
+  --brand-800: #265d21;
+  --brand-900: #1f4a1c;
+
+  --ink: #1c2b1a;
+  --ink-soft: #3a4940;
+  --ink-muted: #5e6b5c;
+  --line: #e3e9e5;
+  --line-strong: #c9d3cd;
+  --surface: #ffffff;
+  --surface-alt: #f6f9f7;
+  --surface-sunken: #eef3f0;
+
+  --ok: #1f7a2c;
+  --warn: #8a5a00;
+  --bad: #b3261e;
+  --info: #1d5fa8;
+  --ok-bg: #e6f5e8;
+  --warn-bg: #fff3d6;
+  --bad-bg: #fde8e6;
+  --info-bg: #e5effa;
+  --slate-header: #2b3440;
+
+  --radius: 0.5rem;
+  --focus: 0 0 0 3px rgba(84, 184, 72, 0.45);
+  --gutter: 16px;
+}
+
+html { color-scheme: light; }
+html[data-density="compact"] { --row-pad: 4px; }
+html[data-density="comfortable"], html:not([data-density]) { --row-pad: 8px; }
+
+
+/* ---- Agents 3.0 (VIS-01..22): calm ledger, live signal. Colour carries meaning only: green healthy, orange shortfall, slate structure. ---- */
+:root {
+  --page: #f4f7f3;
+  --green-900: #1f5c1a; --green-700: #2e7d25; --green-500: #54b848; --green-300: #9ed593; --green-100: #ddf1d9; --green-50: #f1f9ef;
+  --neg-700: #9a3412; --neg-500: #e8590c; --neg-50: #fff1e8;
+  --warn-700: #7a4f00; --warn-50: #fff6db;
+  --slate: #334155; --dark: #0f1a0e;
+  --card-line: #e3e8e2;
+}
+.ai-num { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.ai-kpi { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+.ai-card { background: #fff; border: 1px solid var(--card-line); border-radius: 14px; padding: 18px; }
+.ai-card h3 { font-size: 16px; font-weight: 600; font-family: "Space Grotesk", Inter, sans-serif; }
+.ai-ax { font-size: 11px; fill: #5e6b5c; font-family: Inter, sans-serif; }
+.ai-tip { position: absolute; z-index: 5; background: #fff; border: 1px solid var(--card-line); border-radius: 8px; padding: 6px 9px; font-size: 12px; pointer-events: none; min-width: 120px; }
+.ai-chip { font-family: "Space Grotesk", Inter, sans-serif; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.95em; padding: 0 8px; border-radius: 999px; background: #eef1ec; color: var(--ink); border: 1px solid transparent; cursor: pointer; line-height: 1.5; }
+.ai-chip:hover { border-color: var(--green-500); }
+.ai-chip:focus-visible { outline: 3px solid rgba(84,184,72,.5); outline-offset: 1px; }
+.ai-chip-pos { background: var(--green-100); color: var(--green-900); }
+.ai-chip-neg { background: var(--neg-50); color: var(--neg-700); }
+.ai-chip-sel { background: var(--green-900); color: #fff; }
+.ai-prov { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: 300px; max-width: 80vw; background: var(--green-50); border: 1px solid var(--green-300); border-radius: 12px; padding: 12px 14px; text-align: left; color: var(--ink); font-size: 13px; font-weight: 400; }
+.ai-prov-label { color: var(--ink-muted); font-size: 12px; }
+.ai-prov-value { font-size: 24px; font-weight: 600; }
+.ai-prov-q { margin-top: 4px; font-size: 12px; } .ai-prov-k { display: inline-block; min-width: 44px; color: var(--ink-muted); }
+.ai-prov-meta { margin-top: 4px; font-size: 11px; color: var(--ink-muted); }
+.ai-page { background: var(--page); }
+.ai-shimmer { position: relative; overflow: hidden; background: #edf1eb; border-radius: 10px; }
+.ai-shimmer::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: aishimmer 1.2s infinite; }
+@keyframes aishimmer { to { transform: translateX(100%); } }
+.ai-arrive { animation: aiarrive 500ms ease-out both; }
+@keyframes aiarrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ai-fade { animation: aifade 450ms ease both; }
+@keyframes aifade { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.ai-step { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.ai-dot { width: 18px; height: 18px; border-radius: 999px; flex: none; margin-top: 2px; border: 2px solid #c5cec3; }
+.ai-dot-done { background: var(--green-700); border-color: var(--green-700); position: relative; } .ai-dot-done::after { content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ai-dot-active { border-color: var(--green-500); border-top-color: transparent; animation: aispin 0.9s linear infinite; }
+.ai-dot-failed { border-color: var(--neg-500); }
+@keyframes aispin { to { transform: rotate(360deg); } }
+.ai-user { background: var(--ink); color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 12px; align-self: flex-end; max-width: 90%; font-size: 14px; }
+.ai-bot { background: #fff; border: 1px solid var(--card-line); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 14px; max-width: 95%; }
+.ai-headline-fig { font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.ai-headline-fig.neg { color: var(--neg-700); } .ai-headline-fig.pos { color: var(--green-700); }
+.ai-clock { background: var(--dark); color: #fff; border-radius: 14px; padding: 16px; }
+.ai-story { position: fixed; inset: 0; z-index: 60; background: var(--dark); color: #fff; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; padding: 40px; }
+.ai-story-card { background: #fff; color: var(--ink); border-radius: 18px; padding: 24px; align-self: center; }
+@media (max-width: 900px) { .ai-story { grid-template-columns: 1fr; overflow: auto; padding: 20px; } .ai-headline-fig { font-size: 52px; } }
+@media (prefers-reduced-motion: reduce) { .ai-shimmer::after, .ai-arrive, .ai-fade, .ai-dot-active { animation: none !important; } .ai-shimmer::after { display: none; } }
+
+/* ---- Cash Flow Studio (SPEC_CASH_PROJECTION section 7, docs/mockups/CashFlowStudio.html) ---- */
+:root {
+  --cash-band: #c5e6be; --cash-ghost: #9aa79a; --cash-buffer: var(--neg-500); --cash-buffer-zone: var(--neg-50); --cash-path: var(--green-500);
+  --cash-mid: #f4a261; --cash-grid: #eef2ed; --cash-axis: #c9d3c6; --cash-scenario: #2f4f7a; --cash-scenario-bg: #eef2f7;
+}
+.cf-kv { font: 700 30px/1.1 "Space Grotesk", Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; margin: 6px 0 2px; }
+.cf-agent { background: var(--ink); color: #fff; border-radius: 14px; padding: 16px; }
+.cf-agent p { color: #dde6db; line-height: 1.6; margin: 8px 0 0; }
+.cf-agent .ai-chip { background: #2a3a27; color: #c5e6be; }
+.cf-agent .ai-chip-neg { background: #3a2418; color: #ffb27a; }
+.cf-agent .ai-chip-pos { background: #2a3a27; color: #c5e6be; }
+.cf-agent input { background: #2a3a27; border: 1px solid #3a4a36; color: #fff; }
+.cf-agent input::placeholder { color: #9fb09c; }
+.cf-agent-btn { background: #2a3a27; border: 1px solid #3a4a36; color: #fff; border-radius: 10px; padding: 8px 14px; min-height: 40px; font-weight: 600; }
+.cf-agent-btn:hover { border-color: var(--green-500); }
+.cf-lever { padding: 12px 0; border-top: 1px solid var(--cash-grid); }
+.cf-lever:first-of-type { border-top: 0; }
+.cf-badge { font: 600 13px "Space Grotesk", sans-serif; color: var(--green-900); background: var(--green-50); border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+.cf-set-by { font-size: 11px; color: var(--cash-scenario); background: var(--cash-scenario-bg); border-radius: 6px; padding: 0 6px; margin-left: 6px; }
+.cf-cert { font: 600 12px "Space Grotesk", sans-serif; border-radius: 6px; padding: 1px 6px; border: 1px solid; }
+.cf-cert-committed { color: var(--green-900); background: #eaf6e7; border-color: #c5e6be; }
+.cf-cert-expected, .cf-cert-planned { color: var(--warn-700); background: var(--warn-50); border-color: #f2dfa2; }
+.cf-cert-scenario { color: var(--cash-scenario); background: var(--cash-scenario-bg); border-color: #c9d6e6; }
+input[type="range"].cf-range { width: 100%; accent-color: var(--green-700); margin-top: 8px; height: 24px; }
+@media (prefers-reduced-motion: no-preference) { .cf-ease path, .cf-ease rect, .cf-ease circle { transition: all 0.25s ease-out; } }

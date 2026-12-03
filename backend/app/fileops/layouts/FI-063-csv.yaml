@@ -1,0 +1,35 @@
+code: FI-063-csv
+kind: delimited
+encoding: ascii
+record_format: LF
+delimiter: ','
+header_rows: 1
+version: 1
+trailer: null
+records:
+- code: D
+  name: Detail
+  fields:
+  - name: key
+    index: 0
+    required: true
+    target: reference
+  - name: account
+    index: 1
+    required: true
+    target: account_number
+  - name: value_date
+    index: 2
+    type: date
+    date_format: CCYYMMDD
+    required: true
+  - name: amount
+    index: 3
+    type: amount
+    required: true
+    target: amount
+  - name: status
+    index: 4
+  - name: description
+    index: 5
+    target: description

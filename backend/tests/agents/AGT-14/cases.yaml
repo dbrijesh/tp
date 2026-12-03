@@ -1,0 +1,3 @@
+# Golden set for AGT-14 File SLA Predictor.
+cases:
+- {id: today, input: "Which files are at risk today?", tools: [sla_forecast], no_proposals: true}

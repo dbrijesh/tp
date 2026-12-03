@@ -1,0 +1,48 @@
+id: FI-004
+name: Savings current-day BAI2
+partner: MF_SAVINGS
+direction: in
+format: BAI2
+channel: tibco
+layout: bai2
+handler: bai2_balances
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 60
+  window:
+  - 08:00
+  - '17:00'
+frequency_text: "Hourly 08:00\u201317:00"
+sla: {}
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-004_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_savings@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: true
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+account_type_routing: true
+account_types:
+- category: savings_investment
+  subtypes:
+  - business_savings
+  - ecr
+  - repo_sweep
+- category: consumer
+  subtypes:
+  - personal_savings

@@ -1,0 +1,37 @@
+id: FI-115
+name: Usage metrics to data warehouse
+partner: TIBCO_DW
+direction: out
+format: CSV
+channel: tibco
+layout: FI-115-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Nightly
+sla: {}
+loads_into:
+- semantic models
+file_pattern: FI-115_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco_dw@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

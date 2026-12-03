@@ -1,0 +1,35 @@
+# SAM-56..60: product catalogue. `requires` is checked at enrollment; `parameters` have a default, an allowed range and who may change them.
+products:
+  - {code: IR, name: Information Reporting, category: Reporting, level: company, state: active, features: [current_day, prior_day, balance_history, transaction_search, images, statements, multi_bank, bai_mt_camt_exports]}
+  - {code: XFER, name: Book Transfers, category: Payments, level: company, state: active, requires: [IR], features: [single, loan, one_to_many, many_to_one, recurring, cross_currency, intercompany, import]}
+  - {code: ACHO, name: ACH Origination, category: Payments, level: company, state: active, requires: [IR], credit_approval: true, agreement: true, features: [ccd_ctx_ppd_credits, debits, payroll, tax, child_support, iat, same_day, prenotes, reversals, import]}
+  - {code: ACHPP, name: ACH Positive Pay / Debit Block, category: Fraud, level: account, state: active, requires: [IR], features: [block_all, authorization_rules, exceptions, pep_sync]}
+  - {code: CHKPP, name: Check Positive Pay, category: Fraud, level: account, state: active, requires: [IR], account_types: [checking, cda], features: [issue_maintenance, exceptions, payee_positive_pay, reverse_positive_pay, teller_positive_pay, arps_reconciliation]}
+  - {code: STOP, name: Stop Payments, category: Fraud, level: company, state: active, requires: [IR], features: [single, multiple, range, ach_stop]}
+  - {code: WIRED, name: Domestic Wires, category: Payments, level: company, state: active, requires: [IR], credit_approval: true, agreement: true, features: [free_form, template, import, drawdown_view]}
+  - {code: WIREI, name: International Wires, category: Payments, level: company, state: active, requires: [WIRED], credit_approval: true, features: [usd, fx, forwards, intermediary, gpi_tracking]}
+  - {code: INST, name: Instant Payments, category: Payments, level: company, state: active, requires: [IR], credit_approval: true, features: [rtp, fednow, rfp_send, rfp_receive]}
+  - {code: LBX, name: Lockbox, category: Receivables, level: company, state: active, requires: [IR], features: [wholesale, retail, exceptions, images]}
+  - {code: RDC, name: Remote Deposit Capture, category: Receivables, level: company, state: active, requires: [IR], features: [scanner, mobile, limits]}
+  - {code: SWP, name: Sweeps and Liquidity, category: Liquidity, level: account, state: active, requires: [IR], features: [zba, target, investment, loan_sweep, cash_position, forecast]}
+  - {code: LOAN, name: Online Loan Services, category: Credit, level: company, state: active, requires: [IR], features: [drawdowns, payments, statements]}
+  - {code: CARD, name: Commercial Cards, category: Credit, level: company, state: pilot, requires: [IR], features: [programme_view, issue, limits, virtual_cards]}
+  - {code: VA, name: Virtual Accounts, category: Receivables, level: company, state: active, requires: [IR], features: [collections, reconciliation]}
+  - {code: H2H, name: Host-to-Host File Exchange, category: Connectivity, level: company, state: active, agreement: true, features: [upload, download]}
+  - {code: API, name: Open API and Webhooks, category: Connectivity, level: company, state: active, features: [scopes, rate_limits]}
+  - {code: ALERT, name: Alerts, category: Service, level: company, state: active, features: [email, sms, push, voice, webhook]}
+  - {code: RPT, name: Advanced Reporting, category: Reporting, level: company, state: active, requires: [IR], features: [report_designer, scheduling, bursting]}
+  - {code: SPECRPT, name: Special Reports, category: Reporting, level: company, state: active, requires: [IR], features: [ach_reports, edi_reports, account_analysis, positive_pay_reports, loan_notices]}
+  - {code: AI, name: AI Services, category: Service, level: company, state: pilot, features: [assistant, report_analyst, dashboard_designer, daily_brief, positive_pay_triage]}
+parameters:
+  - {product: CHKPP, key: default_decision, default: return, allowed: [return, pay], owner: company_admin}
+  - {product: CHKPP, key: decision_cutoff, default: "14:00", allowed: ["12:00", "18:00"], owner: bank}
+  - {product: CHKPP, key: stale_days, default: 180, allowed: [90, 365], owner: company_admin}
+  - {product: STOP, key: duration_months, default: 6, allowed: [1, 24], owner: company_admin}
+  - {product: ACHO, key: settlement_days, default: 1, allowed: [0, 2], owner: bank}
+  - {product: ACHO, key: same_day_limit, default: "1000000", allowed: ["0", "1000000"], owner: bank}
+  - {product: WIRED, key: per_item_max, default: "5000000", allowed: ["0", "25000000"], owner: bank}
+  - {product: RDC, key: daily_deposit_limit, default: "250000", allowed: ["0", "2000000"], owner: bank}
+  - {product: IR, key: image_lookback_years, default: 7, allowed: [1, 7], owner: bank}
+  - {product: IR, key: research_lookback_days, default: 2555, allowed: [90, 2555], owner: bank}
+  - {product: RPT, key: report_retention_days, default: 90, allowed: [30, 365], owner: company_admin}

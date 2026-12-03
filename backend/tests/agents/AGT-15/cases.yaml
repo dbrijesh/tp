@@ -1,0 +1,3 @@
+# Golden set for AGT-15 Fraud Investigator.
+cases:
+- {id: open-case, input: "Summarise the newest open fraud case", tools: [case_file], no_proposals: true}

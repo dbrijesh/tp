@@ -1,0 +1,116 @@
+# SAM-298: every table and every event family has exactly one data class. A startup check fails if one has none.
+# `tables` entries are exact names or `*` patterns. The first class that matches wins, so keep exact names above broad patterns.
+classes:
+  - id: payment_record
+    label: Payment and transfer records
+    sensitivity: confidential
+    tables: [approval_action, approval_request, payment, payment_*, payee, payee_account, recurring_series, initiation_set, stop_payment, check_issue, pp_exception, pp_report_marker, presented_item, fx_deal, fx_quote, gpi_event, sweep_*, lockbox_*, rdc_*, esign_envelope, control_total, transaction, transaction_*, txn_code_map, balance_snapshot, account_balance, card_transaction, receivable_match, open_invoice, loan, loan_schedule, statement, ach_filter_rule, blocked_bank, approved_bank, idempotency_key, flow_event]
+  - id: account_record
+    label: Account and client profile records
+    sensitivity: confidential
+    tables: [approval_rule, channel, company, company_*, account, account_*, legal_entity, holding_company, hierarchy_*, book, book_account, virtual_account, card, card_program, contact_point, beneficial_owner, user_company_access, product_enrollment, service, service_request, cos_version, cash_settings, bank, bank_directory, partner, partner_contact, plan_change, usage_counter, fee_schedule, limit_def, limit_usage, saved_view, saved_search, template_group, template_group_member, export_template, import_profile, interface, layout, layout_version, file_endpoint, file_workflow, connected_app, api_client, webhook_subscription, watchlist_account, call_request, rfp_request, nbp_suggestion, client_health, onboarding_stage_event, support_question]
+  - id: identity_record
+    label: Users, roles and access rights
+    sensitivity: confidential
+    tables: [user, user_*, role, role_*, permission, permission_usage, ent_grant, entitlement_*, delegation, admin_scope, access_flag, access_review_export, recert_*, staff_attribute, personnel, profile_v2, unmask_grant, elevation_request, break_glass, pending_admin_change, sod_rule, sod_violation, identity_setting, hierarchy_change, group_*, account_group, account_group_member]
+  - id: security_credential
+    label: Credentials, factors and devices
+    sensitivity: restricted
+    tables: [mfa_factor, authenticator, device, push_challenge, step_up, step_up_challenge, recovery_attempt, password_reset, auth_decision, rate_limit_hit, certificate]
+  - id: session_log
+    label: Sessions and sign-in events
+    sensitivity: confidential
+    tables: [session, session_*, login_event, data_access_event]
+  - id: audit_log
+    label: Audit trail and events
+    sensitivity: restricted
+    tables: [audit_engagement, evidence_pack, control_test_result, control_exception, audit_event, audit_seal, biz_event, event_delivery_retry, config_change, risk_assessment, policy_decision, sla_event]
+  - id: config_record
+    label: Configuration, policy and catalogues
+    sensitivity: internal
+    tables: [config_object, config_version, config_event, config_bundle, policy, policy_version, system_param, business_calendar, calendar_change_log, cutoff, cutoff_extension, holiday, country_risk, reference_code, company_override, flag_state, flag_eval, flag_event, alert_type, report_definition, job, job_def, job_dependency, load_registry, report_preset, dashboard, dashboard_widget, stress_template, risk_score, fraud_rule, sanctions_list_entry, sanctions_whitelist, model_inventory, agent_switch, baseline_model, sim_fault, sim_state]
+  - id: fraud_record
+    label: Fraud and sanctions cases
+    sensitivity: restricted
+    tables: [change_risk, callback_task, fraud_signal, fraud_case, fraud_case_*, fraud_lock, sanctions_hit, screening_hit, kyb_check, session_signal]
+  - id: kyb_document
+    label: Onboarding and KYB documents
+    sensitivity: restricted
+    tables: [onboarding_case, onboarding_document, document, crm_case]
+  - id: id_document_image
+    label: Identity document images
+    sensitivity: restricted
+    tables: []
+  - id: liveness_selfie
+    label: Liveness selfies
+    sensitivity: restricted
+    tables: []
+  - id: behaviour_features
+    label: Behaviour features and risk signals
+    sensitivity: confidential
+    tables: [customer_timing_profile, cash_accuracy, clearing_curve]
+  - id: marketing_profile
+    label: Campaigns, alerts and notices sent to people
+    sensitivity: confidential
+    tables: [campaign, campaign_*, saved_audience, alert, alert_attempt, alert_cursor, alert_event, alert_preference, alert_subscription, bulletin, bulletin_read, staff_notice, notification_delivery, dev_outbox, outbox, webhook_delivery, release_note, help_feedback, help_article, course, lesson, lesson_progress, quiz, quiz_attempt]
+  - id: support_conversation
+    label: Messages and support conversations
+    sensitivity: confidential
+    tables: [message, message_thread, assistant_*, copilot_recommendation, transaction_note, transaction_tag]
+  - id: agent_run_log
+    label: Agent and model runs
+    sensitivity: internal
+    tables: [copilot_plan, agent_*, ai_*, llm_usage, runbook_run, aiops_alert, ops_incident, workflow_run]
+  - id: sandbox_query_log
+    label: SQL sandbox queries
+    sensitivity: restricted
+    tables: [sandbox_query, saved_query]
+  - id: report_output
+    label: Reports, exports and files
+    sensitivity: confidential
+    tables: [report_*, user_report, special_report, special_report_*, export_job, file_import, file_instance, file_exchange_item, import_run, reject_record, staged_record, job_run, job_step_run, tibco_message, favourite_*, saved_*]
+  - id: cash_model
+    label: Cash forecasts and scenarios
+    sensitivity: confidential
+    tables: [cash_*, forecast_entry]
+  - id: legal_hold_record
+    label: Legal holds and purge logs
+    sensitivity: restricted
+    tables: [legal_hold, purge_log, retention_hold, retention_run]
+  - id: privacy_record
+    label: Privacy requests
+    sensitivity: restricted
+    tables: [privacy_request]
+
+# SAM-298: event families (backend/app/events/catalog.yaml) map to a class too.
+events:
+  auth: security_credential
+  session: session_log
+  entitlement: identity_record
+  limit: account_record
+  approval_rule: config_record
+  payment: payment_record
+  transfer: payment_record
+  payee: payment_record
+  file: report_output
+  alert: marketing_profile
+  case: support_conversation
+  campaign: marketing_profile
+  onboarding: kyb_document
+  kyb: kyb_document
+  hierarchy: account_record
+  config: config_record
+  flag: config_record
+  fraud: fraud_record
+  privacy: privacy_record
+  account: account_record
+  cash: cash_model
+  ai: agent_run_log
+  audit: audit_log
+  bo: audit_log
+  pricing: config_record
+  analytics: sandbox_query_log
+  retention: legal_hold_record
+  copilot: agent_run_log
+  aiops: agent_run_log
+  system: config_record

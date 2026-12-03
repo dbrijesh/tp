@@ -1,0 +1,39 @@
+id: FI-069
+name: Default decisions applied
+partner: SMS_ARP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-069-fixed
+handler: arps_defaults
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - '14:15'
+frequency_text: '14:15'
+sla:
+  latest: '14:45'
+loads_into:
+- pp_exception
+file_pattern: FI-069_{yyyymmdd}*
+owner_team: Positive Pay Ops
+reversible: false
+contacts:
+- name: Positive pay operations
+  role: primary
+  email: arps@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+host_file_name: PPDEC02
+notes: 'Decisions recorded on the host: defaults applied plus decisions entered by
+  bank ops or branches'

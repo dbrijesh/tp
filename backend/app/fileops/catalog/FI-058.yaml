@@ -1,0 +1,37 @@
+id: FI-058
+name: SWIFT gpi tracker updates
+partner: PAYPLUS
+direction: in
+format: JSON
+channel: tibco
+layout: json-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 10
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 10 min
+sla: {}
+loads_into:
+- payment (gpi)
+file_pattern: FI-058_{yyyymmdd}*
+owner_team: Wire Ops
+reversible: false
+contacts:
+- name: Wire operations
+  role: primary
+  email: payplus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

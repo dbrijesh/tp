@@ -1,0 +1,36 @@
+id: FI-008
+name: DDA account master (full)
+partner: MF_DDA
+direction: in
+format: EBCDIC FB copybook
+channel: tibco
+layout: FI-008-ebcdic
+handler: account_master
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+frequency_text: Daily 02:00
+sla:
+  latest: 02:30
+loads_into:
+- account
+file_pattern: FI-008_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

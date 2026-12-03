@@ -1,0 +1,5 @@
+<directory date="2026-11-05">
+  <bank bic="CHASUS33" name="Sample Bank One" status="OK"/>
+  <bank bic="BOFAUS3N" name="Sample Bank Two" status="OK"/>
+  <bank bic="CITIUS33" name="Sample Bank Three" status="OK"/>
+</directory>

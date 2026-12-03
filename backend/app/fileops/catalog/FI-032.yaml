@@ -1,0 +1,43 @@
+id: FI-032
+name: ACH origination file (client batches)
+partner: PEP
+direction: out
+format: NACHA
+channel: tibco
+layout: nacha
+handler: nacha_out
+schedule:
+  business_days_only: false
+  kind: windows
+  times:
+  - 08:30
+  - '12:30'
+  - '14:45'
+  - '17:00'
+  - '21:00'
+frequency_text: 'Release windows: 08:30, 12:30 (same-day), 14:45 (same-day), 17:00, 21:00'
+sla: {}
+loads_into:
+- payment
+- payment_batch
+file_pattern: FI-032_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: FI-033
+  timeout_min: 30

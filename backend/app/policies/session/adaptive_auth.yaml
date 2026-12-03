@@ -1,0 +1,61 @@
+key: session.adaptive_auth
+kind: session
+name: What a sensitive request needs before it goes through
+description: SAM-193. Asked for payment approve and release, payee bank change, entitlement change, limit change and sensitive exports. Strictest decision wins.
+body:
+  combine: strictest
+  rules:
+    - id: block_critical_risk
+      priority: 100
+      when: {fact: session_risk, op: gte, value: 85}
+      then: {decision: deny, obligations: [{type: notify_security}], reason: "This session looks too risky for this action."}
+    - id: recovery_hold
+      priority: 90
+      when:
+        all:
+          - {fact: recovered_recently, op: eq, value: true}
+          - {fact: action, op: in, value: [payee_bank_change, limit_change, payment_release]}
+      then: {decision: hold, obligations: [{type: hold, hours: 24}], reason: "You recently recovered this account. This action is held for 24 hours."}
+    - id: elevated_risk_needs_passkey
+      priority: 70
+      when:
+        all:
+          - {fact: session_risk, op: gte, value: 40}
+          - {fact: stepped_up, op: eq, value: false}
+          - {fact: has_passkey, op: eq, value: true}
+      then: {decision: step_up, obligations: [{type: step_up, method: passkey}], reason: "Please confirm with your passkey."}
+    - id: elevated_risk_needs_push
+      priority: 60
+      when:
+        all:
+          - {fact: session_risk, op: gte, value: 40}
+          - {fact: stepped_up, op: eq, value: false}
+          - {fact: has_push, op: eq, value: true}
+      then: {decision: step_up, obligations: [{type: step_up, method: push}], reason: "Please approve on your phone."}
+    - id: elevated_risk_nothing_to_step_up_with
+      priority: 55
+      when:
+        all:
+          - {fact: session_risk, op: gte, value: 40}
+          - {fact: stepped_up, op: eq, value: false}
+          - {fact: has_passkey, op: eq, value: false}
+          - {fact: has_push, op: eq, value: false}
+      then: {decision: deny, reason: "This needs a passkey or phone approval. Add one in Security settings."}
+    - id: money_movement_needs_strong_factor
+      priority: 50
+      when:
+        all:
+          - {fact: action, op: in, value: [payment_approve, payment_release, payee_bank_change, limit_change, entitlement_change]}
+          - {fact: stepped_up, op: eq, value: false}
+          - {fact: has_passkey, op: eq, value: true}
+      then: {decision: step_up, obligations: [{type: step_up, method: passkey}], reason: "Please confirm with your passkey."}
+  default: {decision: allow}
+tests:
+  - {name: critical risk is blocked, given: {session_risk: 90, action: payment_approve, stepped_up: false, has_passkey: true, has_push: false, recovered_recently: false}, expect: {decision: deny, matched_rule: block_critical_risk}}
+  - {name: recovery holds a bank change, given: {session_risk: 0, action: payee_bank_change, stepped_up: true, has_passkey: true, has_push: false, recovered_recently: true}, expect: {decision: hold, matched_rule: recovery_hold}}
+  - {name: recovery does not hold a read export, given: {session_risk: 0, action: sensitive_export, stepped_up: true, has_passkey: true, has_push: false, recovered_recently: true}, expect: {decision: allow}}
+  - {name: medium risk asks for the passkey, given: {session_risk: 45, action: payment_approve, stepped_up: false, has_passkey: true, has_push: true, recovered_recently: false}, expect: {decision: step_up, matched_rule: elevated_risk_needs_passkey}}
+  - {name: medium risk with only a phone asks for push, given: {session_risk: 45, action: sensitive_export, stepped_up: false, has_passkey: false, has_push: true, recovered_recently: false}, expect: {decision: step_up, matched_rule: elevated_risk_needs_push}}
+  - {name: medium risk with nothing enrolled is refused, given: {session_risk: 45, action: sensitive_export, stepped_up: false, has_passkey: false, has_push: false, recovered_recently: false}, expect: {decision: deny, matched_rule: elevated_risk_nothing_to_step_up_with}}
+  - {name: after step up a low risk release goes through, given: {session_risk: 10, action: payment_release, stepped_up: true, has_passkey: true, has_push: false, recovered_recently: false}, expect: {decision: allow}}
+  - {name: a money action asks for the passkey even at low risk, given: {session_risk: 5, action: payment_approve, stepped_up: false, has_passkey: true, has_push: false, recovered_recently: false}, expect: {decision: step_up, matched_rule: money_movement_needs_strong_factor}}

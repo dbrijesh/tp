@@ -1,0 +1,102 @@
+# Row-level fields for Detail variants, merged into the models of core.yaml by id. Dimensions are also usable as fields.
+fields:
+  balances:
+    ledger: {column: current_ledger, label: Ledger balance, money: true}
+    available: {column: current_available, label: Available balance, money: true}
+    collected: {column: collected, label: Collected balance, money: true}
+    opening_ledger: {column: opening_ledger, label: Opening ledger, money: true}
+    closing_ledger: {column: closing_ledger, label: Closing ledger, money: true}
+    float_1day: {column: float_1day, label: 1-day float, money: true}
+    float_2plus: {column: float_2plus, label: 2+ day float, money: true}
+    holds: {column: hold_amount, label: Holds, money: true}
+    overdraft_limit: {column: account.overdraft_limit, label: Overdraft limit, money: true}
+    target_balance: {column: account.target_balance, label: Target balance, money: true}
+  transactions:
+    posted_date: {column: posted_date, label: Posted}
+    value_date: {column: value_date, label: Value date}
+    amount: {column: amount, label: Amount, money: true}
+    description: {column: description, label: Description}
+    bank_ref: {column: bank_ref, label: Bank reference}
+    customer_ref: {column: customer_ref, label: Customer reference}
+    remittance: {column: remittance_text, label: Remittance}
+    addenda: {column: addenda_text, label: Addenda}
+    same_day: {column: same_day, label: Same day}
+  payments:
+    reference: {column: reference, label: Reference}
+    value_date: {column: value_date, label: Value date}
+    amount: {column: amount, label: Amount, money: true}
+    base_amount: {column: base_amount, label: Amount (base currency), money: true}
+    fx_rate: {column: fx_rate, label: FX rate}
+    charges: {column: charges, label: Charges}
+    purpose: {column: purpose_code, label: Purpose code}
+    remittance: {column: remittance_text, label: Remittance}
+    status_reason: {column: status_reason, label: Status reason}
+    template: {column: template_id, label: Template}
+    template_group: {column: template_group_id, label: Template group}
+    recurring_series: {column: recurring_series_id, label: Recurring series}
+    prenote: {column: is_prenote, label: Prenote}
+    same_day_ach: {column: same_day_ach, label: Same-day ACH}
+    created_at: {column: created_at, label: Created}
+  transfers:
+    reference: {column: reference, label: Reference}
+    value_date: {column: value_date, label: Value date}
+    amount: {column: amount, label: Amount, money: true}
+    remittance: {column: remittance_text, label: Memo}
+    status_reason: {column: status_reason, label: Status reason}
+    created_at: {column: created_at, label: Created}
+    from_name: {column: account.nickname, label: From account name}
+  recipients:
+    name: {column: name, label: Name}
+    code: {column: code, label: Recipient code}
+    short_name: {column: short_name, label: Short name}
+    email: {column: email, label: Email}
+    last_paid: {column: last_paid_at, label: Last paid}
+    created_at: {column: created_at, label: Created}
+  positive_pay:
+    day: {column: exception_date, label: Presented}
+    check_number: {column: check_number, label: Check number}
+    amount: {column: amount, label: Amount, money: true}
+    issued_amount: {column: issued_amount, label: Issued amount, money: true}
+    payee: {column: payee_name, label: Payee}
+    issued_payee: {column: issued_payee_name, label: Issued payee}
+    originator_id: {column: originator_company_id, label: Originator ID}
+    reasons: {column: reason_codes, label: Reasons}
+    decided_at: {column: decision_at, label: Decided at}
+    return_reason: {column: return_reason, label: Return reason}
+  ach_rules:
+    originator_id: {column: originator_company_id, label: Originator ID}
+    max_amount: {column: max_amount, label: Maximum amount, money: true}
+    exact_amount: {column: exact_amount, label: Exact amount, money: true}
+    effective: {column: effective_date, label: Effective}
+    sync_reason: {column: sync_reason, label: Sync reason}
+    synced_at: {column: synced_at, label: Synced at}
+  stops:
+    check_from: {column: check_from, label: From check}
+    check_to: {column: check_to, label: To check}
+    amount: {column: amount, label: Amount, money: true}
+    payee: {column: payee, label: Payee}
+    fee: {column: fee, label: Fee, money: true}
+    hits: {column: hit_count, label: Hits}
+    created_at: {column: created_at, label: Placed}
+  files:
+    name: {column: name, label: File name}
+    received_at: {column: received_at, label: Received}
+    size: {column: size_bytes, label: Bytes}
+    header: {column: header_id, label: File ID}
+  jobs:
+    started_at: {column: started_at, label: Started}
+    ended_at: {column: ended_at, label: Ended}
+    error: {column: error, label: Error}
+    as_of: {column: as_of_date, label: As of}
+  users:
+    login_id: {column: login_id, label: Login ID}
+    name: {column: display_name, label: Name}
+    email: {column: email, label: Email}
+    last_login_at: {column: last_login_at, label: Last sign-in}
+    failed_attempts: {column: failed_attempts, label: Failed attempts}
+    locked_until: {column: locked_until, label: Locked until}
+  audit:
+    occurred_at: {column: occurred_at, label: When}
+    object_id: {column: object_id, label: Object}
+    reason: {column: reason, label: Reason}
+    ip: {column: ip, label: IP address}

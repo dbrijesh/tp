@@ -1,0 +1,13 @@
+id: BJ-12
+name: Report schedules runner
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 1
+  window:
+  - 00:00
+  - '23:59'
+schedule_text: Every minute
+depends_on: []
+handler: job.bj_12
+calendar: bank

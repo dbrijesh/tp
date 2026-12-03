@@ -1,0 +1,38 @@
+id: FI-139
+name: Diamond outbound
+partner: DIAMOND
+direction: out
+format: Configurable (default fixed width)
+channel: tibco
+layout: FI-139-fixed
+handler: configurable_out
+host_file_name: DIAMOND_OUT
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - '20:00'
+frequency_text: Configurable
+sla: {}
+loads_into:
+- configurable query
+file_pattern: DIAMOND_OUT_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps
+  role: primary
+  email: diamond@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

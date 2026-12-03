@@ -1,0 +1,48 @@
+id: FI-142
+name: IMMA current-day BAI2
+partner: MF
+direction: in
+format: BAI2
+channel: tibco
+layout: bai2
+handler: bai2_balances
+host_file_name: IMMA_CURRENT
+host_file_configurable: true
+schedule:
+  kind: intraday
+  business_days_only: true
+  window:
+  - 08:00
+  - '17:00'
+  interval_min: 60
+frequency_text: Hourly 08:00-17:00
+sla:
+  latest: 09:00
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: IMMA_CURRENT_{yyyymmdd}*
+owner_team: Mainframe Ops
+reversible: true
+contacts:
+- name: Mainframe Ops
+  role: primary
+  email: mf@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []
+account_types:
+- category: savings_investment
+  subtypes:
+  - mmda
+  - sweep_investment_mmf
+account_type_routing: true

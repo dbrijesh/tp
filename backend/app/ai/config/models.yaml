@@ -1,0 +1,43 @@
+# Model roles for the agents (SPEC_AGENTS GW-01). Slugs are OpenRouter model IDs; nothing model-specific lives in code.
+# Chosen for cost: all five roles together cost a few US cents per dashboard or Brief. Re-run `scripts/ai-bakeoff` to compare other models,
+# and `scripts/ai-models` to list what OpenRouter offers. Every role has fallbacks that OpenRouter tries in order.
+roles:
+  planner:        # tool use and structured plans for both agents
+    model: "anthropic/claude-haiku-5.5"          # $0.10 in / $0.50 out per million tokens; reliable tool calling, 1M context
+    fallbacks: ["deepseek/deepseek-v4.1-flash", "openai/gpt-oss-120b"]
+    temperature: 0.2
+    max_tokens: 4000
+  writer:         # captions and narrative with fact tokens
+    model: "deepseek/deepseek-v4.1-flash"        # $0.05 in / $0.20 out
+    fallbacks: ["qwen/qwen3.8-flash", "mistralai/mistral-small-2603"]
+    temperature: 0.4
+    max_tokens: 2000
+  fast:           # intent classification, titles, quick fixes
+    model: "z-ai/glm-5.3-flash"                  # $0.04 in / $0.08 out
+    fallbacks: ["qwen/qwen3.7-flash", "mistralai/ministral-8b-2512"]
+    temperature: 0.0
+    max_tokens: 800
+  vision:         # sketch or screenshot to dashboard
+    model: "google/gemini-2.5-flash-lite"        # $0.10 in / $0.40 out, image input
+    fallbacks: ["anthropic/claude-haiku-5.5", "deepseek/deepseek-v4.1-flash"]
+    temperature: 0.1
+    max_tokens: 3000
+  critic:         # reviews dashboards and Briefs before they are shown
+    model: "z-ai/glm-5.3-flash"
+    fallbacks: ["deepseek/deepseek-v4.1-flash"]
+    temperature: 0.0
+    max_tokens: 1200
+limits:
+  max_model_calls: 12
+  max_tool_calls: 20
+  max_seconds: 90
+  max_cost_usd: 0.50
+  context_tokens: 24000
+  rows_to_model: 50
+provider:
+  require_parameters: true      # only endpoints that support the tools and structured output we send
+  data_collection: "deny"       # never route to providers that may store or train on data
+  zdr: true                     # zero-data-retention endpoints only when AI_PRIVACY=strict
+  allow_fallbacks: true
+  sort: "latency"
+cache_control: false            # send cache_control breakpoints on stable prompt blocks (only for providers that support it)

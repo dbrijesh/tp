@@ -1,0 +1,3 @@
+# Golden set for AGT-05 Insight Monitor (AIR-15).
+cases:
+- {id: default-watches, input: "Check my watched measures", tools: [metric_baseline], no_proposals: true}

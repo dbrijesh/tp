@@ -1,0 +1,11 @@
+id: BJ-36
+name: Client health scores and next best product
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "02:00"
+schedule_text: Daily 02:00
+depends_on: []
+handler: bankadmin.bj_36
+calendar: bank

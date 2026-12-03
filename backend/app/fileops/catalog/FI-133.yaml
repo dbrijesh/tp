@@ -1,0 +1,40 @@
+id: FI-133
+name: EDI reports (820 remittance, 822 account analysis, translation reports)
+partner: EDI_TRANSLATOR
+direction: in
+format: X12 + print-image text
+channel: tibco
+layout: FI-133-fixed
+handler: special_report_in
+host_file_name: SPECIAL_EDI
+host_file_configurable: true
+schedule:
+  kind: daily
+  business_days_only: true
+  times:
+  - 06:30
+frequency_text: Daily / on arrival
+sla:
+  latest: 09:00
+loads_into:
+- special_report
+- remittance_detail
+file_pattern: SPECIAL_EDI_{yyyymmdd}*
+owner_team: Report Ops
+reversible: false
+contacts:
+- name: Report Ops
+  role: primary
+  email: edi_translator@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

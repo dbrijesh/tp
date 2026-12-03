@@ -1,0 +1,34 @@
+id: FI-053
+name: Wire completions (IMAD/OMAD)
+partner: PAYPLUS
+direction: in
+format: XML
+channel: tibco
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Real time
+sla: {}
+loads_into:
+- payment
+file_pattern: FI-053_{yyyymmdd}*
+owner_team: Wire Ops
+reversible: false
+contacts:
+- name: Wire operations
+  role: primary
+  email: payplus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

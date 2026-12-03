@@ -1,0 +1,3 @@
+# Golden set for AGT-10 Reconciliation.
+cases:
+- {id: nothing-to-match, input: "Reconcile today's receipts", tools: [recon_suggestions], flagged: false}

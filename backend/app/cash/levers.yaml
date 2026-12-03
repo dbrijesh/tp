@@ -1,0 +1,18 @@
+# SIM-02: the lever catalogue. Each lever is typed and validated; `limit` is how far the tornado (SIM-06) pushes it; `label` is filled from the parameters.
+levers:
+  delay_receipts:      {label: "{scope_label} pays {weeks} week(s) late", params: {counterparty: "str?", segment: "str?", category: "str?", weeks: int}, limit: {weeks: 6}, kind: timing}
+  accelerate_receipts: {label: "{scope_label} pays {weeks} week(s) early", params: {counterparty: "str?", segment: "str?", category: "str?", weeks: int}, limit: {weeks: 3}, kind: timing}
+  receipts_haircut:    {label: "Customer receipts {pct}% lower", params: {counterparty: "str?", segment: "str?", pct: num}, limit: {pct: 10}, kind: amount}
+  customer_default:    {label: "{scope_label} does not pay {pct}% of open invoices", params: {counterparty: str, pct: num}, limit: {pct: 100}, kind: amount}
+  defer_payment:       {label: "Defer {what} to {new_date}", params: {flow_key: "str?", category: "str?", new_date: "date?", weeks: "int?"}, limit: {weeks: 4}, kind: timing}
+  prepay_payment:      {label: "Pay {what} early on {new_date}", params: {flow_key: "str?", category: "str?", new_date: "date?", weeks: "int?"}, limit: {weeks: 2}, kind: timing}
+  one_off_flow:        {label: "One-off {direction} of {amount} on {date}", params: {date: date, amount: money, direction: str, category: "str?", entity_id: "str?", currency: "str?"}, kind: add}
+  facility_draw:       {label: "Draw {amount} on the revolver on {date}", params: {amount: money, date: date, repay_date: "date?", facility_id: "str?"}, limit: {amount: max}, kind: add}
+  investment:          {label: "Invest {amount} on {date} for {weeks} weeks", params: {amount: money, date: date, weeks: int, rate_bps: "int?"}, kind: add}
+  fx_shock:            {label: "{currency} {pct}% against USD", params: {currency: str, pct: num, from_date: "date?"}, limit: {pct: -10}, kind: fx}
+  rate_shock:          {label: "Rates {bps} bps", params: {bps: int}, limit: {bps: 200}, kind: rate}
+  volume_shock:        {label: "{category_label} {pct}%", params: {category: str, pct: num}, limit: {pct: -15}, kind: amount}
+  sweep_change:        {label: "Sweep target changed", params: {structure_id: str, target: money}, kind: other}
+  payroll_change:      {label: "Payroll {pct}% / {days} day(s)", params: {pct: "num?", days: "int?"}, limit: {pct: 5}, kind: amount}
+  stress_template:     {label: "Stress: {template}", params: {template: str}, kind: bundle}
+  facility_freeze:     {label: "Revolver unavailable", params: {}, kind: other}

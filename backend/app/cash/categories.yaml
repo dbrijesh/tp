@@ -1,0 +1,34 @@
+# CP-03: the cash flow taxonomy. `group` drives the mirror flow bars (CV-04); `deferrable` is the default for new items in that category
+# (payroll, taxes and debt service are never deferrable: OPT-02). `txn_map` maps existing transaction categories (by debit/credit) onto this taxonomy.
+categories:
+  - {code: customer_receipts,  name: Customer receipts,       direction: in,  group: customers}
+  - {code: card_receipts,      name: Card and retail receipts, direction: in, group: other_in,  txn: []}
+  - {code: intercompany_in,    name: Intercompany in,          direction: in,  group: other_in,  txn: []}
+  - {code: interest_received,  name: Interest received,        direction: in,  group: other_in,  txn: []}
+  - {code: investment_maturity, name: Investment maturities,   direction: in,  group: other_in,  txn: []}
+  - {code: borrowing,          name: Borrowing drawdowns,      direction: in,  group: other_in,  txn: []}
+  - {code: other_in,           name: Other in,                 direction: in,  group: other_in,  txn: [Other, Treasury, Transfer, Card settlement, Interest, Vendor payment, Rent, Tax, Benefits, Insurance, Payroll, Loan, Bank fee, Utilities, Intercompany]}
+  - {code: supplier_payments,  name: Supplier payments,        direction: out, group: suppliers, deferrable: true}
+  - {code: payroll,            name: Payroll,                  direction: out, group: payroll,   never_defer: true}
+  - {code: payroll_taxes,      name: Payroll taxes,            direction: out, group: payroll,   never_defer: true}
+  - {code: corporate_tax,      name: Corporate tax,            direction: out, group: tax_debt_capex, never_defer: true}
+  - {code: indirect_tax,       name: Indirect tax,             direction: out, group: tax_debt_capex, never_defer: true}
+  - {code: rent_leases,        name: Rent and leases,          direction: out, group: suppliers}
+  - {code: debt_interest,      name: Debt interest,            direction: out, group: tax_debt_capex, never_defer: true}
+  - {code: debt_principal,     name: Debt principal,           direction: out, group: tax_debt_capex, never_defer: true}
+  - {code: capex,              name: Capex,                    direction: out, group: tax_debt_capex, deferrable: true}
+  - {code: dividends,          name: Dividends,                direction: out, group: tax_debt_capex}
+  - {code: intercompany_out,   name: Intercompany out,         direction: out, group: suppliers}
+  - {code: fx_settlements,     name: FX settlements,           direction: out, group: suppliers}
+  - {code: fees,               name: Fees,                     direction: out, group: suppliers}
+  - {code: other_out,          name: Other out,                direction: out, group: suppliers}
+groups:
+  customers:      {label: Customers,          side: in}
+  other_in:       {label: Other in,           side: in}
+  suppliers:      {label: Suppliers,          side: out}
+  payroll:        {label: Payroll,            side: out}
+  tax_debt_capex: {label: Tax, debt, capex,   side: out}
+txn_map:
+  C: {Customer receipt: customer_receipts, Card settlement: card_receipts, Interest: interest_received, Intercompany: intercompany_in, Loan: borrowing, "*": other_in}
+  D: {Vendor payment: supplier_payments, Payroll: payroll, Benefits: payroll, Tax: corporate_tax, Rent: rent_leases, Interest: debt_interest, Loan: debt_principal,
+      Intercompany: intercompany_out, Bank fee: fees, Card settlement: fees, "*": other_out}

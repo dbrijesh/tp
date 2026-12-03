@@ -1,0 +1,56 @@
+
+
+# ---- system management (SAM-103, SAM-118, SAM-116, SAM-120) ------------------------------------------------------------------------------------------
+class ParamIn(BaseModel):
+    value: str = Field(max_length=500)
+
+
+@router.get("/sam/system/params")
+async def system_params(ctx: Ctx = Depends(require_bo("bo.health.view")), db: AsyncSession = Depends(get_db, scope="function")):
+    rows = {r.key: r for r in (await db.scalars(select(SystemParam))).all()}
+    pending = {c.object_key: c.id for c in (await db.scalars(select(ConfigChange).where(ConfigChange.area == "system_param", ConfigChange.status == "pending"))).all()}
+    return {"items": [{**{k: v for k, v in spec.items() if k != "default"}, "default": spec["default"], "value": params.get(k), "changed": k in rows, "pending_change": pending.get(k)} for k, spec in params.catalogue().items()]}
+
+
+@router.post("/sam/system/params/{key}")
+async def system_param_set(key: str, body: ParamIn, ctx: Ctx = Depends(require_bo("bo.config.edit")), db: AsyncSession = Depends(get_db, scope="function")):
+    new = params.validate(key, body.value)
+    row = await db.scalar(select(SystemParam).where(SystemParam.key == key))
+    old = row.value_json["v"] if row else None
+    if new == params.get(key):
+        raise AppError("VALIDATION_ERROR", "That is already the current value.")
+    spec = params.catalogue()[key]
+    ch = await cfg.propose(db, ctx, "system_param", "system_param", key, f"Set {key} to {new}" + (" (needs a restart)" if spec["restart"] else ""), {"value": old}, {"value": new})
+    return to_dict(ch)
+
+
+@router.get("/sam/system/info")
+async def system_info(ctx: Ctx = Depends(require_bo("bo.health.view")), db: AsyncSession = Depends(get_db, scope="function")):
+    """Version, migration level and database size. Row counts are for the tables staff ask about most."""
+    from sqlalchemy import text
+
+    from app.core.config import settings
+
+    level = await db.scalar(text("select version_num from alembic_version"))
+    counts = {}
+    for t in ("user", "company", "payment", "transaction", "audit_event", "config_change", "agent_run"):
+        try:
+            counts[t] = await db.scalar(text(f'select count(*) from "{t}"'))
+        except Exception:  # noqa: BLE001  (a table this build does not have)
+            continue
+    size = None
+    path = settings.database_url.split("///", 1)[-1] if "sqlite" in settings.database_url else None
+    if path and os.path.exists(path):
+        size = os.path.getsize(path)
+    return {"version": settings.release_version, "env": settings.env, "migration": level, "database_bytes": size, "row_counts": counts}
+
+
+@router.post("/sam/system/cache/clear")
+async def system_cache_clear(ctx: Ctx = Depends(require_bo("bo.config.edit")), db: AsyncSession = Depends(get_db, scope="function")):
+    """SAM-118: drop the in-process caches so the next request reads fresh rights and settings."""
+    from app.entitlements import service as ents
+
+    ents.invalidate()
+    await params.load(db)
+    await audit(db, ctx, "system.cache_cleared", "system", None)
+    return {"cleared": ["rights", "settings"]}

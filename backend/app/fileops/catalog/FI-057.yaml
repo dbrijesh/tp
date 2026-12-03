@@ -1,0 +1,34 @@
+id: FI-057
+name: Wire recall responses
+partner: PAYPLUS
+direction: in
+format: camt.029
+channel: tibco
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Event
+sla: {}
+loads_into:
+- payment
+file_pattern: FI-057_{yyyymmdd}*
+owner_team: Wire Ops
+reversible: false
+contacts:
+- name: Wire operations
+  role: primary
+  email: payplus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

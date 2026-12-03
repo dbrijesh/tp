@@ -1,0 +1,36 @@
+id: FI-088
+name: Lockbox remittance detail
+partner: LOCKBOX_PROCESSOR
+direction: in
+format: Fixed width
+channel: sftp
+layout: FI-088-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - FI-087
+frequency_text: With FI-087
+sla: {}
+loads_into:
+- lockbox_item
+file_pattern: FI-088_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: lockbox_processor@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

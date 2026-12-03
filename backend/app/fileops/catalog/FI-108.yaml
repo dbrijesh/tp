@@ -1,0 +1,40 @@
+id: FI-108
+name: Approved payments to GL journal
+partner: TIBCO_GL
+direction: out
+format: Fixed width
+channel: tibco
+layout: FI-108-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 60
+  window:
+  - 07:00
+  - '18:00'
+frequency_text: Hourly + EOD
+sla: {}
+loads_into:
+- payment
+file_pattern: FI-108_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: Integration team
+  role: primary
+  email: tibco_gl@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

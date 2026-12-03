@@ -1,0 +1,3 @@
+# Golden set for AGT-16 Sanctions Reviewer.
+cases:
+- {id: top-hit, input: "Show evidence for the top open hit", tools: [hit_evidence], no_proposals: true}

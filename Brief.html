@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Analyst — Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7F3}
+a{color:#2E7D25}a:hover{color:#1F5C1A}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
+.chip{font-weight:600;font-family:'Space Grotesk',Inter,sans-serif;font-size:inherit;font-variant-numeric:tabular-nums;color:#1F5C1A;background:#EAF6E7;border:1px solid #C5E6BE;border-radius:6px;padding:1px 6px;cursor:pointer;margin:0 1px;line-height:inherit}
+.chip:hover{background:#DDF1D9;border-color:#54B848}
+.chip.on{background:#1F5C1A;color:#FFFFFF;border-color:#1F5C1A}
+.chip.neg{color:#9A3412;background:#FFF1E8;border-color:#F7C9AD}
+.chip.neg.on{background:#9A3412;color:#FFFFFF;border-color:#9A3412}
+.card{background:#FFFFFF;border:1px solid #E3E8E2;border-radius:14px;padding:22px;box-sizing:border-box;min-width:0}
+.pill{font:500 13px Inter,sans-serif;color:#1C2B1A;background:#FFFFFF;border:1px solid #D5DDD3;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box}
+.pill:hover{border-color:#54B848;color:#1F5C1A}
+.btn{font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;border:1px solid #D5DDD3;background:#FFFFFF;color:#1C2B1A}
+.btn.primary{background:#2E7D25;border-color:#2E7D25;color:#FFFFFF}
+.btn.primary:hover{background:#1F5C1A;color:#FFFFFF}
+.btn:hover{border-color:#54B848}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;color:#5E6B5C;padding:8px 10px;border-bottom:1px solid #E3E8E2;white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #EEF2ED;white-space:nowrap}
+.tbl td.r,.tbl th.r{text-align:right}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C2B1A; min-height: 100vh; background: #F4F7F3">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E8E2">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#54B848"></rect><path d="M8 18 L13 10 L16 15 L20 9" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="font: 700 16px 'Space Grotesk', Inter, sans-serif">Demo Bank</span>
+        <span style="font-size: 13px; color: #5E6B5C">eTreasury</span>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px" aria-label="Main">
+        <a href="Main.html" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Dashboards</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Accounts</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Payments</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; color: #3E4A3C; text-decoration: none">Fraud Center</a>
+        <a href="#" style="padding: 8px 12px; border-radius: 8px; background: #F1F9EF; color: #1F5C1A; font-weight: 600; text-decoration: none">Reports</a>
+      </nav>
+      <div style="flex: 1 1 200px"></div>
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #1C2B1A; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 600" aria-label="Signed in as Priya Raman">PR</div>
+    </div>
+  </header>
+
+  <div style="max-width: 1440px; margin: 0 auto; padding: 20px 24px 40px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: #5E6B5C; margin-bottom: 14px">
+      <a href="Main.html" style="font-weight: 600">← APAC Liquidity</a>
+      <span aria-hidden="true">/</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: #1C2B1A; color: #FFFFFF; border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: 12px">
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#9ED593"></path></svg>
+        Report Analyst · Investigation
+      </span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <!-- BRIEF -->
+      <main style="flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+        <section class="card" style="padding: 28px">
+          <div style="font-size: 13px; color: #5E6B5C; font-weight: 500">You asked</div>
+          <h1 style="margin: 4px 0 8px; font: 700 30px/1.15 'Space Grotesk', Inter, sans-serif; letter-spacing: -0.4px">Why did APAC net flow dip on 12 Nov?</h1>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #3E4A3C">
+            <span style="background: #F4F7F3; border-radius: 8px; padding: 5px 10px">5 APAC entities · 63 accounts</span>
+            <span style="background: #F4F7F3; border-radius: 8px; padding: 5px 10px">12 Nov vs median of 14 Oct – 11 Nov</span>
+            <span style="background: #F4F7F3; border-radius: 8px; padding: 5px 10px">USD · book transfers excluded</span>
+            <span style="background: #EAF6E7; color: #1F5C1A; border-radius: 8px; padding: 5px 10px; font-weight: 600">All source files on time</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: 26px; padding-top: 24px; border-top: 1px solid #EEF2ED">
+            <div style="flex: 0 0 auto">
+              <div class="num" style="font-size: 76px; font-weight: 700; line-height: 0.95; color: #9A3412; letter-spacing: -2px">−$4.2M</div>
+              <div style="font-size: 13px; color: #5E6B5C; margin-top: 8px">net flow on 12 Nov · <span class="num" style="font-weight: 600; color: #9A3412">$5.0M</span> below normal</div>
+            </div>
+            <p style="flex: 1 1 360px; margin: 0; font-size: 20px; line-height: 1.55; color: #1C2B1A">
+              Two international wires from Singapore to Acme GmbH explain <button type="button" class="{{facts.B2.cls}}" onClick="{{facts.B2.open}}">$3.1M</button>, or <button type="button" class="{{facts.B3.cls}}" onClick="{{facts.B3.open}}">74%</button> of the dip. Payroll ran two days early and lockbox receipts were light.
+            </p>
+          </div>
+        </section>
+
+        <!-- findings -->
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px" aria-label="Key findings">
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span class="num" style="width: 28px; height: 28px; border-radius: 50%; background: #1C2B1A; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">1</span>
+              <span style="font-size: 12px; font-weight: 600; color: #1F5C1A; background: #EAF6E7; border-radius: 999px; padding: 4px 10px">High confidence</span>
+            </div>
+            <h3 style="margin: 14px 0 6px; font: 600 17px 'Space Grotesk', Inter, sans-serif">Supplier wires to Acme GmbH</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #3E4A3C">Two scheduled EUR payments totalling <button type="button" class="{{facts.B2.cls}}" onClick="{{facts.B2.open}}">$3.1M</button> left Singapore Ops. Both were approved on 11 Nov by two users.</p>
+          </article>
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span class="num" style="width: 28px; height: 28px; border-radius: 50%; background: #1C2B1A; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">2</span>
+              <span style="font-size: 12px; font-weight: 600; color: #1F5C1A; background: #EAF6E7; border-radius: 999px; padding: 4px 10px">High confidence</span>
+            </div>
+            <h3 style="margin: 14px 0 6px; font: 600 17px 'Space Grotesk', Inter, sans-serif">Payroll ran early</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #3E4A3C">Singapore payroll of <button type="button" class="{{facts.B4.cls}}" onClick="{{facts.B4.open}}">$0.9M</button> settled on 12 Nov instead of 14 Nov, following the recurring schedule's holiday rule.</p>
+          </article>
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span class="num" style="width: 28px; height: 28px; border-radius: 50%; background: #1C2B1A; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">3</span>
+              <span style="font-size: 12px; font-weight: 600; color: #7A4F00; background: #FFF6DB; border-radius: 999px; padding: 4px 10px" title="One lockbox file arrived late and was loaded at 9:12 AM">Medium confidence</span>
+            </div>
+            <h3 style="margin: 14px 0 6px; font: 600 17px 'Space Grotesk', Inter, sans-serif">Lighter lockbox receipts</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #3E4A3C">Hong Kong lockbox brought in <button type="button" class="{{facts.B5.cls}}" onClick="{{facts.B5.open}}">$0.6M</button> less than a typical Wednesday. One file arrived late.</p>
+          </article>
+        </section>
+
+        <!-- drivers + waterfall -->
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+          <div class="card">
+            <h2 style="margin: 0; font: 600 17px 'Space Grotesk', Inter, sans-serif">What moved net flow</h2>
+            <p style="margin: 4px 0 18px; font-size: 13px; color: #5E6B5C">Contribution to the change vs a normal day · $M</p>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{drivers}}" as="d" hint-placeholder-count="5">
+                <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) 60px; align-items: center; gap: 10px">
+                  <span style="{{d.labelStyle}}">{{d.label}}</span>
+                  <div style="position: relative; height: 26px">
+                    <div style="position: absolute; left: 80%; top: -4px; bottom: -4px; width: 1px; background: #C9D3C6"></div>
+                    <div style="{{d.barStyle}}"></div>
+                  </div>
+                  <span class="num" style="{{d.valStyle}}">{{d.val}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top: 14px; font-size: 12px; color: #2E7D25; font-weight: 600">Drivers add up to the total change. Check passed.</div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin: 0; font: 600 17px 'Space Grotesk', Inter, sans-serif">APAC cash on 12 Nov</h2>
+            <p style="margin: 4px 0 8px; font-size: 13px; color: #5E6B5C">Opening to closing available balance · axis starts at $405M</p>
+            <svg viewBox="0 0 520 240" width="100%" role="img" aria-label="Waterfall: opening 421.0 million, inflows plus 6.3, outflows minus 10.5, closing 416.8 million">
+              <line x1="20" y1="200" x2="500" y2="200" stroke="#C9D3C6"></line>
+              <rect x="40" y="64" width="80" height="136" rx="6" fill="#334155"></rect>
+              <line x1="120" y1="64" x2="160" y2="64" stroke="#9AA79A" stroke-dasharray="3 3"></line>
+              <rect x="160" y="10.5" width="80" height="53.5" rx="6" fill="#2E7D25"></rect>
+              <line x1="240" y1="10.5" x2="280" y2="10.5" stroke="#9AA79A" stroke-dasharray="3 3"></line>
+              <rect x="280" y="10.5" width="80" height="89.2" rx="6" fill="#E8590C"></rect>
+              <line x1="360" y1="99.7" x2="400" y2="99.7" stroke="#9AA79A" stroke-dasharray="3 3"></line>
+              <rect x="400" y="99.7" width="80" height="100.3" rx="6" fill="#334155"></rect>
+              <text x="80" y="56" text-anchor="middle" fill="#1C2B1A" style="font: 700 14px 'Space Grotesk', sans-serif">$421.0M</text>
+              <text x="200" y="40" text-anchor="middle" fill="#FFFFFF" style="font: 700 14px 'Space Grotesk', sans-serif">+$6.3M</text>
+              <text x="320" y="60" text-anchor="middle" fill="#FFFFFF" style="font: 700 14px 'Space Grotesk', sans-serif">−$10.5M</text>
+              <text x="440" y="91" text-anchor="middle" fill="#1C2B1A" style="font: 700 14px 'Space Grotesk', sans-serif">$416.8M</text>
+              <text x="80" y="222" text-anchor="middle" fill="#5E6B5C" style="font: 12px Inter, sans-serif">Opening</text>
+              <text x="200" y="222" text-anchor="middle" fill="#5E6B5C" style="font: 12px Inter, sans-serif">Inflows</text>
+              <text x="320" y="222" text-anchor="middle" fill="#5E6B5C" style="font: 12px Inter, sans-serif">Outflows</text>
+              <text x="440" y="222" text-anchor="middle" fill="#5E6B5C" style="font: 12px Inter, sans-serif">Closing</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- evidence -->
+        <section class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
+            <h2 style="margin: 0; font: 600 17px 'Space Grotesk', Inter, sans-serif">Evidence · largest movements on 12 Nov</h2>
+            <a href="#" style="font-size: 13px; font-weight: 600">Open all 1,284 transactions</a>
+          </div>
+          <div style="overflow-x: auto; margin-top: 12px">
+            <table class="tbl">
+              <thead><tr><th>Account</th><th>Type</th><th>Counterparty</th><th>Reference</th><th class="r">Amount (USD)</th></tr></thead>
+              <tbody>
+                <sc-for list="{{evidence}}" as="e" hint-placeholder-count="5">
+                  <tr>
+                    <td><span style="font-weight: 500">{{e.acct}}</span></td>
+                    <td>{{e.type}}</td>
+                    <td>{{e.cp}}</td>
+                    <td class="num" style="color: #5E6B5C">{{e.ref}}</td>
+                    <td class="r num" style="{{e.amtStyle}}">{{e.amt}}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- next + actions -->
+        <section class="card" style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+          <div style="flex: 1 1 360px">
+            <div style="font-size: 13px; color: #5E6B5C; font-weight: 500; margin-bottom: 8px">Ask next</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" class="pill">Will the Acme payments repeat next month?</button>
+              <button type="button" class="pill">Compare with October</button>
+              <button type="button" class="pill">Break down by rail</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="btn">Pin to chart</button>
+            <button type="button" class="btn">Export PDF</button>
+            <button type="button" class="btn primary">Save as monthly report</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- TRAIL -->
+      <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px" aria-label="Analysis trail">
+        <div style="border: 1px solid #C5E6BE; background: #F1F9EF; border-radius: 14px; padding: 16px">
+          <div style="font-size: 12px; font-weight: 600; color: #1F5C1A; text-transform: uppercase; letter-spacing: 0.6px">Where this number comes from</div>
+          <div class="num" style="font-size: 28px; font-weight: 700; margin-top: 6px">{{sel.value}}</div>
+          <div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{sel.label}}</div>
+          <div style="font-size: 13px; color: #3E4A3C; line-height: 1.5; margin-top: 6px">{{sel.query}}</div>
+          <div style="font-size: 12px; color: #5E6B5C; margin-top: 6px">{{sel.meta}}</div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E3E8E2; border-radius: 14px; padding: 16px">
+          <div style="font-size: 12px; font-weight: 600; color: #5E6B5C; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px">Analysis trail</div>
+          <ol style="list-style: none; margin: 0; padding: 0; position: relative">
+            <sc-for list="{{trail}}" as="t" hint-placeholder-count="8">
+              <li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding-bottom: 14px">
+                <div style="display: flex; flex-direction: column; align-items: center">
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: #2E7D25; margin-top: 4px"></span>
+                  <span style="{{t.lineStyle}}"></span>
+                </div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600">{{t.label}}</div>
+                  <div class="num" style="font-size: 12px; color: #5E6B5C; margin-top: 2px">{{t.meta}}</div>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+          <div style="background: #1C2B1A; color: #DDE6DB; border-radius: 10px; padding: 12px; font: 12px/1.6 'Space Grotesk', ui-monospace, monospace; margin-top: 4px">
+            <div style="color: #9ED593; font-weight: 600; margin-bottom: 4px">Step 4 query, in plain words</div>
+            Change in net flow · 12 Nov vs median day · split by legal entity, rail and counterparty · APAC · USD
+          </div>
+          <div class="num" style="font-size: 12px; color: #5E6B5C; margin-top: 12px">planner · writer · critic · 6 calls · 11 s · $0.03</div>
+          <div style="font-size: 12px; color: #5E6B5C; margin-top: 2px">Sent to the model: totals only, names as codes</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</script>
+<script>
+/* Tiny standalone renderer for the mockup templates: {{holes}}, <sc-for>, <sc-if>, onX handlers, setState. */
+(function () {
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function attrs(tag) { var o = {}, re = /([\w$-]+)="([^"]*)"/g, m; while ((m = re.exec(tag))) o[m[1]] = m[2]; return o; }
+  function holeOf(s) { var m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+  function findClose(src, tag, from) {
+    var re = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 1, m; re.lastIndex = from;
+    while ((m = re.exec(src))) { depth += m[1] ? -1 : 1; if (depth === 0) return { start: m.index, end: re.lastIndex }; }
+    throw new Error('Unclosed ' + tag);
+  }
+  var handlers, hid;
+  function fill(text, scope) {
+    text = text.replace(/\son([A-Z][a-zA-Z]*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (_, ev, p) {
+      var fn = lookup(p, scope); var id = 'h' + (hid++); handlers[id] = fn;
+      return ' data-dc-on' + ev.toLowerCase() + '="' + id + '"';
+    });
+    return text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { return esc(lookup(p, scope)); });
+  }
+  function render(src, scope) {
+    var out = '', pos = 0, re = /<(sc-for|sc-if)\b[^>]*>/g, m;
+    while ((m = re.exec(src))) {
+      out += fill(src.slice(pos, m.index), scope);
+      var tag = m[1], a = attrs(m[0]), close = findClose(src, tag, re.lastIndex), inner = src.slice(re.lastIndex, close.start);
+      if (tag === 'sc-if') { if (lookup(holeOf(a.value) || 'false', scope)) out += render(inner, scope); }
+      else {
+        var list = lookup(holeOf(a.list) || '', scope) || [], as = a.as || 'item';
+        list.forEach(function (it, i) { var s = Object.create(scope); s[as] = it; s.$index = i; out += render(inner, s); });
+      }
+      pos = close.end; re.lastIndex = close.end;
+    }
+    return out + fill(src.slice(pos), scope);
+  }
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    for (var i = a.attributes.length - 1; i >= 0; i--) { var n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+    for (var j = 0; j < b.attributes.length; j++) { var at = b.attributes[j]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    if (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') return;
+    var ac = Array.prototype.slice.call(a.childNodes), bc = Array.prototype.slice.call(b.childNodes);
+    for (var k = 0; k < bc.length; k++) { if (k < ac.length) morph(ac[k], bc[k]); else a.appendChild(bc[k]); }
+    for (var r = bc.length; r < ac.length; r++) a.removeChild(ac[r]);
+  }
+  window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); this.__render(); };
+  window.DCLogic.prototype.forceUpdate = function () { this.__render(); };
+  window.mountDC = function (Component) {
+    var tpl = document.getElementById('dc-template').textContent, root = document.getElementById('dc-root');
+    var c = new Component({}), first = true;
+    c.__render = function () {
+      handlers = {}; hid = 0;
+      var html = render(tpl, c.renderVals()), tmp = document.createElement('div'); tmp.innerHTML = html;
+      if (first) { root.innerHTML = ''; while (tmp.firstChild) root.appendChild(tmp.firstChild); first = false; }
+      else morph(root, (function () { var d = document.createElement('div'); d.id = 'dc-root'; while (tmp.firstChild) d.appendChild(tmp.firstChild); return d; })());
+      root.__h = handlers;
+    };
+    ['click', 'input', 'change', 'mouseover'].forEach(function (ev) {
+      root.addEventListener(ev, function (e) {
+        var el = e.target.closest && e.target.closest('[data-dc-on' + ev + ']'); if (!el) return;
+        var fn = root.__h[el.getAttribute('data-dc-on' + ev)]; if (typeof fn === 'function') fn(e);
+      });
+    });
+    c.__render();
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fact: 'B2' };
+  }
+  renderVals() {
+    var self = this;
+    var FACTS = {
+      B2: { value: '$3.1M', label: 'Wires to Acme GmbH on 12 Nov', neg: false, query: 'Sum of international wire debits · counterparty = Acme GmbH · posted 12 Nov · APAC · USD', meta: '2 payments · PAY-2026-118804, PAY-2026-118805' },
+      B3: { value: '74%', label: 'Share of the dip explained by those wires', neg: false, query: '$3.1M ÷ $4.2M total change, from the driver breakdown', meta: 'Driver check: contributions sum to the total' },
+      B4: { value: '$0.9M', label: 'Singapore payroll settled 12 Nov', neg: false, query: 'Sum of ACH PPD payroll debits · Northwind Singapore Payroll ••2290 · 12 Nov', meta: '412 entries · recurring series RS-0007' },
+      B5: { value: '$0.6M', label: 'Lockbox receipts below a typical Wednesday', neg: true, query: 'Lockbox credits on 12 Nov vs median of the last 8 Wednesdays · HK Collections ••8812', meta: 'FI-087 file 2 of 3 arrived 9:12 AM (SLA 7:30 AM)' }
+    };
+    var facts = {};
+    Object.keys(FACTS).forEach(function (k) {
+      var f = FACTS[k];
+      facts[k] = { cls: 'chip' + (f.neg ? ' neg' : '') + (self.state.fact === k ? ' on' : ''), open: function () { self.setState({ fact: k }); } };
+    });
+    var s = FACTS[this.state.fact] || FACTS.B2;
+
+    var d = [['Wires to Acme GmbH', -3.1], ['Payroll ran early', -0.9], ['Lighter lockbox receipts', -0.6], ['Everything else', 0.4], ['Total change', -4.2]];
+    var drivers = d.map(function (x, i) {
+      var v = x[1], total = i === 4;
+      var w = Math.abs(v) / 4.2 * 78;
+      var bar = v < 0
+        ? 'position: absolute; top: 3px; height: 20px; border-radius: 5px; right: 20%; width: ' + w.toFixed(1) + '%; background: ' + (total ? '#9A3412' : '#E8590C')
+        : 'position: absolute; top: 3px; height: 20px; border-radius: 5px; left: 80%; width: ' + w.toFixed(1) + '%; background: #2E7D25';
+      return {
+        label: x[0],
+        labelStyle: 'font-size: 13px; font-weight: ' + (total ? '700' : '500'),
+        barStyle: bar,
+        val: (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(1) + 'M',
+        valStyle: 'font-size: 13px; font-weight: 700; text-align: right; color: ' + (v < 0 ? '#9A3412' : '#1F5C1A')
+      };
+    });
+
+    var ev = [
+      ['Singapore Ops ••4471', 'Intl wire · EUR', 'Acme GmbH', 'UETR 7f3c…a21e', -1850000],
+      ['Singapore Ops ••4471', 'Intl wire · EUR', 'Acme GmbH', 'UETR 0b91…44d0', -1250000],
+      ['Singapore Payroll ••2290', 'ACH PPD · payroll', '412 employees', 'Batch 000731', -912400],
+      ['HK Collections ••8812', 'Lockbox deposit', '3 batches', 'LBX 4410', 1104250],
+      ['AU Ops ••9034', 'Wire in', 'Pacific Freight Pty', 'IMAD 20261112…', 640000]
+    ];
+    var evidence = ev.map(function (e) {
+      var neg = e[4] < 0;
+      return {
+        acct: e[0], type: e[1], cp: e[2], ref: e[3],
+        amt: (neg ? '−' : '+') + '$' + Math.abs(e[4]).toLocaleString('en-US', { minimumFractionDigits: 2 }),
+        amtStyle: 'font-weight: 600; color: ' + (neg ? '#9A3412' : '#1F5C1A')
+      };
+    });
+
+    var tr = [
+      ['Framed the question', 'measure: net flow · scope: APAC · 0.4 s'],
+      ['Queried daily net flow', '30 rows · 120 ms'],
+      ['Checked for anomalies', '1 found: 12 Nov, 5.0M below norm'],
+      ['Explained the change', 'entity · rail · counterparty · 210 ms'],
+      ['Pulled largest movements', '5 of 1,284 rows · 90 ms'],
+      ['Reconciled', 'drivers sum to total · difference 0.00'],
+      ['Wrote the brief', '9 facts linked · 0 typed numbers'],
+      ['Reviewed', 'answers the question · 3 follow-ups']
+    ];
+    var trail = tr.map(function (t, i) {
+      return { label: t[0], meta: t[1], lineStyle: i === tr.length - 1 ? 'display: none' : 'flex: 1; width: 2px; background: #DDF1D9; margin-top: 4px; min-height: 24px' };
+    });
+
+    return { facts: facts, sel: { value: s.value, label: s.label, query: s.query, meta: s.meta }, drivers: drivers, evidence: evidence, trail: trail };
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>

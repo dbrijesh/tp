@@ -1,0 +1,41 @@
+id: FI-123
+name: Prior-day and current-day reporting to clients
+partner: CLIENTS
+direction: out
+format: BAI2, MT940/942, camt.052/053/054 (per client choice)
+channel: sftp
+layout: bai2
+handler: generic
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 60
+  window:
+  - 07:00
+  - '18:00'
+frequency_text: Prior-day 06:30; intraday hourly
+sla: {}
+loads_into:
+- balance_snapshot
+- transaction
+file_pattern: FI-123_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: clients@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: true
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

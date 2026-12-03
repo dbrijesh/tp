@@ -1,0 +1,21 @@
+key: admin_change.cutoff_extension
+kind: admin_change
+name: Holding a cut-off open
+description: Short extensions run at once. Longer ones, or ones for every client, need a second person. The limit lives here, not in code.
+body:
+  combine: strictest
+  rules:
+    - id: long_extension
+      priority: 60
+      when: {fact: minutes, op: gt, value: 30}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "Holding a cut-off open for more than 30 minutes needs a second person."}
+    - id: all_clients_extension
+      priority: 50
+      when: {all: [{fact: all_clients, op: eq, value: true}, {fact: minutes, op: gt, value: 15}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 1}], reason: "Extending for every client by more than 15 minutes needs a second person."}
+  default: {decision: allow}
+tests:
+  - {name: a short extension for one client runs at once, given: {minutes: 15, all_clients: false}, expect: {decision: allow}}
+  - {name: a long extension needs a second person, given: {minutes: 45, all_clients: false}, expect: {decision: require_approval, matched_rule: long_extension}}
+  - {name: all clients over 15 minutes needs a second person, given: {minutes: 20, all_clients: true}, expect: {decision: require_approval, matched_rule: all_clients_extension}}
+  - {name: all clients for 10 minutes runs at once, given: {minutes: 10, all_clients: true}, expect: {decision: allow}}

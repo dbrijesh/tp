@@ -1,0 +1,35 @@
+# SAM-123: the event catalogue. One entry per event family; an event type is "<family>.<what happened>" and takes the settings of its family.
+# `aliases` lists existing audit prefixes that belong to the family, so every old write path is catalogued without touching it.
+# sensitivity: public | internal | confidential | restricted   retention: short (13 months) | standard (7 years) | long (10 years) | permanent
+# timeline: true shows the event on the company timeline. `schema` lists the payload keys a reader can rely on (extra keys are allowed).
+families:
+  auth:           {owner: auth,        sensitivity: confidential, retention: standard,  timeline: true,  aliases: [login, mfa], schema: [method, outcome]}
+  session:        {owner: auth,        sensitivity: confidential, retention: short,     timeline: false, aliases: [], schema: [reason]}
+  entitlement:    {owner: entitlements, sensitivity: confidential, retention: long,     timeline: true,  aliases: [ent, grant, role, personnel, breakglass], schema: [before, after]}
+  limit:          {owner: entitlements, sensitivity: confidential, retention: long,     timeline: true,  aliases: [], schema: [before, after]}
+  approval_rule:  {owner: approvals,   sensitivity: confidential, retention: long,      timeline: true,  aliases: [approval], schema: [before, after]}
+  payment:        {owner: payments,    sensitivity: confidential, retention: standard,  timeline: true,  aliases: [payment_batch, payment_import, stop_payment, recurring, template, template_group, initiation_set, rfp, fx], schema: [reference, amount, currency, rail, status]}
+  transfer:       {owner: payments,    sensitivity: confidential, retention: standard,  timeline: true,  aliases: [sweep, book, liquidity], schema: [amount, currency]}
+  payee:          {owner: payees,      sensitivity: confidential, retention: standard,  timeline: true,  aliases: [payee_account, recipients, bank], schema: [name]}
+  file:           {owner: fileops,     sensitivity: internal,     retention: standard,  timeline: true,  aliases: [files, fileops, fileservices, special_report, purge, image, lockbox, rdc], schema: [load_id, interface]}
+  alert:          {owner: alerts,      sensitivity: internal,     retention: short,     timeline: false, aliases: [alerts, bulletin, message, dashboard], schema: [code]}
+  case:           {owner: fraud,       sensitivity: restricted,   retention: long,      timeline: true,  aliases: [sanctions, watchlist, fraud_center, achfilter, pospay, achrule, legal_hold], schema: [case_id]}
+  campaign:       {owner: engagement,  sensitivity: internal,     retention: standard,  timeline: false, aliases: [crm], schema: [campaign_id]}
+  onboarding:     {owner: onboarding,  sensitivity: restricted,   retention: long,      timeline: true,  aliases: [], schema: [case_id, stage]}
+  kyb:            {owner: onboarding,  sensitivity: restricted,   retention: long,      timeline: true,  aliases: [], schema: [check, result]}
+  hierarchy:      {owner: hierarchy,   sensitivity: confidential, retention: long,      timeline: true,  aliases: [holding, account_group], schema: [node_id]}
+  config:         {owner: configuration, sensitivity: internal,   retention: long,      timeline: true,  aliases: [sam, academy, integration, open_api, help, content, report, user_report, semantic, export, service_request], schema: [kind, key, version]}
+  flag:           {owner: configuration, sensitivity: internal,   retention: standard,  timeline: false, aliases: [], schema: [flag, state]}
+  fraud:          {owner: fraud,       sensitivity: restricted,   retention: long,      timeline: true,  aliases: [], schema: [signal]}
+  privacy:        {owner: privacy,     sensitivity: restricted,   retention: permanent, timeline: true,  aliases: [], schema: [request_id]}
+  account:        {owner: accounts,    sensitivity: confidential, retention: standard,  timeline: true,  aliases: [card, virtual_account, transactions, receivables, admin, profile], schema: [account_id]}
+  cash:           {owner: cash,        sensitivity: confidential, retention: standard,  timeline: false, aliases: [], schema: [scenario_id]}
+  ai:             {owner: agents,      sensitivity: internal,     retention: standard,  timeline: false, aliases: [agent, assistant], schema: [agent_id, run_id]}
+  audit:          {owner: audit,       sensitivity: restricted,   retention: permanent, timeline: false, aliases: [], schema: [range]}
+  bo:             {owner: backoffice,  sensitivity: confidential, retention: long,      timeline: true,  aliases: [], schema: []}
+  pricing:        {owner: product,     sensitivity: confidential, retention: long,      timeline: true,  aliases: [], schema: []}
+  analytics:      {owner: analytics,   sensitivity: restricted,   retention: long,      timeline: false, aliases: [], schema: []}
+  retention:      {owner: privacy,     sensitivity: restricted,   retention: permanent, timeline: false, aliases: [], schema: []}
+  copilot:        {owner: ops,         sensitivity: restricted,   retention: long,      timeline: false, aliases: [], schema: []}
+  aiops:          {owner: operations,  sensitivity: internal,     retention: standard,  timeline: false, aliases: [], schema: [alert_id, runbook_id]}
+  system:         {owner: platform,    sensitivity: internal,     retention: standard,  timeline: false, aliases: [], schema: []}

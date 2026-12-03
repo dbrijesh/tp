@@ -1,0 +1,17 @@
+# ISO 20022 Bank Transaction Code keys (ENT-40), `domain.family.subfamily`. Rails map to a key; a payment type may override it.
+# `extension: true` marks a key the ISO list does not carry exactly: the bank's own refinement under the same family.
+# High-risk countries feed the `payee_country_risk` approval fact.
+rails:
+  book:          {key: PMNT.ICDT.BOOK, family: transfer, name: Book transfer}
+  ach_credit:    {key: PMNT.ICDT.ACHC, family: ach, name: ACH credit, extension: true}
+  ach_debit:     {key: PMNT.IDDT.ACHD, family: ach, name: ACH debit, extension: true}
+  wire_domestic: {key: PMNT.ICDT.DMCT, family: wire, name: Domestic credit transfer}
+  wire_intl:     {key: PMNT.ICDT.XBCT, family: wire, name: Cross-border credit transfer}
+  instant:       {key: PMNT.ICDT.INST, family: instant, name: Instant credit transfer, extension: true}
+  check:         {key: PMNT.ICHQ.CCHQ, family: check, name: Cheque}
+  card:          {key: PMNT.CCRD.POSD, family: card, name: Card payment}
+received:
+  wire:          {key: PMNT.RCDT.ESCT, family: wire, name: Received credit transfer}
+  ach:           {key: PMNT.RCDT.ACHC, family: ach, name: Received ACH credit, extension: true}
+types: {}
+high_risk_countries: [IR, KP, MM, SY, CU]

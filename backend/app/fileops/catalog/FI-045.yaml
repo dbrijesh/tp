@@ -1,0 +1,34 @@
+id: FI-045
+name: Same-day ACH window summary
+partner: PEP
+direction: in
+format: CSV
+channel: tibco
+layout: FI-045-csv
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: After each same-day window
+sla: {}
+loads_into:
+- reporting
+file_pattern: FI-045_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

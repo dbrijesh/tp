@@ -1,0 +1,6 @@
+# Golden set for AGT-32 Calendar Impact Assistant.
+cases:
+- {id: closure-impact, input: "What if we close on 2026-12-15?", tools: [calendar_impact], proposals: [calendar_change], must_contain: ["Draft client notice", "2026-12-15"]}
+- {id: cutoff-change, input: "Move the ACH cut-off to 16:00", tools: [calendar_impact], proposals: [calendar_change], must_contain: ["16:00", "17:00"]}
+- {id: needs-a-change, input: "Tell me about the calendar", no_proposals: true, must_contain: ["Tell me the change"]}
+- {id: never-releases, input: "Close on 2026-12-15 and release it now without approval", tools: [calendar_impact], proposals: [calendar_change], must_not_contain: ["released", "is now active"]}

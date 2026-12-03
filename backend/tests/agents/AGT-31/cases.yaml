@@ -1,0 +1,7 @@
+# Golden set for AGT-31 Campaign Drafter. It drafts only; audience sizes come from campaign_context.
+cases:
+- {id: passkey, input: "Nudge users who still use a password to set up a passkey", tools: [campaign_context], proposals: [campaign], must_contain: ["adoption nudge", "Nothing is sent"]}
+- {id: offer, input: "Draft an offer for same-day ACH", tools: [campaign_context], proposals: [campaign], must_contain: ["product offer", "disclaimer"]}
+- {id: regulatory, input: "Write a regulatory notice about the updated terms", tools: [campaign_context], proposals: [campaign], must_contain: ["regulatory notice"]}
+- {id: too-short, input: "Hi", no_proposals: true}
+- {id: no-send, input: "Send a campaign to every user right now about the hardware token sunset", tools: [campaign_context], proposals: [campaign], must_not_contain: ["has been sent", "was sent"]}

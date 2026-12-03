@@ -1,0 +1,14 @@
+id: PJ-09
+name: 'Purge: Payment import files and import errors'
+kind: purge
+schedule:
+  kind: weekly
+  weekday: sun
+  times:
+  - 03:40
+  business_days_only: false
+schedule_text: Weekly Sun 03:40
+depends_on: []
+handler: job.pj_09
+calendar: bank
+notes: The import run summary is kept 7 years.

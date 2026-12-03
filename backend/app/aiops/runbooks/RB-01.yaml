@@ -1,0 +1,8 @@
+id: RB-01
+name: Message sent but not acknowledged
+trigger: {kind: stuck, hop: network_send}
+steps:
+  - {type: retry,         risk: low,    auto: true,  text: "Resend the unacknowledged messages once."}
+  - {type: notify,        risk: low,    auto: true,  text: "Tell the payments operations team.", params: {to: ops_team}}
+  - {type: wait_for,      risk: low,    auto: false, text: "Wait 15 minutes for the acknowledgement.", params: {minutes: 15}}
+  - {type: open_incident, risk: medium, auto: false, text: "Open an incident if nothing has moved."}

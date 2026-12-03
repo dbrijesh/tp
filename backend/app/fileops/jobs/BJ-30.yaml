@@ -1,0 +1,12 @@
+id: BJ-30
+name: Cash forecast accuracy scoring for matured periods
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 07:30
+schedule_text: Daily 07:30
+depends_on:
+- BJ-28
+handler: job.bj_30
+calendar: bank

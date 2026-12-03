@@ -1,0 +1,29 @@
+key: session.signal_actions
+kind: session
+name: What a device or hijack signal does to a session
+description: Seed rules for signals that are not about travel or overall risk (SAM-172). Evaluated with session.risk_actions and the strictest decision wins.
+body:
+  combine: strictest
+  rules:
+    - id: hijack
+      priority: 100
+      when: {fact: signal, op: eq, value: hijack}
+      then: {decision: deny, obligations: [{type: terminate_all_user_sessions}, {type: notify_security}], reason: "The session was used from a different device. All sessions for this user were ended."}
+    - id: automation
+      priority: 90
+      when: {fact: signal, op: eq, value: automation_framework}
+      then: {decision: deny, obligations: [{type: terminate_session}, {type: notify_security}], reason: "A script is driving this session."}
+    - id: emulator
+      priority: 80
+      when: {fact: signal, op: eq, value: emulator}
+      then: {decision: hold, obligations: [{type: restrict_session}], reason: "The device is an emulator, so this session is view-only."}
+    - id: rooted
+      priority: 70
+      when: {fact: signal, op: eq, value: rooted_jailbroken}
+      then: {decision: hold, obligations: [{type: restrict_session}], reason: "The device is rooted or jailbroken, so this session is view-only."}
+  default: {decision: allow}
+tests:
+  - {name: hijack ends every session, given: {signal: hijack}, expect: {decision: deny, matched_rule: hijack, obligation_count: 2}}
+  - {name: emulator is view only, given: {signal: emulator}, expect: {decision: hold, matched_rule: emulator}}
+  - {name: automation ends the session, given: {signal: automation_framework}, expect: {decision: deny, matched_rule: automation}}
+  - {name: a vpn alone is fine, given: {signal: vpn_proxy}, expect: {decision: allow}}

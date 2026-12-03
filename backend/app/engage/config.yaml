@@ -1,0 +1,21 @@
+# Engagement engine settings (SPEC_BANK_ADMIN 5.1). Limits and disclaimers are data, not code.
+purposes:
+  service_notice:    {marketing: false, label: Service notice}
+  regulatory_notice: {marketing: false, label: Regulatory notice, requires_ack: true, overrides_quiet_hours: true}
+  product_offer:     {marketing: true,  label: Product offer, needs_disclaimer: true}
+  adoption_nudge:    {marketing: true,  label: Adoption nudge}
+  migration:         {marketing: false, label: Migration}
+channels: [banner, interstitial, inbox, push, email, sms]
+limits:
+  sms_body: 160
+  push_title: 40
+  push_body: 120
+  email_subject: 90
+  banner_body: 240
+  interstitial_body: 600
+global_marketing_per_week: 2
+batch_size: 200
+variables: ["company.name", "user.first_name", "product.name"]
+disclaimers:
+  - "Terms apply. Subject to approval."
+  - "Fees may apply. See your fee schedule."

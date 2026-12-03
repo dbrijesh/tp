@@ -1,0 +1,41 @@
+id: FI-134
+name: Account analysis statements
+partner: AA
+direction: in
+format: Print-image text / PDF + data
+channel: tibco
+layout: FI-134-fixed
+handler: special_report_in
+host_file_name: AASTMT
+host_file_configurable: true
+schedule:
+  kind: monthly
+  times:
+  - 07:00
+  day: 3
+  business_days_only: true
+frequency_text: Monthly BD3
+sla:
+  latest: 09:00
+loads_into:
+- special_report
+- fee statement
+file_pattern: AASTMT_{yyyymmdd}*
+owner_team: Report Ops
+reversible: false
+contacts:
+- name: Report Ops
+  role: primary
+  email: aa@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

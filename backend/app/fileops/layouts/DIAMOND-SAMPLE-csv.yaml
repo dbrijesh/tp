@@ -1,0 +1,25 @@
+code: DIAMOND-SAMPLE-csv
+kind: delimited
+encoding: ascii
+record_format: LF
+delimiter: ','
+header_rows: 1
+version: 1
+trailer: null
+records:
+- code: D
+  name: Detail
+  fields:
+  - name: ref
+    index: 0
+    required: true
+    target: reference
+  - name: kind
+    index: 1
+  - name: amount
+    index: 2
+    type: amount
+    required: true
+    target: amount
+  - name: status
+    index: 3

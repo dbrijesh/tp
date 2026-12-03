@@ -1,0 +1,12 @@
+scorer: payment
+version: 1
+purpose: Scores a payment for approval routing and monitoring. The fraud module (FI-163) can add its own signals.
+bands: {medium: 30, high: 60, critical: 85}
+features:
+  - {id: large_amount, label: "Amount is above the company's usual maximum", when: {fact: amount_vs_p95, op: gt, value: 1.0}, weight: 30}
+  - {id: new_payee, label: "Payee is less than 30 days old", when: {fact: payee_age_days, op: lt, value: 30}, weight: 25}
+  - {id: foreign_wire, label: "International wire", when: {fact: rail, op: eq, value: wire_intl}, weight: 10}
+  - {id: round_amount, label: "Round amount", when: {fact: round_amount, op: eq, value: true}, weight: 5}
+  - {id: off_hours, label: "Created outside business hours", when: {fact: business_hours, op: eq, value: false}, weight: 10}
+  - {id: risky_session, label: "Created in a high risk session", when: {fact: session_risk, op: gte, value: 60}, weight: 30}
+  - {id: payee_recently_changed, label: "Payee bank details changed in the last 7 days", when: {fact: payee_changed_days, op: lt, value: 7}, weight: 35}

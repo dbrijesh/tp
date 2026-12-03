@@ -1,0 +1,4 @@
+code: eur_minus10
+name: EUR 10% lower overnight
+description: The euro falls 10% against the dollar from tomorrow and stays there.
+levers: [{type: fx_shock, currency: EUR, pct: -10}]

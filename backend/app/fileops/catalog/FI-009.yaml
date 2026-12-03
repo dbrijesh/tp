@@ -1,0 +1,37 @@
+id: FI-009
+name: DDA account master delta
+partner: MF_DDA
+direction: in
+format: EBCDIC FB
+channel: tibco
+layout: FI-009-ebcdic
+handler: account_master
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 120
+  window:
+  - 00:00
+  - '23:59'
+frequency_text: Every 2 h
+sla: {}
+loads_into:
+- account
+file_pattern: FI-009_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_dda@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

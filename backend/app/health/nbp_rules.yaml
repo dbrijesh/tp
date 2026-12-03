@@ -1,0 +1,13 @@
+# SAM-161: next best product. A suggestion needs all three: the company is not enrolled, at least `peer_share` of peers in the same segment use it,
+# and a need is observed in the company's own activity (`need`). Needs are evaluated in health/service.py by name.
+peer_share: 0.40
+max_suggestions: 3
+products:
+  ach: {label: "ACH origination", need: manual_checks, reason: "Pays many invoices by check; ACH is faster and cheaper."}
+  ach_positive_pay: {label: "ACH positive pay", need: ach_debits, reason: "Receives many ACH debits and has no filter on them."}
+  positive_pay: {label: "Check positive pay", need: manual_checks, reason: "Issues many checks and has no positive pay."}
+  wires_intl: {label: "International wires", need: foreign_payments, reason: "Makes payments abroad through other channels."}
+  fx: {label: "FX rate lock", need: foreign_payments, reason: "Sends foreign currency without a locked rate."}
+  instant: {label: "Instant payments", need: urgent_payments, reason: "Pays often by wire for same-day settlement."}
+  lockbox: {label: "Lockbox", need: manual_checks_in, reason: "Receives checks and deposits them by hand."}
+  liquidity: {label: "Liquidity management", need: many_accounts, reason: "Holds balances across many accounts with no sweeps."}

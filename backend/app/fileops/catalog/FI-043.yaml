@@ -1,0 +1,36 @@
+id: FI-043
+name: Prenote results
+partner: PEP
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-043-fixed
+handler: generic
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 06:00
+frequency_text: Daily 06:00
+sla:
+  latest: 06:30
+loads_into:
+- recipient account status
+file_pattern: FI-043_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: false
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

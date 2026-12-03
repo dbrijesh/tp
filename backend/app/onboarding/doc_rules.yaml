@@ -1,0 +1,17 @@
+# SAM-148: the document checklist by entity type, then extra items by product and by risk rating. Each item: id, label, required.
+base:
+  - {id: w9, label: "IRS Form W-9", required: true}
+  - {id: signer_ids, label: "Photo ID for each authorised signer", required: true}
+by_entity_type:
+  llc: [{id: formation, label: "Articles of organisation", required: true}, {id: operating_agreement, label: "Operating agreement", required: true}]
+  corporation: [{id: formation, label: "Certificate of incorporation", required: true}, {id: board_resolution, label: "Board resolution for banking", required: true}]
+  partnership: [{id: partnership_agreement, label: "Partnership agreement", required: true}]
+  sole_proprietor: [{id: dba, label: "Business name registration (DBA)", required: false}]
+  nonprofit: [{id: formation, label: "Articles of incorporation", required: true}, {id: irs_determination, label: "IRS determination letter", required: true}, {id: board_resolution, label: "Board resolution for banking", required: true}]
+by_product:
+  wire: [{id: wire_authority, label: "Wire authority letter", required: true}]
+  ach_origination: [{id: ach_origination_agreement_ack, label: "ACH origination questionnaire", required: true}]
+  lockbox: [{id: lockbox_remit_sample, label: "Sample remittance coupon", required: false}]
+by_risk:
+  high: [{id: source_of_funds, label: "Source of funds statement", required: true}, {id: financials, label: "Latest financial statements", required: true}, {id: edd_sign_off, label: "Enhanced due diligence questionnaire", required: true}]
+  medium: [{id: financials, label: "Latest financial statements", required: false}]

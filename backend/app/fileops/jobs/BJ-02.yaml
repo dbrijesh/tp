@@ -1,0 +1,13 @@
+id: BJ-02
+name: Intraday balance recompute
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - FI-002
+  - FI-004
+schedule_text: After each FI-002/FI-004
+depends_on: []
+handler: job.bj_02
+calendar: bank

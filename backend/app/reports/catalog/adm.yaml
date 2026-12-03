@@ -1,0 +1,475 @@
+reports:
+- id: R-ADM-01
+  name: User list with status, roles, MFA
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: User list with status, roles, MFA
+  status: ok
+  data_source: users
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: &id014
+      - login_id
+      - name
+      - email
+      - status
+      - last_login_at
+      - failed_attempts
+    summary:
+      group_by: &id002
+      - type
+      - status
+      measures: &id001
+      - count
+  fixed_filters: {}
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-02
+  name: User entitlements matrix
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: User entitlements matrix
+  status: no_source
+  data_source: null
+  note: The entitlement matrix is served by the entitlement screens, not a report model yet.
+  variants:
+    summary: &id003 {}
+    detail: *id003
+  parameters:
+  - date_range
+- id: R-ADM-03
+  name: Entitlement changes (before/after, approved by)
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Entitlement changes (before/after, approved by)
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: &id013
+      - occurred_at
+      - action
+      - object_type
+      - object_id
+      - actor
+      - outcome
+    summary:
+      group_by: &id005
+      - action
+      - outcome
+      measures: &id004
+      - count
+  fixed_filters:
+    action:
+      like: grant
+  default_date: last_30
+  totals: *id004
+  default_grouping: *id005
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-04
+  name: Role membership
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Role membership
+  status: no_source
+  data_source: null
+  note: Role membership is served by the entitlement screens, not a report model yet.
+  variants:
+    summary: &id006 {}
+    detail: *id006
+  parameters:
+  - date_range
+- id: R-ADM-05
+  name: Limit utilisation
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Limit utilisation
+  status: no_source
+  data_source: null
+  note: Limit utilisation is not stored in reportable form.
+  variants:
+    summary: &id007 {}
+    detail: *id007
+  parameters:
+  - date_range
+- id: R-ADM-06
+  name: Login activity
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Login activity
+  status: ok
+  data_source: logins
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id009
+      - outcome
+      measures: &id008
+      - count
+      - failed
+      - new_devices
+    detail:
+      fields: &id010
+      - at
+      - user
+      - outcome
+      - ip
+      - new_device
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-07
+  name: Failed logins and lockouts
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Failed logins and lockouts
+  status: ok
+  data_source: logins
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id010
+    exception:
+      fields: *id010
+      filters:
+        outcome:
+        - failed
+        - locked
+        - bad_password
+        - bad_mfa
+    summary:
+      group_by: *id009
+      measures: *id008
+  fixed_filters:
+    outcome:
+    - failed
+    - locked
+    - bad_password
+    - bad_mfa
+  default_date: last_30
+  totals: *id008
+  default_grouping: *id009
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-08
+  name: Pending admin changes
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Pending admin changes
+  status: ok
+  data_source: approvals
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields:
+      - day
+      - type
+      - summary
+      - amount
+      - status
+    summary:
+      group_by: &id012
+      - type
+      - status
+      measures: &id011
+      - count
+      - amount
+      - pending
+  fixed_filters:
+    status: pending
+  default_date: last_30
+  totals: *id011
+  default_grouping: *id012
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-09
+  name: Audit trail
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Audit trail
+  status: ok
+  data_source: audit
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id013
+    summary:
+      group_by: *id005
+      measures: *id004
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id004
+  default_grouping: *id005
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-10
+  name: Dormant users
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Dormant users
+  status: ok
+  data_source: users
+  parameters:
+  - none
+  variants:
+    detail:
+      fields: *id014
+    exception:
+      fields: *id014
+      filters:
+        last_login_at:
+          lte: '{today-90}'
+    summary:
+      group_by: *id002
+      measures: *id001
+  fixed_filters:
+    last_login_at:
+      lte: '{today-90}'
+  default_date: none
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-ADM-11
+  name: Separation-of-duties conflicts
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Separation-of-duties conflicts
+  status: no_source
+  data_source: null
+  note: Separation-of-duties findings are not part of the reporting data yet.
+  variants:
+    summary: &id015 {}
+    detail: *id015
+  parameters:
+  - date_range
+- id: R-ADM-12
+  name: Access recertification results
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Access recertification results
+  status: no_source
+  data_source: null
+  note: Recertification results are not part of the reporting data yet.
+  variants:
+    summary: &id016 {}
+    detail: *id016
+  parameters:
+  - date_range
+- id: R-ADM-13
+  name: API clients and webhook deliveries
+  category: Administration
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: API clients and webhook deliveries
+  status: ok
+  data_source: webhooks
+  parameters:
+  - none
+  variants:
+    summary:
+      group_by: &id018
+      - event
+      - status
+      measures: &id017
+      - count
+      - failed
+    detail:
+      fields:
+      - event
+      - status
+      - attempts
+      - response
+      - error
+  fixed_filters: {}
+  default_date: none
+  totals: *id017
+  default_grouping: *id018
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

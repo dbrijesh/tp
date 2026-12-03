@@ -1,0 +1,39 @@
+id: FI-125
+name: ACH returns/NOC, ARP reconciliation and lockbox files to clients
+partner: CLIENTS
+direction: out
+format: NACHA, fixed width, CSV
+channel: sftp
+layout: nacha
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: Per schedule
+sla: {}
+loads_into:
+- returns
+- recon
+- lockbox
+file_pattern: FI-125_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: clients@demobank.example
+pipeline:
+  duplicate_check: false
+  decrypt: false
+  virus_scan: true
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+ack:
+  interface: null
+  timeout_min: 30

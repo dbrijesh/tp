@@ -1,0 +1,12 @@
+id: BJ-09
+name: Stale check flagging
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 02:00
+schedule_text: Daily 02:00
+depends_on:
+- FI-070
+handler: job.bj_09
+calendar: bank

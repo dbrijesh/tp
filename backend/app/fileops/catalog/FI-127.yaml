@@ -1,0 +1,39 @@
+id: FI-127
+name: ACH authorization data from PEP+ (full + delta)
+partner: PEP_PLUS
+direction: in
+format: Fixed width
+channel: tibco
+layout: FI-127-fixed
+handler: ach_auth_in
+host_file_name: ACHAUTH
+host_file_configurable: true
+schedule:
+  kind: daily
+  times:
+  - 01:00
+  business_days_only: false
+frequency_text: Full nightly 01:00; delta every 2 h
+sla:
+  latest: 09:00
+loads_into:
+- ach_auth_rule
+file_pattern: ACHAUTH_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: true
+contacts:
+- name: ACH Ops
+  role: primary
+  email: pep_plus@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+downstream: []

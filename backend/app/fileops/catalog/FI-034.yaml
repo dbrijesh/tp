@@ -1,0 +1,40 @@
+id: FI-034
+name: Returns to originators
+partner: PEP
+direction: in
+format: NACHA
+channel: tibco
+layout: nacha
+handler: nacha_returns
+schedule:
+  business_days_only: false
+  kind: windows
+  times:
+  - 06:00
+  - '10:00'
+  - '14:00'
+  - '18:00'
+frequency_text: 06:00, 10:00, 14:00, 18:00
+sla: {}
+loads_into:
+- payment (returned)
+- transaction
+- alert
+file_pattern: FI-034_{yyyymmdd}*
+owner_team: ACH Ops
+reversible: true
+contacts:
+- name: ACH operations
+  role: primary
+  email: pep@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: false
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

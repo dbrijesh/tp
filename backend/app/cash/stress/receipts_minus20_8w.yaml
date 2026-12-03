@@ -1,0 +1,4 @@
+code: receipts_minus20_8w
+name: Receipts 20% lower for 8 weeks
+description: Every customer and card receipt in the next 8 weeks comes in 20% lower.
+levers: [{type: receipts_haircut, pct: 20, weeks: 8}, {type: volume_shock, category: card_receipts, pct: -20, weeks: 8}]

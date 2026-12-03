@@ -1,0 +1,3 @@
+# Golden set for AGT-24 Return-Rate and Alert Tuning Monitor.
+cases:
+- {id: rates, input: "Who is close to the return-rate limit?", tools: [return_rates]}

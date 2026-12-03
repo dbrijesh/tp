@@ -1,0 +1,3 @@
+# Golden set for AGT-20 Entitlement Reviewer.
+cases:
+- {id: scan, input: "Review access risks", tools: [access_risks], must_contain: ["nothing is revoked"]}

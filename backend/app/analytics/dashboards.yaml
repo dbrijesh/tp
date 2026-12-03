@@ -1,0 +1,39 @@
+# The five prebuilt bank dashboards (SAM-231). Each tile is one semantic query, run under the viewer's own scope; none calls a model.
+dashboards:
+  - id: adoption
+    name: Adoption
+    description: Who is using the portal, how they sign in, and how clients are spread.
+    tiles:
+      - {id: users_by_status, title: Users by status, chart: bar, sq: {model: adoption, measures: [count, never_logged_in], dimensions: [status]}}
+      - {id: authenticators, title: Passkeys and paired devices, chart: bar, sq: {model: authenticators, measures: [count], dimensions: [kind], time: {range: {preset: last_90_days}}}}
+      - {id: logins, title: Sign-ins by day, chart: line, sq: {model: sessions, measures: [count, failed], dimensions: [day], time: {range: {preset: last_30_days}}, limit: 40, sort: [{by: day, dir: asc}]}}
+      - {id: clients, title: Clients by segment, chart: bar, sq: {model: adoption, measures: [count], dimensions: [segment]}}
+  - id: payment_volumes
+    name: Payment volumes
+    description: Count and value by rail and by day, and the clients that send the most.
+    tiles:
+      - {id: by_rail, title: By rail, chart: bar, sq: {model: payment_volumes, measures: [count, base_amount, same_day_share, instant_share], dimensions: [rail], time: {range: {preset: last_30_days}}}}
+      - {id: by_day, title: By day, chart: line, sq: {model: payment_volumes, measures: [count], dimensions: [day], time: {range: {preset: last_30_days}}, limit: 40, sort: [{by: day, dir: asc}]}}
+      - {id: by_entry, title: By how it was entered, chart: bar, sq: {model: payment_volumes, measures: [count], dimensions: [entry_mode], time: {range: {preset: last_30_days}}}}
+      - {id: top_clients, title: Top clients by value, chart: bar, sq: {model: payment_volumes, measures: [base_amount, count], dimensions: [company], time: {range: {preset: last_30_days}}, sort: [{by: base_amount, dir: desc}], limit: 10}}
+  - id: fee_revenue
+    name: Fee revenue
+    description: Monthly plan and usage fees worked out from each client's plan and metered usage.
+    tiles:
+      - {id: revenue_by_plan, title: Revenue by plan, chart: bar, custom: pricing_revenue_by_plan}
+      - {id: revenue_top_clients, title: Largest bills, chart: table, custom: pricing_top_clients}
+      - {id: plan_changes, title: Plan changes, chart: bar, sq: {model: plan_changes, measures: [count, applied, scheduled], dimensions: [to_plan], time: {range: {preset: last_90_days}}}}
+  - id: exceptions
+    name: Exceptions
+    description: Positive pay and ACH exceptions, how they were decided, and defaults applied.
+    tiles:
+      - {id: by_status, title: Exceptions by status, chart: bar, sq: {model: exceptions, measures: [count, open, returned, paid, defaulted], dimensions: [kind], time: {range: {preset: last_30_days}}}}
+      - {id: default_rate, title: Default rate by kind, chart: bar, sq: {model: exceptions, measures: [default_rate, return_rate], dimensions: [kind], time: {range: {preset: last_30_days}}}}
+      - {id: by_day, title: Exceptions by day, chart: line, sq: {model: exceptions, measures: [count], dimensions: [day], time: {range: {preset: last_30_days}}, limit: 40, sort: [{by: day, dir: asc}]}}
+  - id: returns
+    name: Returns
+    description: Payments that failed or came back, by rail and by client.
+    tiles:
+      - {id: failed_by_rail, title: Failed or returned by rail, chart: bar, sq: {model: returns, measures: [failed, failure_rate, count], dimensions: [rail], time: {range: {preset: last_90_days}}}}
+      - {id: failed_by_client, title: Highest failure rate by client, chart: bar, sq: {model: returns, measures: [failed, failure_rate], dimensions: [company], time: {range: {preset: last_90_days}}, sort: [{by: failed, dir: desc}], limit: 10}}
+      - {id: failed_by_status, title: By final status, chart: bar, sq: {model: returns, measures: [count], dimensions: [status], time: {range: {preset: last_90_days}}}}

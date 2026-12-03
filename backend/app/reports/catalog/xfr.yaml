@@ -1,0 +1,204 @@
+reports:
+- id: R-XFR-01
+  name: Transfer activity by mode (single, loan, 1-M, M-1)
+  category: Transfers
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transfer activity by mode (single, loan, 1-M, M-1)
+  status: ok
+  data_source: transfers
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id002
+      - entry_mode
+      - status
+      measures: &id001
+      - count
+      - amount
+    detail:
+      fields: &id003
+      - reference
+      - value_date
+      - from_name
+      - status
+      - amount
+      - currency
+  fixed_filters: {}
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id002
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-XFR-02
+  name: Scheduled and recurring transfers
+  category: Transfers
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Scheduled and recurring transfers
+  status: ok
+  data_source: transfers
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id004
+      - status
+      measures: *id001
+    detail:
+      fields: *id003
+  fixed_filters:
+    status: SCHEDULED
+  default_date: next_30
+  totals: *id001
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-XFR-03
+  name: Failed transfers
+  category: Transfers
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Failed transfers
+  status: ok
+  data_source: transfers
+  parameters:
+  - date_range
+  variants:
+    detail:
+      fields: *id003
+    exception:
+      fields: *id003
+      filters:
+        status: &id005
+        - REJECTED_BY_BANK
+        - FORMAT_REJECTED
+        - EXPIRED
+        - REJECTED_BY_APPROVER
+        - REVERSED
+        - CANCELLED
+    summary:
+      group_by: *id004
+      measures: *id001
+  fixed_filters:
+    status: *id005
+  default_date: last_30
+  totals: *id001
+  default_grouping: *id004
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary
+- id: R-XFR-04
+  name: Intercompany transfers (cross-entity)
+  category: Transfers
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Intercompany transfers (cross-entity)
+  status: no_source
+  data_source: null
+  note: Cross-entity transfers are not flagged in reportable form.
+  variants:
+    summary: &id006 {}
+    detail: *id006
+  parameters:
+  - date_range
+- id: R-XFR-05
+  name: Transfer import history
+  category: Transfers
+  audience: client
+  entitlement: reports.run
+  schedulable: true
+  burstable_by:
+  - account
+  - entity
+  retention_days: 90
+  formats:
+  - screen
+  - pdf
+  - xlsx
+  - csv
+  - json
+  description: Transfer import history
+  status: ok
+  data_source: import_runs
+  parameters:
+  - date_range
+  variants:
+    summary:
+      group_by: &id008
+      - profile_type
+      - status
+      measures: &id007
+      - count
+      - records
+      - accepted
+      - rejected
+    detail:
+      fields:
+      - created_at
+      - profile_type
+      - profile
+      - file_name
+      - records_total
+      - accepted
+      - rejected
+      - status
+  fixed_filters:
+    profile_type: transfer
+  default_date: last_30
+  totals: *id007
+  default_grouping: *id008
+  default_sort: count
+  drilldowns:
+  - to: detail
+    from: summary

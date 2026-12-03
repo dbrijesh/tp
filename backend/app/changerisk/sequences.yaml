@@ -1,0 +1,45 @@
+# SAM-318: sequence rules per company over a sliding window. A rule fires when the newest change completes it.
+# kind: sequence = the steps happen in this order (each step is a list of change types, any one of them); kind: count = N changes of one type within the window.
+# Every rule carries test cases. A rule whose tests do not pass is not loaded (the same rule as a policy: no activation without passing tests).
+# `hours_ago` in a test is how long before the newest change an event happened. The newest event is the last one listed.
+rules:
+  - key: new_admin_payee_limit
+    name: New administrator, then a new payee or payee bank change, then a limit increase
+    kind: sequence
+    window_hours: 24
+    steps: [[admin_created, admin_promoted], [payee_added, payee_bank_changed], [limit_increase]]
+    band: critical
+    tests:
+      - {name: all three in order, events: [{type: admin_created, hours_ago: 20}, {type: payee_added, hours_ago: 10}, {type: limit_increase, hours_ago: 0}], expect: match}
+      - {name: wrong order, events: [{type: limit_increase, hours_ago: 20}, {type: admin_created, hours_ago: 10}, {type: payee_added, hours_ago: 0}], expect: no_match}
+      - {name: too slow, events: [{type: admin_created, hours_ago: 30}, {type: payee_added, hours_ago: 10}, {type: limit_increase, hours_ago: 0}], expect: no_match}
+  - key: reset_contact_release
+    name: Authentication reset, then contact details change, then a payment release
+    kind: sequence
+    window_hours: 4
+    steps: [[auth_reset], [contact_changed], [payment_release, payment_release_large]]
+    band: critical
+    tests:
+      - {name: all three in order, events: [{type: auth_reset, hours_ago: 3}, {type: contact_changed, hours_ago: 2}, {type: payment_release, hours_ago: 0}], expect: match}
+      - {name: a release with no reset, events: [{type: contact_changed, hours_ago: 2}, {type: payment_release, hours_ago: 0}], expect: no_match}
+  - key: dual_off_rights_large_payment
+    name: Dual administration turned off, then an access change, then a large payment
+    kind: sequence
+    window_hours: 48
+    steps: [[dual_admin_off], [entitlement_change, wire_release_granted], [payment_release_large]]
+    band: critical
+    tests:
+      - {name: all three in order, events: [{type: dual_admin_off, hours_ago: 40}, {type: entitlement_change, hours_ago: 20}, {type: payment_release_large, hours_ago: 0}], expect: match}
+      - {name: a small payment is not enough, events: [{type: dual_admin_off, hours_ago: 40}, {type: entitlement_change, hours_ago: 20}, {type: payment_release, hours_ago: 0}], expect: no_match}
+  - key: many_wire_grants
+    name: Several users granted wire release in one hour at a company that rarely changes rights
+    kind: count
+    type: wire_release_granted
+    count: 3
+    window_hours: 1
+    quiet_baseline: {type: entitlement_change, days: 30, max: 2}
+    band: high
+    tests:
+      - {name: three in an hour, events: [{type: wire_release_granted, hours_ago: 0.8}, {type: wire_release_granted, hours_ago: 0.4}, {type: wire_release_granted, hours_ago: 0}], expect: match}
+      - {name: spread out, events: [{type: wire_release_granted, hours_ago: 5}, {type: wire_release_granted, hours_ago: 3}, {type: wire_release_granted, hours_ago: 0}], expect: no_match}
+      - {name: a company that changes rights often, events: [{type: entitlement_change, hours_ago: 200}, {type: entitlement_change, hours_ago: 300}, {type: entitlement_change, hours_ago: 400}, {type: wire_release_granted, hours_ago: 0.8}, {type: wire_release_granted, hours_ago: 0.4}, {type: wire_release_granted, hours_ago: 0}], expect: no_match}

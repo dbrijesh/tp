@@ -1,0 +1,21 @@
+key: approval.wire_dual
+kind: approval
+name: Mid-size wires and young payees need two approvers
+description: A wire from $50,000 to $1,000,000, or any wire to a payee younger than 30 days, needs two approvers.
+body:
+  combine: strictest
+  rules:
+    - id: mid_wire
+      priority: 60
+      when: {all: [{fact: iso_family, op: eq, value: wire}, {fact: amount_base, op: gte, value: 50000}, {fact: amount_base, op: lte, value: 1000000}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}], reason: "Wire from $50,000 to $1,000,000."}
+    - id: young_payee_wire
+      priority: 60
+      when: {all: [{fact: iso_family, op: eq, value: wire}, {fact: payee_age_days, op: lt, value: 30}]}
+      then: {decision: require_approval, obligations: [{type: approvals, count: 2}], reason: "Wire to a payee added in the last 30 days."}
+  default: {decision: allow}
+tests:
+  - {name: mid wire needs two, given: {iso_family: wire, amount_base: 250000, payee_age_days: 400}, expect: {decision: require_approval, matched_rule: mid_wire, obligation_count: 1}}
+  - {name: young payee needs two, given: {iso_family: wire, amount_base: 100, payee_age_days: 3}, expect: {decision: require_approval, matched_rule: young_payee_wire, obligation_count: 1}}
+  - {name: small old-payee wire is not covered, given: {iso_family: wire, amount_base: 100, payee_age_days: 400}, expect: {decision: allow}}
+  - {name: ACH is not covered, given: {iso_family: ach, amount_base: 500000, payee_age_days: 1}, expect: {decision: allow}}

@@ -1,0 +1,13 @@
+id: BJ-18
+name: Alert digests
+schedule:
+  business_days_only: false
+  kind: intraday
+  interval_min: 60
+  window:
+  - 07:00
+  - '18:00'
+schedule_text: Hourly / daily
+depends_on: []
+handler: job.bj_18
+calendar: bank

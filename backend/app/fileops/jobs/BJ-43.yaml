@@ -1,0 +1,11 @@
+id: BJ-43
+name: Retention dry run and flag rollouts
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "02:15"
+schedule_text: Daily 02:15
+depends_on: []
+handler: bankadmin.bj_43
+calendar: bank

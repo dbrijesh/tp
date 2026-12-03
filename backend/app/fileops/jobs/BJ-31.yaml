@@ -1,0 +1,13 @@
+id: BJ-31
+name: Liquidity Guardian checks
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+  after:
+  - BJ-28
+  - BJ-29
+schedule_text: After BJ-28 and BJ-29
+depends_on: []
+handler: job.bj_31
+calendar: bank

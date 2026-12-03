@@ -1,0 +1,34 @@
+id: FI-120
+name: Client pain.001 upload
+partner: CLIENTS
+direction: in
+format: pain.001
+channel: sftp
+layout: xml-generic
+handler: generic
+schedule:
+  business_days_only: false
+  kind: event
+  times: []
+frequency_text: On arrival
+sla: {}
+loads_into:
+- payment
+file_pattern: FI-120_{yyyymmdd}*
+owner_team: FileOps
+reversible: false
+contacts:
+- name: FileOps desk
+  role: primary
+  email: clients@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: true
+  virus_scan: true
+  control_totals: fail
+  reconcile: false
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []

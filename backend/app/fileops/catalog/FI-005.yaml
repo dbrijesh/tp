@@ -1,0 +1,41 @@
+id: FI-005
+name: Loan prior-day BAI2 (loan balance codes)
+partner: MF_LOANS
+direction: in
+format: BAI2
+channel: tibco
+layout: bai2
+handler: bai2_balances
+schedule:
+  business_days_only: true
+  kind: daily
+  times:
+  - 05:15
+frequency_text: Business days 05:15
+sla:
+  latest: 05:45
+loads_into:
+- balance_snapshot
+- transaction
+- loan
+file_pattern: FI-005_{yyyymmdd}*
+owner_team: FileOps
+reversible: true
+contacts:
+- name: Mainframe operations
+  role: primary
+  email: mf_loans@demobank.example
+pipeline:
+  duplicate_check: true
+  decrypt: false
+  virus_scan: false
+  control_totals: fail
+  reconcile: true
+thresholds:
+  reject_fail_count: 1000
+  reject_fail_pct: 5
+  reject_warn_pct: 1
+depends_on: []
+account_type_routing: true
+account_types:
+- category: credit

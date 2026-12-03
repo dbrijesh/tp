@@ -1,0 +1,255 @@
+# Separation-of-duties rules (ENT-16). severity block|warn. left/right are fnmatch patterns over a user's effective permission codes.
+rules:
+- code: SOD-01
+  name: Edit recipient bank details and approve payments
+  severity: block
+  audience: client
+  left:
+  - payees.edit
+  - payees.create
+  - recipients.accounts.*.edit
+  - recipients.master_recipient.edit
+  right:
+  - payments.*.approve
+  - payments.ach.*.approve
+  - payments.wire.*.approve
+  - payees.approve
+  description: Whoever can change where money goes should not also approve the payment.
+- code: SOD-02
+  name: Initiate and approve ACH
+  severity: warn
+  audience: client
+  left:
+  - payments.ach.*.initiate
+  - payments.ach.initiate
+  right:
+  - payments.ach.approve
+  - payments.ach.*.approve
+  description: Initiating and approving the same payment type needs a second approver.
+- code: SOD-03
+  name: Initiate and approve wires
+  severity: warn
+  audience: client
+  left:
+  - payments.wire.initiate
+  - payments.wire.*.initiate
+  - payments.intl.initiate
+  right:
+  - payments.wire.approve
+  - payments.wire.*.approve
+  - payments.intl.approve
+  description: Initiate and approve wires
+- code: SOD-04
+  name: Initiate and release payments
+  severity: warn
+  audience: client
+  left:
+  - payments.*.initiate
+  right:
+  - payments.*.release
+  description: Initiate and release payments
+- code: SOD-05
+  name: Grant entitlements and approve payments
+  severity: block
+  audience: client
+  left:
+  - admin.entitlements.edit
+  - admin.users.edit
+  - admin.roles.edit
+  right:
+  - payments.*.approve
+  - payments.*.release
+  description: A company administrator who also approves payments needs a second administrator for their own changes.
+- code: SOD-06
+  name: Manage ACH authorization rules and decide ACH exceptions
+  severity: block
+  audience: client
+  left:
+  - fraud.ach_auth_rule.edit
+  - achfilter.edit
+  right:
+  - fraud.ach.exception.decide
+  - achfilter.decision
+  description: Manage ACH authorization rules and decide ACH exceptions
+- code: SOD-07
+  name: Upload issue files and decide check exceptions
+  severity: warn
+  audience: client
+  left:
+  - pospay.issue
+  - fraud.issues.*.edit
+  right:
+  - pospay.decision
+  - fraud.arps.exception.decide
+  description: Upload issue files and decide check exceptions
+- code: SOD-08
+  name: Edit limits and approve payments
+  severity: warn
+  audience: client
+  left:
+  - admin.limits.edit
+  right:
+  - payments.*.approve
+  description: Edit limits and approve payments
+- code: SOD-09
+  name: Edit approval rules and approve payments
+  severity: block
+  audience: client
+  left:
+  - admin.approval_rules.edit
+  right:
+  - payments.*.approve
+  description: Edit approval rules and approve payments
+- code: SOD-10
+  name: Create users and approve user changes
+  severity: warn
+  audience: client
+  left:
+  - admin.users.edit
+  right:
+  - admin.users.approve
+  description: Create users and approve user changes
+- code: SOD-11
+  name: Edit transfer controls and initiate transfers
+  severity: warn
+  audience: client
+  left:
+  - admin.transfer_controls.edit
+  right:
+  - transfers.*.initiate
+  - transfers.initiate
+  description: Edit transfer controls and initiate transfers
+- code: SOD-12
+  name: Create payees and release payments
+  severity: warn
+  audience: client
+  left:
+  - payees.create
+  right:
+  - payments.*.release
+  description: Create payees and release payments
+- code: SOD-13
+  name: Manage import profiles and import payments
+  severity: warn
+  audience: client
+  left:
+  - files.import_profiles.manage.manage
+  right:
+  - payments.import
+  - payments.common.import.*.import
+  description: Manage import profiles and import payments
+- code: SOD-14
+  name: Manage API credentials and initiate payments
+  severity: block
+  audience: client
+  left:
+  - admin.api.edit
+  - admin.api_clients.edit
+  right:
+  - payments.*.initiate
+  description: Manage API credentials and initiate payments
+- code: SOD-15
+  name: Place stop payments and decide positive pay
+  severity: warn
+  audience: client
+  left:
+  - stop.initiate
+  - fraud.stops.*.edit
+  right:
+  - pospay.decision
+  description: Place stop payments and decide positive pay
+- code: SOD-16
+  name: Receivables matching and payment release
+  severity: warn
+  audience: client
+  left:
+  - receivables.match
+  - receivables.matching.edit
+  right:
+  - payments.*.release
+  description: Receivables matching and payment release
+- code: SOD-17
+  name: Recertify access and edit entitlements
+  severity: warn
+  audience: client
+  left:
+  - admin.recertification.edit
+  right:
+  - admin.entitlements.edit
+  description: Recertify access and edit entitlements
+- code: SOD-18
+  name: Book FX deals and approve wires
+  severity: warn
+  audience: client
+  left:
+  - fx.book
+  right:
+  - payments.wire.approve
+  - payments.intl.approve
+  description: Book FX deals and approve wires
+- code: SOD-19
+  name: Card administration and card payments
+  severity: warn
+  audience: client
+  left:
+  - cards.admin
+  - cards.limits.edit
+  right:
+  - transfers.card.initiate
+  description: Card administration and card payments
+- code: SOD-B1
+  name: FileOps config maker and checker
+  severity: block
+  audience: bank
+  left:
+  - sam.fileops.edit
+  - fileops.layouts.create
+  right:
+  - sam.fileops.approve
+  - fileops.layouts.approve
+  description: The same person cannot make and check a FileOps change.
+- code: SOD-B2
+  name: Unmask data and approve own research case
+  severity: block
+  audience: bank
+  left:
+  - sam.account_research.unmask.view
+  right:
+  - sam.account_research.approve
+  description: Unmask data and approve own research case
+- code: SOD-B3
+  name: Configuration maker and checker
+  severity: block
+  audience: bank
+  left:
+  - sam.configuration.*.edit
+  right:
+  - sam.configuration.*.approve
+  description: Configuration maker and checker
+- code: SOD-B4
+  name: Bank adjustments and reconciliation sign-off
+  severity: block
+  audience: bank
+  left:
+  - sam.operations.adjustments.edit
+  right:
+  - sam.operations.reconciliation.approve
+  description: Bank adjustments and reconciliation sign-off
+- code: SOD-B5
+  name: Personnel admin and entitlement approval
+  severity: warn
+  audience: bank
+  left:
+  - sam.personnel.edit
+  right:
+  - sam.entitlements.approve
+  description: Personnel admin and entitlement approval
+- code: SOD-B6
+  name: Product catalogue edit and fee approval
+  severity: warn
+  audience: bank
+  left:
+  - sam.products.edit
+  right:
+  - sam.products.approve
+  description: Product catalogue edit and fee approval

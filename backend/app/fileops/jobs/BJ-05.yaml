@@ -1,0 +1,11 @@
+id: BJ-05
+name: Recurring payments and transfers generation
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - 01:00
+schedule_text: Daily 01:00
+depends_on: []
+handler: job.bj_05
+calendar: bank

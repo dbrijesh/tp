@@ -1,0 +1,3 @@
+# Golden set for AGT-23 Ops Queue Copilot.
+cases:
+- {id: order-queue, input: "What should I work on first?", tools: [ops_queue], no_proposals: true}

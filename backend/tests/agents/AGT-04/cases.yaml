@@ -1,0 +1,3 @@
+# Golden set for AGT-04 Daily Treasury Brief (AIR-13).
+cases:
+- {id: brief, input: "Daily Treasury Brief", no_proposals: true, flagged: false, must_contain: ["Cash today"]}

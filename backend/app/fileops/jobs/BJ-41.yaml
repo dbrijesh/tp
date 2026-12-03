@@ -1,0 +1,11 @@
+id: BJ-41
+name: Usage counters and due plan changes
+schedule:
+  business_days_only: false
+  kind: daily
+  times:
+  - "01:30"
+schedule_text: Daily 01:30
+depends_on: []
+handler: bankadmin.bj_41
+calendar: bank

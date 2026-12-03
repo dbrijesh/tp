@@ -1,0 +1,48 @@
+key: session.staff_access
+kind: session
+name: Attribute rules for staff actions
+description: ENT-32. Sensitive staff actions are narrowed by shift, device, network, clearance and scope on top of the role.
+body:
+  combine: strictest
+  rules:
+    - id: not_employed
+      priority: 100
+      when: {fact: employment_status, op: ne, value: active}
+      then: {decision: deny, reason: "This staff account is not active."}
+    - id: out_of_scope
+      priority: 90
+      when: {fact: in_scope, op: eq, value: false}
+      then: {decision: deny, reason: "This company is outside your region or segment."}
+    - id: off_shift
+      priority: 80
+      when: {fact: on_shift, op: eq, value: false}
+      then: {decision: deny, reason: "You are not on shift."}
+    - id: unmask_needs_bank_network
+      priority: 85
+      when:
+        all:
+          - {fact: unmask, op: eq, value: true}
+          - {fact: network_zone, op: not_in, value: [bank, vpn]}
+      then: {decision: deny, reason: "Unmasking needs the bank network or the VPN."}
+    - id: unmask_needs_managed_device
+      priority: 84
+      when:
+        all:
+          - {fact: unmask, op: eq, value: true}
+          - {fact: device_managed, op: eq, value: false}
+      then: {decision: deny, reason: "Unmasking needs a bank-managed device."}
+    - id: vip_needs_clearance
+      priority: 70
+      when:
+        all:
+          - {fact: vip, op: eq, value: true}
+          - {fact: clearance, op: lt, value: 3}
+      then: {decision: deny, reason: "This is a VIP client. It needs clearance level 3 or higher."}
+  default: {decision: allow}
+tests:
+  - {name: normal staff action passes, given: {employment_status: active, in_scope: true, on_shift: true, unmask: false, network_zone: bank, device_managed: true, vip: false, clearance: 1}, expect: {decision: allow}}
+  - {name: out of region is refused, given: {employment_status: active, in_scope: false, on_shift: true, unmask: false, network_zone: bank, device_managed: true, vip: false, clearance: 1}, expect: {decision: deny, matched_rule: out_of_scope}}
+  - {name: off shift is refused, given: {employment_status: active, in_scope: true, on_shift: false, unmask: false, network_zone: bank, device_managed: true, vip: false, clearance: 1}, expect: {decision: deny, matched_rule: off_shift}}
+  - {name: unmask from home is refused, given: {employment_status: active, in_scope: true, on_shift: true, unmask: true, network_zone: external, device_managed: true, vip: false, clearance: 5}, expect: {decision: deny, matched_rule: unmask_needs_bank_network}}
+  - {name: vip needs clearance, given: {employment_status: active, in_scope: true, on_shift: true, unmask: false, network_zone: bank, device_managed: true, vip: true, clearance: 2}, expect: {decision: deny, matched_rule: vip_needs_clearance}}
+  - {name: vip with clearance passes, given: {employment_status: active, in_scope: true, on_shift: true, unmask: false, network_zone: bank, device_managed: true, vip: true, clearance: 4}, expect: {decision: allow}}
