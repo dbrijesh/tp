@@ -29,7 +29,8 @@ export function FeatureFlags() {
   const kill = (k: string) => { const reason = window.prompt("Why are you turning this flag off?"); if (reason) act(api.post(`/sam/flags/${k}/kill`, { reason }), `${k} is off for everyone.`); };
   return (
     <div>
-      <PageHeader screenId="sam-flags" title="Feature flags" subtitle="Turn features on for some clients first, then for more. Every flag has an owner and an expiry date. The kill switch turns one off for everyone at once." />
+      <PageHeader screenId="sam-flags" title="Feature flags" subtitle="Turn features on for some clients first, then for more. Every flag has an owner and an expiry date. The kill switch turns one off for everyone at once."
+        actions={canEdit ? <button className="btn btn-primary" onClick={() => setNf({ key: "", description: "", owner: "", expires_on: "", default: "off" })}>New flag</button> : undefined} />
       {msg && <Alert tone={msg.tone}>{msg.text}</Alert>}
       <Card title="Flags">
         <DataTable caption="Feature flags" rows={list.data?.items?.map(row)} rowKey={(r: any) => r._k} loading={list.isLoading} emptyTitle="No flags"
@@ -47,7 +48,6 @@ export function FeatureFlags() {
               </span>) }]} />
         {canEdit && <p className="mt-2"><button className="btn btn-secondary btn-sm" onClick={() => act(api.post("/sam/flags/rollouts/advance", {}), "Rollouts checked.")}>Check rollouts now</button></p>}
       </Card>
-      {canEdit && <p className="mb-3"><button className="btn btn-primary btn-sm" onClick={() => setNf({ key: "", description: "", owner: "", expires_on: "", default: "off" })}>New flag</button></p>}
       {(pend.data?.items?.length ?? 0) > 0 && <Card title="Waiting for approval">
         <DataTable caption="Flags waiting for approval" rows={pend.data.items.map(row)} rowKey={(r: any) => r._k} emptyTitle="Nothing waiting"
           columns={[{ key: "key", label: "Flag", render: (r: any) => <span><b>{r.key}</b><br /><span className="text-xs text-ink-muted">{r.description}</span></span> }, { key: "owner", label: "Owner" }, { key: "expires_on", label: "Expires" },
