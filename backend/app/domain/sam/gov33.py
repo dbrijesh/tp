@@ -40,9 +40,18 @@ async def flags(ctx: Ctx = Depends(require_bo("bo.flags.view")), db: AsyncSessio
     out = []
     for k, d in sorted(defs.items()):
         s = st.get(k)
-        out.append({**d, "seed": k in fl.seed(), "killed": bool(s and s.killed), "killed_reason": s.killed_reason if s else None, "stage": s.stage if s else -1, "paused": bool(s and s.paused), "paused_reason": s.paused_reason if s else None,
+        out.append({"stages": [], **d, "seed": k in fl.seed(), "killed": bool(s and s.killed), "killed_reason": s.killed_reason if s else None, "stage": s.stage if s else -1, "paused": bool(s and s.paused), "paused_reason": s.paused_reason if s else None,
                     "stale": stale.get(k, []), "evaluations": seen.get(k, 0)})
     return {"items": out, "measures": list(fl.MEASURES), "targets": list(fl.TARGETS)}
+
+
+@router.get("/sam/flags/pending")
+async def pending_flags(ctx: Ctx = Depends(require_bo("bo.flags.view")), db: AsyncSession = Depends(get_db_read)):
+    """New or changed flags that are not active yet: drafts, flags in review and approved ones waiting to be switched on."""
+    rows = (await db.execute(select(ConfigObject.key, ConfigVersion).join(ConfigVersion, ConfigVersion.object_id == ConfigObject.id)
+                             .where(ConfigObject.kind == fl.KIND, ConfigVersion.state.in_(("draft", "in_review", "approved"))).order_by(ConfigVersion.created_at.desc()).limit(50))).all()
+    return {"items": [{"key": k, "version": v.n, "state": v.state, "maker_id": v.maker_id, "comment": v.comment, "owner": (v.body_json or {}).get("owner"), "expires_on": (v.body_json or {}).get("expires_on"),
+                       "description": (v.body_json or {}).get("description"), "default": (v.body_json or {}).get("default"), "at": v.created_at.isoformat()} for k, v in rows], "me": ctx.user_id}
 
 
 @router.get("/sam/flags/stale")

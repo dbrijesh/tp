@@ -34,6 +34,40 @@ async def count(model) -> int:  # noqa: ANN001
         return int(await s.scalar(select(func.count()).select_from(model)) or 0)
 
 
+TXN_CODES = [  # host code, master type, BAI2 code, ISO bank transaction code, groups
+    ("H100", "ACH credit received", "165", "PMNT-RCDT-ESCT", ["credits", "ach"]),
+    ("H101", "ACH debit paid", "455", "PMNT-IDDT-ESDD", ["debits", "ach"]),
+    ("H110", "Payroll credit", "142", "PMNT-ICDT-SALA", ["credits", "payroll", "ach"]),
+    ("H120", "Domestic wire in", "195", "PMNT-RCDT-DMCT", ["credits", "wires"]),
+    ("H121", "Domestic wire out", "495", "PMNT-ICDT-DMCT", ["debits", "wires"]),
+    ("H130", "International wire in", "195", "PMNT-RCDT-XBCT", ["credits", "wires"]),
+    ("H131", "International wire out", "495", "PMNT-ICDT-XBCT", ["debits", "wires"]),
+    ("H140", "Check paid", "475", "PMNT-ICHQ-CCHQ", ["debits", "checks"]),
+    ("H141", "Check deposited", "175", "PMNT-RCHQ-CCHQ", ["credits", "checks"]),
+    ("H150", "Book transfer in", "275", "PMNT-RCDT-BOOK", ["credits", "transfers"]),
+    ("H151", "Book transfer out", "575", "PMNT-ICDT-BOOK", ["debits", "transfers"]),
+    ("H160", "Instant payment in", "165", "PMNT-RCDT-ESCT", ["credits", "instant"]),
+    ("H161", "Instant payment out", "495", "PMNT-ICDT-ESCT", ["debits", "instant"]),
+    ("H170", "Lockbox deposit", "108", "PMNT-RCHQ-ACCT", ["credits", "lockbox", "checks"]),
+    ("H180", "Sweep in", "275", "PMNT-RCDT-INTR", ["credits", "sweeps"]),
+    ("H181", "Sweep out", "575", "PMNT-ICDT-INTR", ["debits", "sweeps"]),
+    ("H190", "Bank fee", "698", "ACMT-MDOP-CHRG", ["debits", "fees"]),
+    ("H191", "Interest paid", "301", "ACMT-MCOP-INTR", ["credits", "interest"]),
+]
+
+
+async def seed_txn_codes() -> None:
+    from app.core.db import write_session
+    from app.core.types import uuid7
+    from app.models.sam import TxnCodeMap
+
+    async with write_session() as s:
+        have = set((await s.scalars(select(TxnCodeMap.host_code))).all())
+        new = [TxnCodeMap(id=uuid7(), host_code=h, master_type=m, bai2_code=b, iso_code=i, groups_json=sorted(g), split_by_context=False) for h, m, b, i, g in TXN_CODES if h not in have]
+        s.add_all(new)
+    OK.append(f"txn codes: {len(new)} added")
+
+
 class Seeder:
     def __init__(self, c: httpx.AsyncClient, a: dict, b: dict):
         self.c, self.a, self.b = c, a, b
@@ -142,6 +176,9 @@ async def run() -> None:
                     await S.call("param approve", "POST", f"/sam/config/param/{key}/{n}/approve", who=b, json={"reason": "Agreed in the security review"})
                     await S.call("param activate", "POST", f"/sam/config/param/{key}/{n}/activate", who=b, json={})
             await S.call("param pending", "POST", "/sam/params33/links.academy", json={"value": "https://academy.example.com/treasury", "comment": "New academy link"})
+
+        # ---- host transaction codes (SAM-76): reference data, so it is added directly; later edits go through two approvers
+        await seed_txn_codes()
 
         # ---- pricing plans for companies
         from app.models.pricing31 import CompanyPlan

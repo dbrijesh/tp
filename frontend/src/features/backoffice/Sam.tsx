@@ -44,7 +44,7 @@ export function SamTrace() {
         <TextField label="Why are you looking? (required)" value={reason} onChange={(e) => setReason(e.target.value)} />
         <button className="btn btn-primary" disabled={qs.trim().length < 4 || reason.trim().length < 5 || go.isPending} onClick={() => go.mutate(undefined)}>Trace</button>
       </div></Card>
-      {res && <Card title={res.payment?.reference ?? "Result"}><ol className="space-y-2 text-sm" aria-label="Timeline">{(res.timeline ?? []).map((e: any, i: number) => <li key={i}><span className="text-ink-muted">{fmtDateTime(e.at)}</span> · <b>{e.source}</b> · {e.event}</li>)}</ol></Card>}
+      {res && <Card title={res.payment?.reference ?? "Result"}><ol className="space-y-2 text-sm" aria-label="Timeline">{(res.timeline ?? []).map((e: any, i: number) => <li key={i}><span className="text-ink-muted">{fmtDateTime(e.at)}</span> · <b>{e.source}</b> · {e.title}{e.detail ? `: ${e.detail}` : ""}</li>)}</ol></Card>}
     </div>
   );
 }

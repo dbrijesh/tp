@@ -4,6 +4,8 @@ import { useGet } from "@/api/hooks";
 import { useScreen } from "@/app/useScreen";
 import { DataTable } from "@/components/ui/DataTable";
 import { Alert, Badge, Card, PageHeader } from "@/components/ui/Layout";
+import { SelectField, TextField } from "@/components/ui/Form";
+import { Modal } from "@/components/ui/Overlay";
 import { useCan } from "@/lib/store";
 
 type Msg = { tone: "ok" | "bad"; text: string } | null;
@@ -15,8 +17,15 @@ export function FeatureFlags() {
   const canEdit = useCan("bo.flags.edit"), canKill = useCan("bo.flags.kill");
   const list = useGet<any>("/sam/flags");
   const ev = useGet<any>("/sam/flags/events");
+  const pend = useGet<any>("/sam/flags/pending");
+  const canApprove = useCan("bo.flags.approve");
   const [msg, setMsg] = useState<Msg>(null);
-  const act = (p: Promise<any>, ok: string) => p.then(() => { setMsg({ tone: "ok", text: ok }); list.refetch(); ev.refetch(); }).catch((e) => setMsg({ tone: "bad", text: e.message }));
+  const [nf, setNf] = useState<any>(null);
+  const act = (p: Promise<any>, ok: string) => p.then(() => { setMsg({ tone: "ok", text: ok }); list.refetch(); ev.refetch(); pend.refetch(); }).catch((e) => setMsg({ tone: "bad", text: e.message }));
+  const nfOk = !!nf && /^[a-z][a-z0-9_]{2,58}$/.test(nf.key) && nf.owner.trim().length > 1 && /^\d{4}-\d{2}-\d{2}$/.test(nf.expires_on);
+  const create = () => act(api.post("/sam/flags", { definition: { key: nf.key, description: nf.description, owner: nf.owner, type: "boolean", default: nf.default === "on", expires_on: nf.expires_on }, comment: nf.description || null })
+    .then((r: any) => api.post(`/sam/flags/${r.key}/versions/${r.version}/submit`, {})).then(() => setNf(null)), "Flag sent for approval. A second person must approve it, then switch it on.");
+  const step = (k: string, n: number, s: "approve" | "activate") => act(api.post(`/sam/flags/${k}/versions/${n}/${s}`, {}), s === "approve" ? "Approved. Now switch it on." : `${k} is now live.`);
   const kill = (k: string) => { const reason = window.prompt("Why are you turning this flag off?"); if (reason) act(api.post(`/sam/flags/${k}/kill`, { reason }), `${k} is off for everyone.`); };
   return (
     <div>
@@ -26,18 +35,38 @@ export function FeatureFlags() {
         <DataTable caption="Feature flags" rows={list.data?.items?.map(row)} rowKey={(r: any) => r._k} loading={list.isLoading} emptyTitle="No flags"
           columns={[{ key: "key", label: "Flag", render: (r: any) => <span><b>{r.key}</b><br /><span className="text-xs text-ink-muted">{r.description}</span></span> },
             { key: "owner", label: "Owner" }, { key: "expires_on", label: "Expires" },
-            { key: "state", label: "State", render: (r: any) => r.killed ? <Badge tone="bad">Off for everyone</Badge> : r.stage >= 0 ? <Badge tone={r.paused ? "warn" : "ok"}>{r.paused ? "Rollout paused" : `Stage ${r.stage + 1} of ${r.stages.length}`}</Badge> : <Badge tone="neutral">{r.default ? "On by default" : "Off by default"}</Badge> },
+            { key: "state", label: "State", render: (r: any) => r.killed ? <Badge tone="bad">Off for everyone</Badge> : r.stage >= 0 ? <Badge tone={r.paused ? "warn" : "ok"}>{r.paused ? "Rollout paused" : `Stage ${r.stage + 1} of ${(r.stages ?? []).length}`}</Badge> : <Badge tone="neutral">{r.default ? "On by default" : "Off by default"}</Badge> },
             { key: "stale", label: "Cleanup", render: (r: any) => r.stale.length ? <span className="text-xs">{r.stale.join(". ")}</span> : "" },
             { key: "a", label: "", render: (r: any) => (
               <span className="flex flex-wrap gap-2">
                 {canKill && !r.killed && <button className="underline" onClick={() => kill(r.key)}>Turn off</button>}
                 {canKill && r.killed && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/restore`, { reason: "Restored" }), "Back to normal.")}>Restore</button>}
-                {canEdit && r.stages.length > 0 && r.stage < 0 && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/rollout/start`, {}), "Rollout started.")}>Start rollout</button>}
+                {canEdit && (r.stages ?? []).length > 0 && r.stage < 0 && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/rollout/start`, {}), "Rollout started.")}>Start rollout</button>}
                 {canEdit && r.stage >= 0 && !r.paused && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/rollout/pause`, { reason: "Paused by hand" }), "Paused.")}>Pause</button>}
                 {canEdit && r.paused && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/rollout/resume`, {}), "Resumed.")}>Resume</button>}
               </span>) }]} />
         {canEdit && <p className="mt-2"><button className="btn btn-secondary btn-sm" onClick={() => act(api.post("/sam/flags/rollouts/advance", {}), "Rollouts checked.")}>Check rollouts now</button></p>}
       </Card>
+      {canEdit && <p className="mb-3"><button className="btn btn-primary btn-sm" onClick={() => setNf({ key: "", description: "", owner: "", expires_on: "", default: "off" })}>New flag</button></p>}
+      {(pend.data?.items?.length ?? 0) > 0 && <Card title="Waiting for approval">
+        <DataTable caption="Flags waiting for approval" rows={pend.data.items.map(row)} rowKey={(r: any) => r._k} emptyTitle="Nothing waiting"
+          columns={[{ key: "key", label: "Flag", render: (r: any) => <span><b>{r.key}</b><br /><span className="text-xs text-ink-muted">{r.description}</span></span> }, { key: "owner", label: "Owner" }, { key: "expires_on", label: "Expires" },
+            { key: "state", label: "Step", render: (r: any) => <Badge tone="warn">{r.state === "in_review" ? "Needs approval" : r.state === "approved" ? "Approved, not live" : "Draft"}</Badge> },
+            { key: "a", label: "", render: (r: any) => <span className="flex gap-2">
+              {r.state === "draft" && canEdit && <button className="underline" onClick={() => act(api.post(`/sam/flags/${r.key}/versions/${r.version}/submit`, {}), "Sent for approval.")}>Send for approval</button>}
+              {r.state === "in_review" && canApprove && (r.maker_id === pend.data.me ? <span className="text-xs text-ink-muted">Someone else must approve this</span> : <button className="underline" onClick={() => step(r.key, r.version, "approve")}>Approve</button>)}
+              {r.state === "approved" && canApprove && <button className="underline" onClick={() => step(r.key, r.version, "activate")}>Switch on</button>}
+            </span> }]} />
+      </Card>}
+      <Modal open={!!nf} onClose={() => setNf(null)} title="New flag" size="md" footer={<><button className="btn" onClick={() => setNf(null)}>Cancel</button><button className="btn btn-primary" disabled={!nfOk} onClick={create}>Send for approval</button></>}>
+        {nf && <div className="space-y-3">
+          <TextField label="Key" value={nf.key} onChange={(e) => setNf({ ...nf, key: e.target.value })} help="Lower case with underscores, such as new_cash_layout." />
+          <TextField label="What it does" value={nf.description} onChange={(e) => setNf({ ...nf, description: e.target.value })} />
+          <TextField label="Owner" value={nf.owner} onChange={(e) => setNf({ ...nf, owner: e.target.value })} help="The team that answers for it." />
+          <TextField label="Expires on" value={nf.expires_on} onChange={(e) => setNf({ ...nf, expires_on: e.target.value })} help="Write it like 2027-06-30. Every flag needs an end date." />
+          <SelectField label="Starts as" value={nf.default} onChange={(e) => setNf({ ...nf, default: e.target.value })} options={[{ value: "off", label: "Off" }, { value: "on", label: "On" }]} />
+        </div>}
+      </Modal>
       <Card title="Recent changes">
         <DataTable caption="Flag changes" rows={ev.data?.items?.map(row)} rowKey={(r: any) => r._k} emptyTitle="Nothing yet" columns={[{ key: "at", label: "When" }, { key: "key", label: "Flag" }, { key: "action", label: "What" }, { key: "reason", label: "Why" }]} />
       </Card>
